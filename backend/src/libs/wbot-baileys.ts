@@ -33,7 +33,7 @@ export const initWbot = async (whatsapp: Whatsapp): Promise<Session> => {
   if (!makeWASocket) {
     throw new Error("makeWASocket export not found in Baileys module");
   }
-  const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = baileys;
+  const { useMultiFileAuthState, DisconnectReason, fetchLatestWaWebVersion } = baileys;
   const io = getIO();
 
   await whatsapp.update({ status: "OPENING" });
@@ -42,7 +42,7 @@ export const initWbot = async (whatsapp: Whatsapp): Promise<Session> => {
   try {
     const authDir = process.env.BAILEYS_AUTH_DIR || `.baileys-${whatsapp.id}`;
     const { state, saveCreds } = await useMultiFileAuthState(authDir);
-    const { version } = await fetchLatestBaileysVersion();
+    const { version } = await fetchLatestWaWebVersion();
 
     const sock = makeWASocket({
       version,
