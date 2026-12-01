@@ -625,7 +625,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
                   className={classes.messageActionsButton}
                   onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
                 >
-                  <ExpandMore />
+                  <ExpandMore fontSize="small" />
                 </IconButton>
                 {isGroup && (
                   <span className={classes.messageContactName}>
@@ -659,7 +659,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
                   className={classes.messageActionsButton}
                   onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
                 >
-                  <ExpandMore />
+                  <ExpandMore fontSize="small" />
                 </IconButton>
                 {(message.mediaUrl || message.mediaType === "location" || message.mediaType === "vcard"
                   //|| message.mediaType === "multi_vcard" 
