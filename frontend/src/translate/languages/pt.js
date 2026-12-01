@@ -426,6 +426,7 @@ const messages = {
           title: "Apagar mensagem?",
           message: "Esta ação não pode ser revertida.",
         },
+        options: "Opções da mensagem",
       },
       backendErrors: {
         ERR_NO_OTHER_WHATSAPP: "Deve haver pelo menos um WhatsApp padrão.",

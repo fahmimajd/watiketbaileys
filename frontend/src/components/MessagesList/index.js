@@ -21,6 +21,7 @@ import {
   GetApp,
 } from "@material-ui/icons";
 
+import { i18n } from "../../translate/i18n";
 import MarkdownWrapper from "../MarkdownWrapper";
 import VcardPreview from "../VcardPreview";
 import LocationPreview from "../LocationPreview";
@@ -72,12 +73,6 @@ const useStyles = makeStyles((theme) => ({
     height: "auto",
     display: "block",
     position: "relative",
-    "&:hover #messageActionsButton": {
-      display: "flex",
-      position: "absolute",
-      top: 0,
-      right: 0,
-    },
 
     whiteSpace: "pre-wrap",
     backgroundColor: "#ffffff",
@@ -95,7 +90,9 @@ const useStyles = makeStyles((theme) => ({
   },
 
   quotedContainerLeft: {
-    margin: "-3px -80px 6px -6px",
+    gridColumn: "1 / -1",
+    marginBottom: 6,
+    overflowWrap: "anywhere",
     overflow: "hidden",
     backgroundColor: "#f1f5f9",
     borderRadius: "10px",
@@ -126,12 +123,6 @@ const useStyles = makeStyles((theme) => ({
     height: "auto",
     display: "block",
     position: "relative",
-    "&:hover #messageActionsButton": {
-      display: "flex",
-      position: "absolute",
-      top: 0,
-      right: 0,
-    },
 
     whiteSpace: "pre-wrap",
     backgroundColor: "#6366f1",
@@ -149,7 +140,6 @@ const useStyles = makeStyles((theme) => ({
   },
 
   quotedContainerRight: {
-    margin: "-3px -80px 6px -6px",
     overflowY: "hidden",
     backgroundColor: "rgba(255,255,255,0.15)",
     borderRadius: "10px",
@@ -172,13 +162,9 @@ const useStyles = makeStyles((theme) => ({
   },
 
   messageActionsButton: {
-    display: "none",
-    position: "relative",
-    color: "#999",
-    zIndex: 1,
-    backgroundColor: "inherit",
-    opacity: "90%",
-    "&:hover, &.Mui-focusVisible": { backgroundColor: "inherit" },
+    minWidth: 44,
+    minHeight: 44,
+    color: "inherit",
   },
 
   messageContactName: {
@@ -188,15 +174,21 @@ const useStyles = makeStyles((theme) => ({
   },
 
   textContentItem: {
-    overflowWrap: "break-word",
-    padding: "3px 80px 6px 6px",
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+    alignItems: "end",
+    columnGap: 4,
+  },
+
+  messageBody: {
+    alignSelf: "center",
+    overflowWrap: "anywhere",
+    paddingLeft: 6,
   },
 
   textContentItemDeleted: {
     fontStyle: "italic",
     color: "rgba(0, 0, 0, 0.36)",
-    overflowWrap: "break-word",
-    padding: "3px 80px 6px 6px",
   },
 
   messageMedia: {
@@ -209,12 +201,15 @@ const useStyles = makeStyles((theme) => ({
     borderBottomRightRadius: 8,
   },
 
+  messageMeta: {
+    display: "flex",
+    alignItems: "center",
+    gap: 4,
+  },
+
   timestamp: {
     fontSize: 11,
-    position: "absolute",
-    bottom: 0,
-    right: 5,
-    color: "#999",
+    whiteSpace: "nowrap",
   },
 
   dailyTimestamp: {
@@ -608,6 +603,24 @@ const MessagesList = ({ ticketId, isGroup }) => {
     );
   };
 
+  const renderMessageMeta = (message) => (
+    <div className={classes.messageMeta}>
+      <span className={classes.timestamp}>
+        {format(parseISO(message.createdAt), "HH:mm")}
+        {message.fromMe && renderMessageAck(message)}
+      </span>
+      <IconButton
+        size="small"
+        aria-label={i18n.t("messageOptionsMenu.options")}
+        disabled={message.isDeleted}
+        className={classes.messageActionsButton}
+        onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
+      >
+        <ExpandMore fontSize="small" />
+      </IconButton>
+    </div>
+  );
+
   const renderMessages = () => {
     if (messagesList.length > 0) {
       const viewMessagesList = messagesList.map((message, index) => {
@@ -617,16 +630,6 @@ const MessagesList = ({ ticketId, isGroup }) => {
               {renderDailyTimestamps(message, index)}
               {renderMessageDivider(message, index)}
               <div className={classes.messageLeft}>
-                <IconButton
-                  variant="contained"
-                  size="small"
-                  id="messageActionsButton"
-                  disabled={message.isDeleted}
-                  className={classes.messageActionsButton}
-                  onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
-                >
-                  <ExpandMore fontSize="small" />
-                </IconButton>
                 {isGroup && (
                   <span className={classes.messageContactName}>
                     {message.contact?.name}
@@ -637,10 +640,10 @@ const MessagesList = ({ ticketId, isGroup }) => {
                 ) && checkMessageMedia(message)}
                 <div className={classes.textContentItem}>
                   {message.quotedMsg && renderQuotedMessage(message)}
-                  <MarkdownWrapper>{message.body}</MarkdownWrapper>
-                  <span className={classes.timestamp}>
-                    {format(parseISO(message.createdAt), "HH:mm")}
-                  </span>
+                  <div className={classes.messageBody}>
+                    <MarkdownWrapper>{message.body}</MarkdownWrapper>
+                  </div>
+                  {renderMessageMeta(message)}
                 </div>
               </div>
             </React.Fragment>
@@ -651,37 +654,26 @@ const MessagesList = ({ ticketId, isGroup }) => {
               {renderDailyTimestamps(message, index)}
               {renderMessageDivider(message, index)}
               <div className={classes.messageRight}>
-                <IconButton
-                  variant="contained"
-                  size="small"
-                  id="messageActionsButton"
-                  disabled={message.isDeleted}
-                  className={classes.messageActionsButton}
-                  onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
-                >
-                  <ExpandMore fontSize="small" />
-                </IconButton>
                 {(message.mediaUrl || message.mediaType === "location" || message.mediaType === "vcard"
                   //|| message.mediaType === "multi_vcard" 
                 ) && checkMessageMedia(message)}
-                <div
-                  className={clsx(classes.textContentItem, {
-                    [classes.textContentItemDeleted]: message.isDeleted,
-                  })}
-                >
-                  {message.isDeleted && (
-                    <Block
-                      color="disabled"
-                      fontSize="small"
-                      className={classes.deletedIcon}
-                    />
-                  )}
+                <div className={classes.textContentItem}>
                   {message.quotedMsg && renderQuotedMessage(message)}
-                  <MarkdownWrapper>{message.body}</MarkdownWrapper>
-                  <span className={classes.timestamp}>
-                    {format(parseISO(message.createdAt), "HH:mm")}
-                    {renderMessageAck(message)}
-                  </span>
+                  <div
+                    className={clsx(classes.messageBody, {
+                      [classes.textContentItemDeleted]: message.isDeleted,
+                    })}
+                  >
+                    {message.isDeleted && (
+                      <Block
+                        color="disabled"
+                        fontSize="small"
+                        className={classes.deletedIcon}
+                      />
+                    )}
+                    <MarkdownWrapper>{message.body}</MarkdownWrapper>
+                  </div>
+                  {renderMessageMeta(message)}
                 </div>
               </div>
             </React.Fragment>

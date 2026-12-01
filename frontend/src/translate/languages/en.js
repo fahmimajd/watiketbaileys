@@ -421,6 +421,7 @@ const messages = {
           title: "Delete message?",
           message: "This action cannot be reverted.",
         },
+        options: "Message options",
       },
       backendErrors: {
         ERR_NO_OTHER_WHATSAPP:

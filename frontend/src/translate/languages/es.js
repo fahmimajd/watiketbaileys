@@ -428,6 +428,7 @@ const messages = {
           title: "¿Borrar mensaje?",
           message: "Esta acción no puede ser revertida.",
         },
+        options: "Opciones del mensaje",
       },
       backendErrors: {
         ERR_NO_OTHER_WHATSAPP:
