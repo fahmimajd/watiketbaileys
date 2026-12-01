@@ -1,4 +1,4 @@
-FROM node:20 as build-deps
+FROM node:24 as build-deps
 
 RUN apt-get update && apt-get install -y wget
 
@@ -23,7 +23,8 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD true
 
 WORKDIR /usr/src/app
 COPY package*.json ./
-RUN npm install
+COPY patches/ ./patches/
+RUN npm ci
 
 COPY . .
 RUN npm run build
