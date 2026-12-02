@@ -22,7 +22,8 @@ import UserQueue from "./UserQueue";
 import Whatsapp from "./Whatsapp";
 
 @Table
-class User extends Model<User> {
+class User extends Model<User, Pick<User, "email" | "name" | "password"> &
+  Partial<Pick<User, "profile" | "whatsappId" | "tokenVersion">>> {
   @PrimaryKey
   @AutoIncrement
   @Column
@@ -49,8 +50,8 @@ class User extends Model<User> {
   profile: string;
 
   @ForeignKey(() => Whatsapp)
-  @Column
-  whatsappId: number;
+  @Column(DataType.INTEGER)
+  whatsappId: number | null;
 
   @BelongsTo(() => Whatsapp)
   whatsapp: Whatsapp;

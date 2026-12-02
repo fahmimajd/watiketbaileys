@@ -14,18 +14,20 @@ export const initIO = (httpServer: Server): SocketIO => {
     }
   });
 
-  io.on("connection", socket => {
+  io.use((socket, next) => {
     const { token } = socket.handshake.query;
-    let tokenData = null;
     try {
-      tokenData = verify(token, authConfig.secret);
+      if (typeof token !== "string") throw new Error("Invalid socket token");
+      const tokenData = verify(token, authConfig.secret);
       logger.debug(JSON.stringify(tokenData), "io-onConnection: tokenData");
+      next();
     } catch (error) {
       logger.error(JSON.stringify(error), "Error decoding token");
-      socket.disconnect();
-      return io;
+      next(new Error("ERR_SOCKET_TOKEN"));
     }
+  });
 
+  io.on("connection", socket => {
     logger.info("Client Connected");
     socket.on("joinChatBox", (ticketId: string) => {
       logger.info("A client joined a ticket channel");
@@ -40,6 +42,10 @@ export const initIO = (httpServer: Server): SocketIO => {
     socket.on("joinTickets", (status: string) => {
       logger.info(`A client joined to ${status} tickets channel.`);
       socket.join(status);
+    });
+
+    socket.on("leaveRoom", (room: string) => {
+      if (typeof room === "string" && room !== socket.id) socket.leave(room);
     });
 
     socket.on("disconnect", () => {

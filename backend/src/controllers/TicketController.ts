@@ -69,7 +69,7 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
   io.to(ticket.status).emit("ticket", {
     action: "update",
     ticket
-  });
+  }, [ticket.status]);
 
   return res.status(200).json(ticket);
 };
@@ -119,13 +119,11 @@ export const remove = async (
   const ticket = await DeleteTicketService(ticketId);
 
   const io = getIO();
-  io.to(ticket.status)
-    .to(ticketId)
-    .to("notification")
-    .emit("ticket", {
-      action: "delete",
-      ticketId: +ticketId
-    });
+  const rooms = [ticket.status, ticketId, "notification"];
+  io.to(rooms).emit("ticket", {
+    action: "delete",
+    ticketId: +ticketId
+  }, rooms);
 
   return res.status(200).json({ message: "ticket deleted" });
 };

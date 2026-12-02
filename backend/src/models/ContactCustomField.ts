@@ -12,7 +12,9 @@ import {
 import Contact from "./Contact";
 
 @Table
-class ContactCustomField extends Model<ContactCustomField> {
+class ContactCustomField extends Model<ContactCustomField,
+  Pick<ContactCustomField, "name" | "value" | "contactId"> &
+  Partial<Pick<ContactCustomField, "id">>> {
   @PrimaryKey
   @AutoIncrement
   @Column

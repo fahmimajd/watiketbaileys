@@ -65,18 +65,16 @@ const UpdateTicketService = async ({
     io.to(oldStatus).emit("ticket", {
       action: "delete",
       ticketId: ticket.id
-    });
+    }, [oldStatus]);
   }
 
 
 
-  io.to(updatedTicket.status)
-    .to("notification")
-    .to(ticketId.toString())
-    .emit("ticket", {
-      action: "update",
-      ticket: updatedTicket
-    });
+  const rooms = [updatedTicket.status, "notification", ticketId.toString()];
+  io.to(rooms).emit("ticket", {
+    action: "update",
+    ticket: updatedTicket
+  }, rooms);
 
   return { ticket: updatedTicket, oldStatus, oldUserId };
 };

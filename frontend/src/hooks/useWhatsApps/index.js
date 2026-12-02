@@ -1,5 +1,6 @@
-import { useState, useEffect, useReducer } from "react";
-import openSocket from "../../services/socket-io";
+import { useContext, useState, useEffect, useReducer } from "react";
+import { subscribe } from "../../services/socket-io";
+import { AuthContext } from "../../context/Auth/AuthContext";
 import toastError from "../../errors/toastError";
 
 import api from "../../services/api";
@@ -54,10 +55,12 @@ const reducer = (state, action) => {
 };
 
 const useWhatsApps = () => {
+	const { isAuth } = useContext(AuthContext);
 	const [whatsApps, dispatch] = useReducer(reducer, []);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
+		if (!isAuth) return;
 		setLoading(true);
 		const fetchSession = async () => {
 			try {
@@ -70,32 +73,25 @@ const useWhatsApps = () => {
 			}
 		};
 		fetchSession();
-	}, []);
+	}, [isAuth]);
 
 	useEffect(() => {
-		const socket = openSocket();
-
-		socket.on("whatsapp", data => {
+		const onWhatsapp = data => {
 			if (data.action === "update") {
 				dispatch({ type: "UPDATE_WHATSAPPS", payload: data.whatsapp });
 			}
-		});
-
-		socket.on("whatsapp", data => {
 			if (data.action === "delete") {
 				dispatch({ type: "DELETE_WHATSAPPS", payload: data.whatsappId });
 			}
-		});
+		};
 
-		socket.on("whatsappSession", data => {
+		const onSession = data => {
 			if (data.action === "update") {
 				dispatch({ type: "UPDATE_SESSION", payload: data.session });
 			}
-		});
-
-		return () => {
-			socket.disconnect();
 		};
+
+		return subscribe({ whatsapp: onWhatsapp, whatsappSession: onSession });
 	}, []);
 
 	return { whatsApps, loading };

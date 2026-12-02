@@ -17,7 +17,8 @@ import Whatsapp from "./Whatsapp";
 import WhatsappQueue from "./WhatsappQueue";
 
 @Table
-class Queue extends Model<Queue> {
+class Queue extends Model<Queue, Pick<Queue, "name" | "color"> &
+  Partial<Pick<Queue, "greetingMessage">>> {
   @PrimaryKey
   @AutoIncrement
   @Column

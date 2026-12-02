@@ -20,8 +20,8 @@ Platform tiket berbasis WhatsApp yang membantu tim layanan mengelola percakapan 
 - **Database:** MySQL/MariaDB (disarankan ≥ 10.5) atau kompatibel dengan konfigurasi Sequelize.
 
 ## Prasyarat
-- Node.js 20 LTS (minimal 20, Baileys 7 membutuhkan Node.js ≥ 20). Repositori menyertakan file `.nvmrc` agar `nvm use` otomatis memilih versi tersebut.
-- npm 8+ atau yarn setara.
+- Node.js 24 (gunakan versi pada `.nvmrc` untuk build lokal). Backend dan frontend memakai `npm ci` dari lockfile masing-masing.
+- npm yang disertakan dengan Node.js 24.
 - MySQL/MariaDB dengan akses `utf8mb4`.
 - Git.
 
@@ -74,12 +74,13 @@ DB_PORT=3306
 
 JWT_SECRET=ubah_ini
 JWT_REFRESH_SECRET=ubah_ini_juga
+MEDIA_RECOVERY_KEY=isi_dengan_32_byte_acak_dalam_base64
 # Opsional: override folder penyimpanan kredensial Baileys
 BAILEYS_AUTH_DIR=.baileys
 ```
-Instal dependensi dan siapkan database (kompilasi diperlukan agar migration/seed tersedia di `dist/`):
+Instal dependensi dari lockfile dan siapkan database **lokal terisolasi** (kompilasi diperlukan agar migration/seed tersedia di `dist/`):
 ```
-npm install
+npm ci
 npm run build
 npx sequelize db:migrate
 npx sequelize db:seed:all
@@ -106,12 +107,13 @@ Perbarui nilai sesuai backend yang berjalan, contohnya:
 REACT_APP_BACKEND_URL=http://localhost:8080/
 REACT_APP_HOURS_CLOSE_TICKETS_AUTO=48
 ```
-Lalu install dan jalankan:
+Lalu instal dependensi dan jalankan server pengembangan Vite:
 ```
-npm install
+npm ci
 npm start
 ```
 Aplikasi akan tersedia di http://localhost:3000.
+Jalankan `npm test` untuk tes frontend atau `npm run build` untuk menghasilkan aset produksi di `frontend/build/`. Docker tetap membaca `REACT_APP_*` saat container dimulai, tanpa build ulang.
 
 ### 5. Langkah pertama di aplikasi
 1. Buka `http://localhost:3000/signup`, buat akun admin pertama.
@@ -138,6 +140,7 @@ MYSQL_ROOT_PASSWORD=strongpassword
 BACKEND_URL=http://localhost
 FRONTEND_URL=http://localhost:3000
 PROXY_PORT=8080
+MEDIA_RECOVERY_KEY=isi_dengan_32_byte_acak_dalam_base64
 BAILEYS_AUTH_DIR=/usr/src/app/.baileys
 ```
 Simpan kredensial Baileys pada volume persisten agar sesi tidak hilang saat kontainer di-restart:
@@ -152,15 +155,19 @@ Lalu tambahkan volume tersebut ke service backend pada `docker-compose.yaml` jik
 - `PROXY_PORT` – port yang digunakan reverse proxy atau frontend untuk mengakses backend.
 - `PORT` – port dengar backend (default 8080).
 - `JWT_SECRET` & `JWT_REFRESH_SECRET` – ganti dengan nilai acak dan aman.
+- `MEDIA_RECOVERY_KEY` – 32 byte acak dalam base64 (contoh perintah pembangkit ada di `backend/.env.example`); simpan tetap sama agar metadata gagal unduh bisa didekripsi. Migrasi database harus dijalankan sebelum backend dimulai.
 - `BAILEYS_AUTH_DIR` – folder kredensial sesi WhatsApp (default `.baileys-{id}` di root backend).
 - `REACT_APP_BACKEND_URL` – base URL API untuk frontend.
 - `REACT_APP_HOURS_CLOSE_TICKETS_AUTO` – durasi auto-close tiket (jam).
 
 ## Tips & Troubleshooting
 - **Sesi logout** – pastikan `BAILEYS_AUTH_DIR` berada pada volume/direktori persisten.
+- **Foto gagal diunduh** – backend mencoba tiga kali. Jika tetap gagal, pesan tetap terlihat. Admin dapat mencoba unduh ulang dari menu pesan selama tujuh hari bila metadata media tersimpan dan `MEDIA_RECOVERY_KEY` tersedia. Percobaan ini memperbarui pesan lama, bukan membuat tiket atau pesan baru. Foto lama tanpa metadata tidak dapat dipulihkan melalui menu; minta pengirim mengirim ulang.
+- **Nama kontak otomatis** – pesan keluar tidak memakai nama akun sebagai nama penerima; kontak baru sementara memakai nomor dan memakai nama pengirim saat pesan masuk. Nama yang sudah disimpan manual tetap.
+- **Kontak WhatsApp tampil sebagai angka LID** – bila Baileys sudah menyimpan pemetaan LID ke nomor telepon, pesan berikutnya memakai kontak nomor telepon yang sama. LID yang belum memiliki pemetaan tetap memakai identitas LID sampai WhatsApp menyediakan pemetaannya.
 - **Database migration gagal** – cek kredensial DB dan pastikan karakter set `utf8mb4` diaktifkan.
 - **Port bentrok** – ubah `PORT`, `BACKEND_PORT`, atau `FRONTEND_PORT` pada `.env` root.
-- **Node versi lama** – Baileys membutuhkan Node.js ≥16. Disarankan upgrade ke 18 LTS.
+- **Node versi lama** – gunakan Node.js 24 sesuai `.nvmrc`; build frontend lama masih membutuhkan `--openssl-legacy-provider` (sudah ada di skrip npm).
 
 ## Catatan Penting
 - Penggunaan integrasi WhatsApp non-resmi selalu memiliki risiko pemblokiran akun. Gunakan dengan tanggung jawab Anda sendiri.

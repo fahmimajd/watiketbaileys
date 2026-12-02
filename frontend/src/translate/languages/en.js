@@ -417,6 +417,8 @@ const messages = {
       messageOptionsMenu: {
         delete: "Delete",
         reply: "Reply",
+        retryMedia: "Retry media download",
+        retryingMedia: "Downloading media…",
         confirmationModal: {
           title: "Delete message?",
           message: "This action cannot be reverted.",
@@ -445,6 +447,11 @@ const messages = {
         ERR_USER_CREATION_DISABLED:
           "User creation was disabled by administrator.",
         ERR_NO_PERMISSION: "You don't have permission to access this resource.",
+        MEDIA_RETRY_NOT_AVAILABLE: "Media recovery is unavailable for this message.",
+        MEDIA_RETRY_EXPIRED: "Media recovery expired. Ask the sender to resend it.",
+        MEDIA_RETRY_IN_PROGRESS: "A media download is already in progress.",
+        MEDIA_RETRY_TIMEOUT: "Media download timed out. Try again.",
+        MEDIA_RETRY_FAILED: "Media download failed. Try again or ask the sender to resend it.",
         ERR_DUPLICATED_CONTACT: "A contact with this number already exists.",
         ERR_NO_SETTING_FOUND: "No setting found with this ID.",
         ERR_NO_CONTACT_FOUND: "No contact found with this ID.",

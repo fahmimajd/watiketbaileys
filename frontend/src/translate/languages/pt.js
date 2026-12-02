@@ -422,6 +422,8 @@ const messages = {
       messageOptionsMenu: {
         delete: "Deletar",
         reply: "Responder",
+        retryMedia: "Tentar baixar mídia novamente",
+        retryingMedia: "Baixando mídia…",
         confirmationModal: {
           title: "Apagar mensagem?",
           message: "Esta ação não pode ser revertida.",
@@ -449,6 +451,11 @@ const messages = {
         ERR_USER_CREATION_DISABLED:
           "A criação do usuário foi desabilitada pelo administrador.",
         ERR_NO_PERMISSION: "Você não tem permissão para acessar este recurso.",
+        MEDIA_RETRY_NOT_AVAILABLE: "Não é possível recuperar a mídia desta mensagem.",
+        MEDIA_RETRY_EXPIRED: "A recuperação expirou. Peça para reenviar a mídia.",
+        MEDIA_RETRY_IN_PROGRESS: "Esta mídia já está sendo baixada.",
+        MEDIA_RETRY_TIMEOUT: "O download demorou demais. Tente novamente.",
+        MEDIA_RETRY_FAILED: "Falha ao baixar a mídia. Tente novamente ou peça para reenviar.",
         ERR_DUPLICATED_CONTACT: "Já existe um contato com este número.",
         ERR_NO_SETTING_FOUND: "Nenhuma configuração encontrada com este ID.",
         ERR_NO_CONTACT_FOUND: "Nenhum contato encontrado com este ID.",

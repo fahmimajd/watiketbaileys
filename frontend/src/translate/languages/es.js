@@ -424,6 +424,8 @@ const messages = {
       messageOptionsMenu: {
         delete: "Borrar",
         reply: "Responder",
+        retryMedia: "Reintentar descarga del archivo",
+        retryingMedia: "Descargando archivo…",
         confirmationModal: {
           title: "¿Borrar mensaje?",
           message: "Esta acción no puede ser revertida.",
@@ -451,6 +453,11 @@ const messages = {
         ERR_USER_CREATION_DISABLED:
           "La creación de usuarios fue deshabilitada por el administrador.",
         ERR_NO_PERMISSION: "No tienes permiso para acceder a este recurso.",
+        MEDIA_RETRY_NOT_AVAILABLE: "No se puede recuperar el archivo de este mensaje.",
+        MEDIA_RETRY_EXPIRED: "La recuperación caducó. Pide que envíen el archivo de nuevo.",
+        MEDIA_RETRY_IN_PROGRESS: "Ya se está descargando este archivo.",
+        MEDIA_RETRY_TIMEOUT: "La descarga agotó el tiempo de espera. Inténtalo de nuevo.",
+        MEDIA_RETRY_FAILED: "No se pudo descargar el archivo. Inténtalo de nuevo o pide que lo reenvíen.",
         ERR_DUPLICATED_CONTACT: "Ya existe un contacto con este número.",
         ERR_NO_SETTING_FOUND:
           "No se encontró ninguna configuración con este ID.",

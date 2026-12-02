@@ -14,7 +14,8 @@ import Contact from "./Contact";
 import Ticket from "./Ticket";
 
 @Table
-class Message extends Model<Message> {
+class Message extends Model<Message, Pick<Message, "id" | "ticketId" | "body"> &
+  Partial<Pick<Message, "contactId" | "fromMe" | "read" | "mediaType" | "mediaUrl" | "ack" | "isDeleted" | "quotedMsgId">>> {
   @PrimaryKey
   @Column
   id: string;

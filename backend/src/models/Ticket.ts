@@ -1,5 +1,6 @@
 import {
   Table,
+  DataType,
   Column,
   CreatedAt,
   UpdatedAt,
@@ -19,7 +20,8 @@ import User from "./User";
 import Whatsapp from "./Whatsapp";
 
 @Table
-class Ticket extends Model<Ticket> {
+class Ticket extends Model<Ticket, Pick<Ticket, "contactId" | "whatsappId" | "unreadMessages"> &
+  Partial<Pick<Ticket, "status" | "isGroup" | "userId" | "queueId" | "lastMessage">>> {
   @PrimaryKey
   @AutoIncrement
   @Column
@@ -45,8 +47,8 @@ class Ticket extends Model<Ticket> {
   updatedAt: Date;
 
   @ForeignKey(() => User)
-  @Column
-  userId: number;
+  @Column(DataType.INTEGER)
+  userId: number | null;
 
   @BelongsTo(() => User)
   user: User;

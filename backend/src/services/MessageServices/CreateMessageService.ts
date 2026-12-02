@@ -50,15 +50,13 @@ const CreateMessageService = async ({
   }
 
   const io = getIO();
-  io.to(message.ticketId.toString())
-    .to(message.ticket.status)
-    .to("notification")
-    .emit("appMessage", {
-      action: "create",
-      message,
-      ticket: message.ticket,
-      contact: message.ticket.contact
-    });
+  const rooms = [message.ticketId.toString(), message.ticket.status, "notification"];
+  io.to(rooms).emit("appMessage", {
+    action: "create",
+    message,
+    ticket: message.ticket,
+    contact: message.ticket.contact
+  }, rooms);
 
   return message;
 };

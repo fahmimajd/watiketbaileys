@@ -8,7 +8,7 @@ import {
 } from "sequelize-typescript";
 
 @Table
-class Setting extends Model<Setting> {
+class Setting extends Model<Setting, Pick<Setting, "key" | "value">> {
   @PrimaryKey
   @Column
   key: string;

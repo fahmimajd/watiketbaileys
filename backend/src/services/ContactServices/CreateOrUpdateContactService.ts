@@ -30,43 +30,48 @@ const CreateOrUpdateContactService = async ({
 
   contact = await Contact.findOne({ where: { number } });
 
-  if (contact) {
-    const updates: Record<string, unknown> = {};
-    if (typeof profilePicUrl !== "undefined" && profilePicUrl !== contact.profilePicUrl) {
-      updates.profilePicUrl = profilePicUrl;
-    }
-    if (isGroup && name && name !== contact.name) {
-      updates.name = name;
-    }
-    if (contact.isGroup !== isGroup) {
-      updates.isGroup = isGroup;
-    }
-
-    if (Object.keys(updates).length > 0) {
-      await contact.update(updates);
-      await contact.reload();
-
+  if (!contact) {
+    const [found, created] = await Contact.findOrCreate({
+      where: { number },
+      defaults: {
+        name,
+        number,
+        profilePicUrl,
+        email,
+        isGroup,
+        extraInfo
+      }
+    });
+    contact = found;
+    if (created) {
       io.emit("contact", {
-        action: "update",
+        action: "create",
         contact
       });
+      return contact;
     }
-  } else {
-    contact = await Contact.create({
-      name,
-      number,
-      profilePicUrl,
-      email,
-      isGroup,
-      extraInfo
-    });
+  }
+
+  const updates: Record<string, unknown> = {};
+  if (typeof profilePicUrl !== "undefined" && profilePicUrl !== contact.profilePicUrl) {
+    updates.profilePicUrl = profilePicUrl;
+  }
+  if (name && name !== contact.name && (isGroup || (contact.name === number && name !== number))) {
+    updates.name = name;
+  }
+  if (contact.isGroup !== isGroup) {
+    updates.isGroup = isGroup;
+  }
+
+  if (Object.keys(updates).length > 0) {
+    await contact.update(updates);
+    await contact.reload();
 
     io.emit("contact", {
-      action: "create",
+      action: "update",
       contact
     });
   }
-
   return contact;
 };
 

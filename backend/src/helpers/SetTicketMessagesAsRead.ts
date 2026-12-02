@@ -41,10 +41,11 @@ const SetTicketMessagesAsRead = async (ticket: Ticket): Promise<void> => {
   }
 
   const io = getIO();
-  io.to(ticket.status).to("notification").emit("ticket", {
+  const rooms = [ticket.status, "notification"];
+  io.to(rooms).emit("ticket", {
     action: "updateUnread",
     ticketId: ticket.id
-  });
+  }, rooms);
 };
 
 export default SetTicketMessagesAsRead;

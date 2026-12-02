@@ -10,6 +10,7 @@ import DeleteWhatsAppMessage from "../services/WbotServices/DeleteWhatsAppMessag
 import SendWhatsAppMedia from "../services/WbotServices/SendWhatsAppMedia";
 import SendWhatsAppMessage from "../services/WbotServices/SendWhatsAppMessage";
 import { SendReadReceiptService } from "../services/WbotServices/SendReadReceiptService";
+import RetryFailedMediaService from "../services/WbotServices/RetryFailedMediaService";
 import { randomDelay } from "../helpers/antiBan";
 
 type IndexQuery = {
@@ -38,11 +39,10 @@ export const index = async (req: Request, res: Response): Promise<Response> => {
 };
 
 export const store = async (req: Request, res: Response): Promise<Response> => {
-  const { ticketId } = req.params;
   const { body, quotedMsg }: MessageData = req.body;
   const medias = req.files as Express.Multer.File[];
 
-  const ticket = await ShowTicketService(ticketId);
+  const ticket = res.locals.ticket;
 
   SetTicketMessagesAsRead(ticket);
 
@@ -67,10 +67,11 @@ export const remove = async (
   const message = await DeleteWhatsAppMessage(messageId);
 
   const io = getIO();
-  io.to(message.ticketId.toString()).emit("appMessage", {
+  const room = message.ticketId.toString();
+  io.to(room).emit("appMessage", {
     action: "update",
     message
-  });
+  }, [room]);
 
   return res.send();
 };
@@ -85,4 +86,9 @@ export const markAsRead = async (req: Request, res: Response): Promise<Response>
     console.error(err);
     return res.status(500).json({ error: "Failed to mark messages as read" });
   }
+};
+
+export const retryMedia = async (req: Request, res: Response): Promise<Response> => {
+  const message = await RetryFailedMediaService(req.params.messageId, req.user.profile);
+  return res.json(message);
 };

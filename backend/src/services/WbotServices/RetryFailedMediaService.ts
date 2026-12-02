@@ -1,0 +1,93 @@
+import { unlink } from "fs";
+import { join } from "path";
+import { promisify } from "util";
+import AppError from "../../errors/AppError";
+import { getIO } from "../../libs/socket";
+import { getWbot } from "../../libs/wbot-baileys";
+import Message from "../../models/Message";
+import Ticket from "../../models/Ticket";
+import FailedMediaRecovery from "../../models/FailedMediaRecovery";
+import { saveMediaToDisk } from "./baileysMessageListener";
+import { decryptFailedMediaRecovery } from "./SaveFailedMediaRecovery";
+import { logger } from "../../utils/logger";
+
+const unlinkAsync = promisify(unlink);
+const inFlight = new Set<string>();
+const FAILED_MEDIA_SUFFIX = "[Media gagal diunduh. Minta pengirim mengirim ulang.]";
+
+const RetryFailedMediaService = async (messageId: string, profile: string): Promise<Message> => {
+  if (profile !== "admin") throw new AppError("ERR_NO_PERMISSION", 403);
+  if (inFlight.has(messageId)) throw new AppError("MEDIA_RETRY_IN_PROGRESS", 409);
+  inFlight.add(messageId);
+  try {
+    const message = await Message.findByPk(messageId);
+    if (!message || message.fromMe || message.mediaUrl || !message.body?.endsWith(FAILED_MEDIA_SUFFIX)) {
+      throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+    }
+    const record = await FailedMediaRecovery.findByPk(messageId);
+    if (!record) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+    if (record.expiresAt.getTime() <= Date.now()) {
+      await record.destroy();
+      throw new AppError("MEDIA_RETRY_EXPIRED", 410);
+    }
+    const ticket = await Ticket.findByPk(message.ticketId);
+    if (!ticket) throw new AppError("ERR_NO_TICKET_FOUND", 404);
+    const original = decryptFailedMediaRecovery(record.payload);
+    if (original.key?.id !== message.id || original.key?.fromMe ||
+        !["image", "video", "audio", "document"].includes(message.mediaType) ||
+        !Object.prototype.hasOwnProperty.call(original.message || {}, `${message.mediaType}Message`)) {
+      throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+    }
+
+    const abort: { aborted: boolean; onAbort?: () => void } = { aborted: false };
+    let timer: NodeJS.Timeout;
+    const download = saveMediaToDisk(getWbot(ticket.whatsappId), original, abort);
+    const media = await Promise.race([
+      download,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          abort.aborted = true;
+          abort.onAbort?.();
+          reject(new AppError("MEDIA_RETRY_TIMEOUT", 504));
+        }, 30000);
+      })
+    ]).finally(() => clearTimeout(timer));
+    if (!media || media.failed || !media.filename) throw new AppError("MEDIA_RETRY_FAILED", 502);
+    if (record.expiresAt.getTime() <= Date.now()) {
+      await unlinkAsync(join(__dirname, "..", "..", "..", "public", media.filename));
+      await record.destroy();
+      throw new AppError("MEDIA_RETRY_EXPIRED", 410);
+    }
+
+    const body = message.body.slice(0, -FAILED_MEDIA_SUFFIX.length).replace(/\n$/, "") || media.displayName || media.filename;
+    try {
+      const [updated] = await Message.update({ mediaUrl: media.filename, body }, {
+        where: { id: message.id, ticketId: ticket.id, fromMe: false, mediaUrl: null, body: message.body }
+      });
+      if (!updated) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 409);
+    } catch (err) {
+      await unlinkAsync(join(__dirname, "..", "..", "..", "public", media.filename));
+      throw err;
+    }
+    await record.destroy().catch(err => logger.error({ err, messageId }, "Failed to remove repaired media recovery data"));
+    const repaired = await Message.findByPk(messageId, { include: ["contact", "quotedMsg"] }).catch(err => {
+      logger.error({ err, messageId }, "Failed to reload repaired media message");
+      return null;
+    });
+    if (!repaired) {
+      message.setDataValue("mediaUrl", media.filename);
+      message.setDataValue("body", body);
+    }
+    try {
+      const room = ticket.id.toString();
+      getIO().to(room).emit("appMessage", { action: "update", message: repaired || message }, [room]);
+    } catch (err) {
+      logger.error({ err, messageId }, "Failed to notify repaired media message");
+    }
+    return repaired || message;
+  } finally {
+    inFlight.delete(messageId);
+  }
+};
+
+export default RetryFailedMediaService;

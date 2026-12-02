@@ -1,8 +1,8 @@
-import { join } from "path";
+import { extname, join } from "path";
 import { promisify } from "util";
-import { writeFile } from "fs";
+import { writeFile, unlink } from "fs";
 import * as Sentry from "@sentry/node";
-import type { WASocket, proto } from "@whiskeysockets/baileys";
+import type { WASocket, WAMessage, proto } from "@whiskeysockets/baileys";
 import { Op } from "sequelize";
 
 import Ticket from "../../models/Ticket";
@@ -19,9 +19,12 @@ import UpdateTicketService from "../TicketServices/UpdateTicketService";
 import formatBody from "../../helpers/Mustache";
 import { getIO } from "../../libs/socket";
 import { getBaileysModule } from "../../libs/baileysLoader";
+import SaveFailedMediaRecovery from "./SaveFailedMediaRecovery";
 import { getJidUser } from "../../helpers/Jid";
 
 const writeFileAsync = promisify(writeFile);
+const unlinkAsync = promisify(unlink);
+const FAILED_MEDIA_SUFFIX = "[Media gagal diunduh. Minta pengirim mengirim ulang.]";
 
 const GROUP_METADATA_TTL_MS = 5 * 60 * 1000;
 const groupMetadataCache = new Map<string, { subject?: string; expiresAt: number }>();
@@ -109,11 +112,12 @@ const sanitizePushName = (value?: string): string | undefined => {
   return trimmed;
 };
 
-const saveMediaToDisk = async (
+export const saveMediaToDisk = async (
   sock: WASocket,
-  m: proto.IWebMessageInfo
-): Promise<{ filename: string; mimetype: string; mediaType: string; displayName?: string } | null> => {
-  const { downloadMediaMessage } = await getBaileysModule();
+  m: proto.IWebMessageInfo,
+  signal?: { aborted: boolean; onAbort?: () => void }
+): Promise<{ filename: string; mimetype: string; mediaType: string; displayName?: string; failed?: boolean } | null> => {
+  const { downloadMediaMessage, assertMediaContent, encryptMediaRetryRequest, decryptMediaRetryData, getUrlFromDirectPath, proto: baileysProto } = await getBaileysModule();
   const msg = m.message as proto.IMessage | undefined;
   if (!msg) return null;
 
@@ -137,25 +141,76 @@ const saveMediaToDisk = async (
 
   if (!mediaType) return null;
 
+  const reuploadRequest = signal ? (message: WAMessage) => new Promise<WAMessage>((resolve, reject) => {
+    if (signal.aborted) return reject(new Error("Media retry timed out"));
+    const content = assertMediaContent(message.message);
+    const key = message.key;
+    const msgId = key.id;
+    const mediaKey = content.mediaKey;
+    const meId = sock.authState.creds.me?.id;
+    if (!msgId || !key.remoteJid || !mediaKey || !meId) return reject(new Error("Missing media retry metadata"));
+    const onUpdate = (updates: any[]) => {
+      const result = updates.find(update => update.key.id === key.id && update.key.remoteJid === key.remoteJid);
+      if (!result) return;
+      if (result.error) return finish(result.error);
+      try {
+        const media = decryptMediaRetryData(result.media, mediaKey, msgId);
+        if (media.result !== baileysProto.MediaRetryNotification.ResultType.SUCCESS || !media.directPath) throw new Error("Media reupload failed");
+        content.directPath = media.directPath;
+        content.url = getUrlFromDirectPath(media.directPath);
+        finish(undefined);
+      } catch (err) {
+        finish(err);
+      }
+    };
+    const finish = (error?: unknown) => {
+      sock.ev.off("messages.media-update", onUpdate);
+      if (signal.onAbort === onAbort) signal.onAbort = undefined;
+      if (error) reject(error);
+      else resolve(message);
+    };
+    const onAbort = () => finish(new Error("Media retry timed out"));
+    signal.onAbort = onAbort;
+    sock.ev.on("messages.media-update", onUpdate);
+    sock.sendNode(encryptMediaRetryRequest(key, mediaKey, meId)).catch(finish);
+  }) : sock.updateMediaMessage?.bind(sock);
+
   try {
-    const buffer = await downloadMediaMessage(
-      m as any,
-      "buffer",
-      undefined as any,
-      { logger: undefined as any, reuploadRequest: (sock as any).updateMediaMessage }
-    );
-    const ext = (mimetype || "application/octet-stream").split("/")[1] || "bin";
+    let buffer: Buffer | undefined;
+    if (signal?.aborted) throw new Error("Media retry timed out");
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        buffer = await downloadMediaMessage(
+          m as any,
+          "buffer",
+          undefined as any,
+          { logger, reuploadRequest }
+        ) as Buffer;
+        break;
+      } catch (err) {
+        if (signal?.aborted || attempt === 2) throw err;
+        await new Promise<void>(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+      }
+    }
+    if (!buffer) throw new Error("Empty media download");
+    if (signal?.aborted) throw new Error("Media retry timed out");
+    const ext = mediaType === "document" && displayName ? extname(displayName).slice(1) || "bin" : (mimetype || "application/octet-stream").split("/")[1] || "bin";
     const random = Math.random().toString(36).slice(2, 7);
     const filename = `${random}-${Date.now()}.${ext}`;
     const fullPath = join(__dirname, "..", "..", "..", "public", filename);
-    await writeFileAsync(fullPath, buffer as Buffer);
+    await writeFileAsync(fullPath, buffer);
+    if (signal?.aborted) {
+      await unlinkAsync(fullPath);
+      throw new Error("Media retry timed out");
+    }
     return { filename, mimetype: mimetype || "", mediaType, displayName };
   } catch (err) {
     Sentry.captureException(err);
-    logger.error(err);
-    return null;
+    logger.error({ err, messageId: m.key?.id, mediaType }, "Baileys media download failed");
+    return { filename: "", mimetype: mimetype || "", mediaType, displayName, failed: true };
   }
 };
+
 
 export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp): void => {
   sock.ev.on("messages.upsert", async ({ messages, type }) => {
@@ -168,12 +223,19 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         const participant = (m.key.participant as string) || undefined;
         const isGroup = isFromGroup(remoteJid);
         const remoteJidAlt = (m.key as any).remoteJidAlt as string | undefined;
-        const chatContactJid = preferPhoneNumberJid(remoteJid, remoteJidAlt) || remoteJid;
+        let chatContactJid = preferPhoneNumberJid(remoteJid, remoteJidAlt) || remoteJid;
+        if (!isGroup && getJidDomain(chatContactJid) === "lid") {
+          const lid = getJidUser(chatContactJid);
+          const key = `${lid}_reverse`;
+          const mapped = (await sock.authState.keys.get("lid-mapping", [key]))[key];
+          if (mapped && /^\d+$/.test(mapped)) chatContactJid = `${mapped}@s.whatsapp.net`;
+          // shortcut: unmapped LIDs keep their own contact until Baileys supplies the phone mapping.
+        }
         const remoteNumber = jidToNumber(chatContactJid);
         const rawPushName = typeof m.pushName === "string" ? m.pushName : undefined;
-        const sanitizedPushName = sanitizePushName(rawPushName);
+        const sanitizedPushName = fromMe ? undefined : sanitizePushName(rawPushName);
         const pushNameExtraInfo =
-          rawPushName && rawPushName.trim()
+          !fromMe && rawPushName && rawPushName.trim()
             ? [{ name: "waPushName", value: rawPushName.trim() }]
             : [];
 
@@ -281,7 +343,24 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           }
         }
 
-        // Find or create ticket with fromMe guard
+        const { normalizeMessageContent } = await getBaileysModule();
+        const normalizedContent = normalizeMessageContent(m.message);
+        const incoming = normalizedContent && normalizedContent !== m.message
+          ? { ...m, message: normalizedContent }
+          : m;
+        const text = getMsgText(incoming) || "";
+        const hasText = text.trim().length > 0;
+        const mediaInfo = await saveMediaToDisk(sock, incoming);
+        if (!mediaInfo && !hasText) {
+          continue;
+        }
+        let body = hasText ? text : "";
+        if (mediaInfo?.failed) {
+          body = `${body ? `${body}\n` : ""}${FAILED_MEDIA_SUFFIX}`;
+        } else if (!hasText && mediaInfo) {
+          body = mediaInfo.displayName || mediaInfo.filename;
+        }
+
         let ticket: Ticket | null = null;
         if (fromMe) {
           ticket = await Ticket.findOne({
@@ -305,7 +384,6 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           );
         }
 
-        // Ensure ticket is non-null for TypeScript safety
         if (!ticket) {
           continue;
         }
@@ -326,25 +404,10 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
 
         const ticketId = ticket.id;
 
-        // Determine message content
-        const text = getMsgText(m) || "";
-        const hasText = text.trim().length > 0;
-        const mediaInfo = await saveMediaToDisk(sock, m);
-        if (!mediaInfo && !hasText) {
-          // ignore empty stubs
-          continue;
-        }
-
-        let body = hasText ? text : "";
-        if (!hasText && mediaInfo) {
-          body = mediaInfo.displayName || mediaInfo.filename;
-        }
-
-        // Determine quoted message
-        const stanzaId = (m.message?.extendedTextMessage?.contextInfo?.stanzaId ||
-          (m.message?.imageMessage as any)?.contextInfo?.stanzaId ||
-          (m.message?.videoMessage as any)?.contextInfo?.stanzaId ||
-          (m.message?.documentMessage as any)?.contextInfo?.stanzaId) as string | undefined;
+        const stanzaId = (incoming.message?.extendedTextMessage?.contextInfo?.stanzaId ||
+          incoming.message?.imageMessage?.contextInfo?.stanzaId ||
+          incoming.message?.videoMessage?.contextInfo?.stanzaId ||
+          incoming.message?.documentMessage?.contextInfo?.stanzaId) as string | undefined;
 
         let quotedMsgId: string | undefined;
         if (stanzaId) {
@@ -359,13 +422,16 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           body,
           fromMe,
           read: fromMe,
-          mediaUrl: mediaInfo ? mediaInfo.filename : undefined,
+          mediaUrl: mediaInfo && !mediaInfo.failed ? mediaInfo.filename : undefined,
           mediaType: mediaInfo ? mediaInfo.mediaType : (hasText ? "chat" : undefined),
           quotedMsgId
         };
 
         await ticket.update({ lastMessage: messageData.body });
         await CreateMessageService({ messageData });
+        if (mediaInfo?.failed && !fromMe) {
+          await SaveFailedMediaRecovery(incoming);
+        }
         const normalizedText = text.trim().toLowerCase();
         if (!fromMe && normalizedText === "#cek_antrian") {
           try {
@@ -525,10 +591,11 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         const read = ack >= 3;
         
         await messageToUpdate.update({ ack, read });
-        io.to(messageToUpdate.ticketId.toString()).emit("appMessage", { 
-          action: "update", 
-          message: messageToUpdate 
-        });
+        const room = messageToUpdate.ticketId.toString();
+        io.to(room).emit("appMessage", {
+          action: "update",
+          message: messageToUpdate
+        }, [room]);
         
       } catch (err) {
         logger.error(`Baileys ack update error: ${err}`);
@@ -557,16 +624,18 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         const nextAck = Math.max(messageToUpdate.ack, capped);
         if (nextAck !== messageToUpdate.ack) {
           await messageToUpdate.update({ ack: nextAck });
-          io.to(messageToUpdate.ticketId.toString()).emit("appMessage", {
+          const room = messageToUpdate.ticketId.toString();
+          io.to(room).emit("appMessage", {
             action: "update",
             message: messageToUpdate
-          });
+          }, [room]);
         }
       } catch (err) {
         logger.error(`Baileys messages.update ack error: ${err}`);
       }
     }
   });
+
 };
 
 export default wireBaileysMessageListeners;

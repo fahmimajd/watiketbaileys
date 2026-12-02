@@ -13,27 +13,37 @@ const FindOrCreateTicketService = async (
 ): Promise<Ticket> => {
   const targetContactId = groupContact ? groupContact.id : contact.id;
 
-  let ticket = await Ticket.findOne({
-    where: {
-      status: {
-        [Op.or]: ["open", "pending"]
+  const ticketId = await Ticket.sequelize!.transaction(async transaction => {
+    const lockedContact = await Contact.findByPk(targetContactId, {
+      transaction,
+      lock: transaction.LOCK.UPDATE
+    });
+    if (!lockedContact) throw new Error("Contact not found while assigning ticket");
+
+    let ticket = await Ticket.findOne({
+      where: {
+        status: {
+          [Op.or]: ["open", "pending"]
+        },
+        contactId: targetContactId,
+        whatsappId
       },
-      contactId: targetContactId,
-      whatsappId: whatsappId
+      order: [["id", "ASC"]],
+      transaction
+    });
+
+    if (ticket) {
+      await ticket.update({ unreadMessages }, { transaction });
+      return ticket.id;
     }
-  });
 
-  if (ticket) {
-    await ticket.update({ unreadMessages });
-  }
-
-  if (!ticket) {
     const lastTicket = await Ticket.findOne({
       where: {
         contactId: targetContactId,
         whatsappId
       },
-      order: [["updatedAt", "DESC"]]
+      order: [["updatedAt", "DESC"]],
+      transaction
     });
 
     if (lastTicket) {
@@ -47,25 +57,22 @@ const FindOrCreateTicketService = async (
           unreadMessages,
           isGroup: !!groupContact,
           userId: null
-        });
-        ticket = lastTicket;
+        }, { transaction });
+        return lastTicket.id;
       }
     }
 
-    if (!ticket) {
-      ticket = await Ticket.create({
-        contactId: targetContactId,
-        status: "pending",
-        isGroup: !!groupContact,
-        unreadMessages,
-        whatsappId
-      });
-    }
-  }
+    ticket = await Ticket.create({
+      contactId: targetContactId,
+      status: "pending",
+      isGroup: !!groupContact,
+      unreadMessages,
+      whatsappId
+    }, { transaction });
+    return ticket.id;
+  });
 
-  ticket = await ShowTicketService(ticket.id);
-
-  return ticket;
+  return ShowTicketService(ticketId);
 };
 
 export default FindOrCreateTicketService;

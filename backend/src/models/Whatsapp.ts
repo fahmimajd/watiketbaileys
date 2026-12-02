@@ -18,7 +18,8 @@ import Ticket from "./Ticket";
 import WhatsappQueue from "./WhatsappQueue";
 
 @Table
-class Whatsapp extends Model<Whatsapp> {
+class Whatsapp extends Model<Whatsapp, Pick<Whatsapp, "name" | "status"> &
+  Partial<Pick<Whatsapp, "greetingMessage" | "farewellMessage" | "isDefault">>> {
   @PrimaryKey
   @AutoIncrement
   @Column
@@ -27,7 +28,7 @@ class Whatsapp extends Model<Whatsapp> {
   @AllowNull
   @Unique
   @Column(DataType.TEXT)
-  name: string;
+  name: string | null;
 
   @Column(DataType.TEXT)
   session: string;

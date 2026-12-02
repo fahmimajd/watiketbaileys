@@ -1,8 +1,10 @@
-FROM node:20-alpine as build-deps
+FROM node:24-alpine as build-deps
 WORKDIR /usr/src/app
 COPY package*.json ./
-RUN npm install
+COPY patches/ ./patches/
+RUN npm ci
 COPY .env* ./
+COPY index.html vite.config.mjs ./
 COPY src/ ./src/
 COPY public/ ./public/
 RUN npm run build

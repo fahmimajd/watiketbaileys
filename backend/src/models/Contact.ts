@@ -15,7 +15,9 @@ import ContactCustomField from "./ContactCustomField";
 import Ticket from "./Ticket";
 
 @Table
-class Contact extends Model<Contact> {
+class Contact extends Model<Contact, Pick<Contact, "name" | "number"> &
+  Partial<Pick<Contact, "email" | "profilePicUrl" | "isGroup">> &
+  { extraInfo?: Array<Pick<ContactCustomField, "name" | "value">> }> {
   @PrimaryKey
   @AutoIncrement
   @Column
