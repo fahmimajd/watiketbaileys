@@ -85,7 +85,7 @@ npx sequelize db:migrate
 npx sequelize db:seed:all
 ```
 
-Instalasi backend otomatis menerapkan patch Baileys (fallback versi WhatsApp Web dan antrean pesan offline). Jangan gunakan `npm ci --ignore-scripts` kecuali `npm run postinstall` dijalankan sesudahnya.
+Instalasi backend otomatis menerapkan patch Baileys untuk antrean pesan offline di atas 100 pesan. Jika memakai `npm ci --ignore-scripts`, jalankan `npm run postinstall` sesudahnya.
 
 Selama pengembangan gunakan hot reload:
 ```
