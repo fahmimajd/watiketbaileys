@@ -1,7 +1,9 @@
 import React, { createContext, useState, useContext, useMemo } from "react";
 import PropTypes from "prop-types";
-import { createMuiTheme, ThemeProvider as MUIThemeProvider } from "@material-ui/core/styles";
+import { ThemeProvider as MUIThemeProvider } from "@material-ui/core/styles";
 import { CssBaseline } from "@material-ui/core";
+import { createWorkspaceTheme } from "../../theme";
+import { i18n } from "../../translate/i18n";
 
 const ThemeContext = createContext();
 
@@ -17,45 +19,8 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem("darkMode", JSON.stringify(newMode));
   };
 
-  const theme = useMemo(
-    () =>
-      createMuiTheme({
-        palette: {
-          type: darkMode ? "dark" : "light",
-          primary: { main: "#6366f1" },
-          secondary: { main: "#8b5cf6" },
-          background: {
-            default: darkMode ? "#0f172a" : "#f1f5f9",
-            paper: darkMode ? "#1e293b" : "#ffffff",
-          },
-          ...(darkMode
-            ? {
-                text: {
-                  primary: "#e2e8f0",
-                  secondary: "#94a3b8",
-                },
-              }
-            : {}),
-        },
-        shape: {
-          borderRadius: 12,
-        },
-        scrollbarStyles: {
-          "&::-webkit-scrollbar": {
-            width: "6px",
-            height: "6px",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            backgroundColor: darkMode ? "#475569" : "#c1c1c1",
-            borderRadius: "10px",
-          },
-          "&::-webkit-scrollbar-track": {
-            backgroundColor: "transparent",
-          },
-        },
-      }),
-    [darkMode]
-  );
+  const language = i18n.language;
+  const theme = useMemo(() => createWorkspaceTheme(darkMode, language), [darkMode, language]);
 
   const contextValue = { darkMode, toggleTheme };
 

@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: No token value or QR may enter visual evidence
+    at capture (file:///D:/app/watiket/frontend/parity/management-visual.mjs:134:5)
+    at async file:///D:/app/watiket/frontend/parity/management-visual.mjs:214:5
+    at async visit (file:///D:/app/watiket/frontend/parity/management-visual.mjs:164:5)
+    at async file:///D:/app/watiket/frontend/parity/management-visual.mjs:206:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

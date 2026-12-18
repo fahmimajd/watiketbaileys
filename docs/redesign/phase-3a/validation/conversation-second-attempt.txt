@@ -1,0 +1,10 @@
+file:///D:/app/watiket/frontend/parity/browser.mjs:18
+  throw new Error(`Timed out: ${label}`);
+        ^
+
+Error: Timed out: POST /tickets
+    at until (file:///D:/app/watiket/frontend/parity/browser.mjs:18:9)
+    at async run (file:///D:/app/watiket/frontend/parity/conversation.mjs:398:27)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:486:43
+
+Node.js v24.13.0

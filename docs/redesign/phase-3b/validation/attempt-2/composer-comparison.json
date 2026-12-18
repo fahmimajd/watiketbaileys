@@ -1,0 +1,149 @@
+{
+  "operator": {
+    "rest": 40,
+    "socket": 17,
+    "restContentsEqual": true,
+    "nonReadOrderEqual": true,
+    "orderedSocketEqual": true,
+    "orderedRestDifferences": [
+      {
+        "position": 3,
+        "before": {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      },
+      {
+        "position": 4,
+        "before": {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "admin": {
+    "rest": 37,
+    "socket": 16,
+    "restContentsEqual": true,
+    "nonReadOrderEqual": true,
+    "orderedSocketEqual": true,
+    "orderedRestDifferences": [
+      {
+        "position": 25,
+        "before": {
+          "method": "POST",
+          "path": "/messages/101/read",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11,12]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      },
+      {
+        "position": 26,
+        "before": {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "POST",
+          "path": "/messages/101/read",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      },
+      {
+        "position": 27,
+        "before": {
+          "method": "GET",
+          "path": "/queue",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      },
+      {
+        "position": 28,
+        "before": {
+          "method": "GET",
+          "path": "/contacts/51",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/queue",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      },
+      {
+        "position": 29,
+        "before": {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11,12]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        "after": {
+          "method": "GET",
+          "path": "/contacts/51",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      }
+    ]
+  }
+}

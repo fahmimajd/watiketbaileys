@@ -1,0 +1,7 @@
+test mode:
+PASS: configured HTTP origin and WebSocket origin enforced; reconnect accepts valid token and rejects expired token
+PASS: valid and invalid login, refresh, expired and missing refresh, logout cookie clearing
+production mode:
+PASS: configured HTTP origin and WebSocket origin enforced; reconnect accepts valid token and rejects expired token
+PASS: valid and invalid login, refresh, expired and missing refresh, logout cookie clearing
+PASS: production rejects missing, short, and identical signing keys

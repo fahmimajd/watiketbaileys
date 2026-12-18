@@ -19,16 +19,9 @@ import { i18n } from "../../translate/i18n";
 
 import api from "../../services/api";
 import toastError from "../../errors/toastError";
+import { useManagementDialogStyles } from "../ManagementList/dialogStyles";
 
 const useStyles = makeStyles((theme) => ({
-  root: {
-    flexWrap: "wrap",
-  },
-  textField: {
-    marginRight: theme.spacing(1),
-    width: "100%",
-  },
-
   btnWrapper: {
     position: "relative",
   },
@@ -41,20 +34,17 @@ const useStyles = makeStyles((theme) => ({
     marginTop: -12,
     marginLeft: -12,
   },
-  textQuickAnswerContainer: {
-    width: "100%",
-  },
 }));
 
 const QuickAnswerSchema = Yup.object().shape({
   shortcut: Yup.string()
-    .min(2, "Too Short!")
-    .max(15, "Too Long!")
-    .required("Required"),
+    .min(2, () => i18n.t("validation.tooShort"))
+    .max(15, () => i18n.t("validation.tooLong"))
+    .required(() => i18n.t("validation.required")),
   message: Yup.string()
-    .min(8, "Too Short!")
-    .max(30000, "Too Long!")
-    .required("Required"),
+    .min(8, () => i18n.t("validation.tooShort"))
+    .max(30000, () => i18n.t("validation.tooLong"))
+    .required(() => i18n.t("validation.required")),
 });
 
 const QuickAnswersModal = ({
@@ -65,6 +55,7 @@ const QuickAnswersModal = ({
   onSave,
 }) => {
   const classes = useStyles();
+  const dialog = useManagementDialogStyles();
   const isMounted = useRef(true);
 
   const initialState = {
@@ -127,15 +118,16 @@ const QuickAnswersModal = ({
   };
 
   return (
-    <div className={classes.root}>
       <Dialog
         open={open}
         onClose={handleClose}
         maxWidth="sm"
         fullWidth
         scroll="paper"
+        aria-labelledby="quick-reply-dialog-title"
+        classes={{ paper: dialog.paper }}
       >
-        <DialogTitle id="form-dialog-title">
+        <DialogTitle id="quick-reply-dialog-title">
           {quickAnswerId
             ? `${i18n.t("quickAnswersModal.title.edit")}`
             : `${i18n.t("quickAnswersModal.title.add")}`}
@@ -152,11 +144,11 @@ const QuickAnswersModal = ({
           }}
         >
           {({ values, errors, touched, isSubmitting }) => (
-            <Form>
+            <Form className={dialog.form}>
               <DialogContent dividers>
-                <div className={classes.textQuickAnswerContainer}>
                   <Field
                     as={TextField}
+                    id="quick-reply-shortcut"
                     label={i18n.t("quickAnswersModal.form.shortcut")}
                     name="shortcut"
                     autoFocus
@@ -164,13 +156,11 @@ const QuickAnswersModal = ({
                     helperText={touched.shortcut && errors.shortcut}
                     variant="outlined"
                     margin="dense"
-                    className={classes.textField}
                     fullWidth
                   />
-                </div>
-                <div className={classes.textQuickAnswerContainer}>
                   <Field
                     as={TextField}
+                    id="quick-reply-message"
                     label={i18n.t("quickAnswersModal.form.message")}
                     name="message"
                     error={touched.message && Boolean(errors.message)}
@@ -181,12 +171,10 @@ const QuickAnswersModal = ({
                     }
                     variant="outlined"
                     margin="dense"
-                    className={classes.textField}
                     multiline
                     rows={5}
                     fullWidth
                   />
-                </div>
               </DialogContent>
               <DialogActions>
                 <Button
@@ -219,7 +207,6 @@ const QuickAnswersModal = ({
           )}
         </Formik>
       </Dialog>
-    </div>
   );
 };
 

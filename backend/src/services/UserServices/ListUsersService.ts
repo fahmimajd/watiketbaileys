@@ -6,6 +6,7 @@ import Whatsapp from "../../models/Whatsapp";
 interface Request {
   searchParam?: string;
   pageNumber?: string | number;
+  routingOnly?: boolean;
 }
 
 interface Response {
@@ -16,32 +17,25 @@ interface Response {
 
 const ListUsersService = async ({
   searchParam = "",
-  pageNumber = "1"
+  pageNumber = "1",
+  routingOnly = false
 }: Request): Promise<Response> => {
-  const whereCondition = {
-    [Op.or]: [
-      {
-        "$User.name$": Sequelize.where(
-          Sequelize.fn("LOWER", Sequelize.col("User.name")),
-          "LIKE",
-          `%${searchParam.toLowerCase()}%`
-        )
-      },
-      { email: { [Op.like]: `%${searchParam.toLowerCase()}%` } }
-    ]
-  };
+  const pattern = `%${searchParam.toLowerCase()}%`;
+  const byName = Sequelize.where(Sequelize.fn("LOWER", Sequelize.col("User.name")), "LIKE", pattern);
+  const whereCondition = routingOnly ? byName : { [Op.or]: [byName, { email: { [Op.like]: pattern } }] };
   const limit = 20;
   const offset = limit * (+pageNumber - 1);
 
   const { count, rows: users } = await User.findAndCountAll({
     where: whereCondition,
-    attributes: ["name", "id", "email", "profile", "createdAt"],
+    distinct: true,
+    attributes: routingOnly ? ["id", "name"] : ["name", "id", "email", "profile", "createdAt"],
     limit,
     offset,
-    order: [["createdAt", "DESC"]],
+    order: routingOnly ? [["id", "DESC"]] : [["createdAt", "DESC"]],
     include: [
-      { model: Queue, as: "queues", attributes: ["id", "name", "color"] },
-      { model: Whatsapp, as: "whatsapp", attributes: ["id", "name"] },
+      { model: Queue, as: "queues", attributes: routingOnly ? ["id", "name"] : ["id", "name", "color"], through: { attributes: [] } },
+      ...(routingOnly ? [] : [{ model: Whatsapp, as: "whatsapp", attributes: ["id", "name"] }])
     ]
   });
 

@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: loading the older location thumbnail moved the original first message from 57.03125px to 79.6875px under the inspector
+    at run (file:///D:/app/watiket/frontend/parity/conversation.mjs:403:9)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:565:43 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

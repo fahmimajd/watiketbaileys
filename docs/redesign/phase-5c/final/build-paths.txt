@@ -1,0 +1,5 @@
+Approved baseline build: C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/before-build
+Approved baseline replay: C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/before
+Final candidate build: C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build
+Complete final replay: C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/after
+Earlier attempts (retained separately): C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW

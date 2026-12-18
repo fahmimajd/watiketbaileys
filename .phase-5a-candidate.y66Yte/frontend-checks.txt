@@ -1,0 +1,41 @@
+
+> frontend@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 D:/app/watiket/frontend
+
+ ✓ src/services/socket-io.test.js > keeps one idle socket and retains a room until its last listener leaves 6ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads an old cross-origin spreadsheet with its original filename 7ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads a captioned legacy spreadsheet with an Excel extension 1ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  18:38:12
+   Duration  1.48s (environment 89%, import 8%, tests 1%, transform 1%, worker 1%)
+
+
+> frontend@0.1.0 build
+> vite build --outDir D:/app/watiket/.phase-5a-candidate.y66Yte/build --bypass-lock
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 9961 modules transformed.
+
+(!) outDir D:\app\watiket\.phase-5a-candidate.y66Yte\build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../.phase-5a-candidate.y66Yte/build/index.html                     0.78 kB │ gzip:   0.42 kB
+../.phase-5a-candidate.y66Yte/build/static/sound-B8Ozh01y.mp3     52.24 kB
+../.phase-5a-candidate.y66Yte/build/static/index-K4Ut7HWN.css     14.82 kB │ gzip:   3.09 kB
+../.phase-5a-candidate.y66Yte/build/static/howler-LnBh7mGT.js     35.91 kB │ gzip:   9.58 kB
+../.phase-5a-candidate.y66Yte/build/static/index-CRtr0Yka.js   2,275.89 kB │ gzip: 580.09 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.74s

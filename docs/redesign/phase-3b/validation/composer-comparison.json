@@ -1,0 +1,18 @@
+{
+  "operator": {
+    "rest": 40,
+    "socket": 17,
+    "restContentsEqual": true,
+    "nonReadOrderEqual": true,
+    "orderedSocketEqual": true,
+    "orderedRestDifferences": []
+  },
+  "admin": {
+    "rest": 37,
+    "socket": 16,
+    "restContentsEqual": true,
+    "nonReadOrderEqual": true,
+    "orderedSocketEqual": true,
+    "orderedRestDifferences": []
+  }
+}

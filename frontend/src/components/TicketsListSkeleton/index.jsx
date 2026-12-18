@@ -1,44 +1,33 @@
 import React from "react";
 
 import ListItem from "@material-ui/core/ListItem";
-import ListItemText from "@material-ui/core/ListItemText";
-import ListItemAvatar from "@material-ui/core/ListItemAvatar";
-import Divider from "@material-ui/core/Divider";
+import { makeStyles } from "@material-ui/core/styles";
 import Skeleton from "@material-ui/lab/Skeleton";
 
+const useStyles = makeStyles(theme => ({
+	row: {
+		minHeight: 57,
+		gap: theme.spacing(2),
+		padding: theme.spacing(1, 3),
+		borderBottom: `1px solid ${theme.palette.divider}`,
+	},
+	lines: { display: "grid", gap: 4, width: "64%" },
+}));
+
 const TicketsSkeleton = () => {
+	const classes = useStyles();
 	return (
 		<>
-			<ListItem dense>
-				<ListItemAvatar>
-					<Skeleton animation="wave" variant="circle" width={40} height={40} />
-				</ListItemAvatar>
-				<ListItemText
-					primary={<Skeleton animation="wave" height={20} width={60} />}
-					secondary={<Skeleton animation="wave" height={20} width={90} />}
-				/>
-			</ListItem>
-			<Divider variant="inset" />
-			<ListItem dense>
-				<ListItemAvatar>
-					<Skeleton animation="wave" variant="circle" width={40} height={40} />
-				</ListItemAvatar>
-				<ListItemText
-					primary={<Skeleton animation="wave" height={20} width={70} />}
-					secondary={<Skeleton animation="wave" height={20} width={120} />}
-				/>
-			</ListItem>
-			<Divider variant="inset" />
-			<ListItem dense>
-				<ListItemAvatar>
-					<Skeleton animation="wave" variant="circle" width={40} height={40} />
-				</ListItemAvatar>
-				<ListItemText
-					primary={<Skeleton animation="wave" height={20} width={60} />}
-					secondary={<Skeleton animation="wave" height={20} width={90} />}
-				/>
-			</ListItem>
-			<Divider variant="inset" />
+			{[56, 76, 64].map(width => (
+				<ListItem key={width} className={classes.row} aria-hidden="true">
+					<Skeleton variant="circle" width={30} height={30} animation={false} />
+					<div className={classes.lines}>
+						<Skeleton variant="rect" width={`${width}%`} height={8} animation={false} />
+						<Skeleton variant="rect" height={6} animation={false} />
+						<Skeleton variant="rect" width="46%" height={5} animation={false} />
+					</div>
+				</ListItem>
+			))}
 		</>
 	);
 };

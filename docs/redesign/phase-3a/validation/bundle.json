@@ -1,0 +1,36 @@
+{
+  "before": {
+    "js": {
+      "file": "static/index-CFnVyD-R.js",
+      "bytes": 2265944,
+      "gzip": 574470
+    },
+    "css": {
+      "file": "static/index-K4Ut7HWN.css",
+      "bytes": 14821,
+      "gzip": 3089
+    }
+  },
+  "after": {
+    "js": {
+      "file": "static/index-DMhqZeLs.js",
+      "bytes": 2268718,
+      "gzip": 575511
+    },
+    "css": {
+      "file": "static/index-K4Ut7HWN.css",
+      "bytes": 14821,
+      "gzip": 3089
+    }
+  },
+  "delta": {
+    "js": {
+      "bytes": 2774,
+      "gzip": 1041
+    },
+    "css": {
+      "bytes": 0,
+      "gzip": 0
+    }
+  }
+}

@@ -1,0 +1,4 @@
+phase-2/after: 31 REST matched, login and all events after 3 startup reads ordered; 38 ordered Socket.IO except connection
+startup candidate: /whatsapp, /users/22, /whatsapp; reference: /whatsapp, /whatsapp, /users/22
+phase-2-6/final/inbox: 31 REST matched, login and all events after 3 startup reads ordered; 38 ordered Socket.IO except connection
+startup candidate: /whatsapp, /users/22, /whatsapp; reference: /whatsapp, /whatsapp, /users/22

@@ -1,0 +1,15 @@
+First reliability replay retained (12/12); resuming from refinement.
+9 captures; 13 checks passed; 1 failed
+no horizontal overflow in captured controls: phone-thread
++ actual - expected
+
++ [
++   {
++     height: 39.984375,
++     width: 39.984375,
++     x: 2129,
++     y: 221.109375
++   }
++ ]
+- []
+

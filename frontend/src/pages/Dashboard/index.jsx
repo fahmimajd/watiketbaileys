@@ -2,9 +2,6 @@ import React, { useContext } from "react"
 import { format, formatDistanceToNow } from "date-fns"
 import { id as idLocale } from "date-fns/locale"
 
-import Paper from "@material-ui/core/Paper"
-import Container from "@material-ui/core/Container"
-import Grid from "@material-ui/core/Grid"
 import { makeStyles } from "@material-ui/core/styles"
 import Typography from "@material-ui/core/Typography"
 import Table from "@material-ui/core/Table"
@@ -12,13 +9,7 @@ import TableBody from "@material-ui/core/TableBody"
 import TableCell from "@material-ui/core/TableCell"
 import TableHead from "@material-ui/core/TableHead"
 import TableRow from "@material-ui/core/TableRow"
-import Avatar from "@material-ui/core/Avatar"
-import Chip from "@material-ui/core/Chip"
-import Skeleton from "@material-ui/lab/Skeleton"
-import PeopleAltIcon from "@material-ui/icons/PeopleAlt"
-import HourglassEmptyIcon from "@material-ui/icons/HourglassEmpty"
-import CheckCircleIcon from "@material-ui/icons/CheckCircle"
-import PersonIcon from "@material-ui/icons/Person"
+import { CircleCheck, Hourglass, Inbox } from "lucide-react"
 
 import useTickets from "../../hooks/useTickets"
 import useDashboardMetrics from "../../hooks/useDashboardMetrics"
@@ -31,87 +22,57 @@ import Chart from "./Chart"
 
 const useStyles = makeStyles(theme => ({
 	container: {
-		paddingTop: theme.spacing(4),
-		paddingBottom: theme.spacing(4),
+		maxWidth: 1200,
+		margin: "0 auto",
+		padding: theme.spacing(6, 6, 8),
+		color: theme.palette.text.primary,
+		[`@media ${theme.workspace.compact}`]: { padding: theme.spacing(4, 3, 6) },
 	},
-	fixedHeightPaper: {
-		padding: theme.spacing(2),
-		display: "flex",
-		overflow: "auto",
-		flexDirection: "column",
-		height: 240,
+	title: { margin: theme.spacing(0, 0, 4) },
+	strip: {
+		display: "grid",
+		gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+		margin: theme.spacing(0, 0, 4),
+		border: `1px solid ${theme.palette.divider}`,
+		borderRadius: theme.shape.borderRadius,
+		background: theme.palette.background.paper,
 	},
-	customFixedHeightPaper: {
-		padding: theme.spacing(3),
-		display: "flex",
-		overflow: "hidden",
-		flexDirection: "column",
-		height: 120,
-		position: "relative",
-		transition: "transform 0.2s, box-shadow 0.2s",
-		"&:hover": {
-			transform: "translateY(-2px)",
-			boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-		},
+	metric: {
+		minWidth: 0,
+		padding: theme.spacing(3, 4),
+		"& + &": { borderInlineStart: `1px solid ${theme.palette.divider}` },
+		"& dt": { display: "flex", alignItems: "center", flexWrap: "wrap", gap: theme.spacing(1.5), color: theme.palette.text.secondary },
+		"& dd": { margin: theme.spacing(1, 0, 0), overflowWrap: "anywhere" },
+		[`@media ${theme.workspace.compact}`]: { padding: theme.spacing(2, 2.5) },
 	},
-	customFixedHeightPaperLg: {
-		padding: theme.spacing(2),
-		display: "flex",
-		overflow: "auto",
-		flexDirection: "column",
-		height: "100%",
-	},
-	statIcon: {
-		position: "absolute",
-		right: 20,
-		top: 20,
-		opacity: 0.15,
-		fontSize: 48,
-	},
-	statNumber: {
-		fontWeight: 700,
-		fontSize: "2.5rem",
-	},
-	operatorSection: {
+	value: { fontWeight: 600, fontSize: "1.5rem", lineHeight: 1.25, fontVariantNumeric: "tabular-nums" },
+	section: {
 		marginTop: theme.spacing(4),
+		border: `1px solid ${theme.palette.divider}`,
+		borderRadius: theme.shape.borderRadius,
+		background: theme.palette.background.paper,
+		"& h2": { margin: 0, padding: theme.spacing(3, 4), fontSize: "1rem", fontWeight: 600 },
 	},
-	operatorTableHeader: {
-		backgroundColor: theme.palette.mode === "dark" ? "#334155" : "#f8fafc",
+	state: { margin: 0, padding: theme.spacing(0, 4, 4) },
+	muted: { color: theme.palette.text.secondary },
+	failed: { color: theme.workspace.error },
+	tableScroll: { overflowX: "auto", ...theme.scrollbarStyles },
+	table: {
+		tableLayout: "fixed",
+		minWidth: 640,
+		fontVariantNumeric: "tabular-nums",
+		"& .MuiTableCell-root": { padding: theme.spacing(2, 4), borderColor: theme.palette.divider },
+		"& thead th": { borderTop: `1px solid ${theme.palette.divider}`, color: theme.palette.text.secondary, lineHeight: 1.35, fontWeight: 600 },
+		"& tbody tr:last-child > *": { borderBottom: 0 },
+		"& thead th:first-child": { width: "36%" },
+		"& thead th:last-child": { width: "20%" },
 	},
-	operatorNameCell: {
-		display: "flex",
-		alignItems: "center",
-		gap: theme.spacing(1.5),
-	},
-	operatorAvatar: {
-		width: 36,
-		height: 36,
-		backgroundColor: theme.palette.primary.main,
-		color: "#fff",
-		fontWeight: 600,
-		fontSize: 14,
-	},
-	chipOpen: {
-		backgroundColor: "#dcfce7",
-		color: "#166534",
-		fontWeight: 600,
-		fontSize: 12,
-	},
-	chipPending: {
-		backgroundColor: "#fef3c7",
-		color: "#92400e",
-		fontWeight: 600,
-		fontSize: 12,
-	},
-	chipClosed: {
-		backgroundColor: "#e2e8f0",
-		color: "#475569",
-		fontWeight: 600,
-		fontSize: 12,
-	},
-	lastActiveText: {
-		fontSize: 12,
-		color: theme.palette.text.secondary,
+	identity: {
+		textAlign: "start",
+		overflowWrap: "anywhere",
+		"& strong, & small": { display: "block" },
+		"& strong": { fontWeight: 600 },
+		"& small": { fontSize: "0.75rem", color: theme.palette.text.secondary },
 	},
 }))
 
@@ -131,156 +92,76 @@ const formatLastActive = (date) => {
 	return format(d, "dd MMM HH:mm", { locale: idLocale })
 }
 
+const DashboardMetric = ({ classes, icon: Icon, label, result: { count, loading, failed } }) => (
+	<div className={classes.metric}>
+		<dt><Icon size={16} strokeWidth={1.75} aria-hidden="true" />{label}</dt>
+		<dd role="status" className={loading ? classes.muted : failed ? classes.failed : classes.value}>
+			{loading ? i18n.t("dashboard.states.countLoading") : failed ? i18n.t("dashboard.states.countError") : count}
+		</dd>
+	</div>
+)
+
 const Dashboard = () => {
 	const classes = useStyles()
-
 	const { user } = useContext(AuthContext)
-	var userQueueIds = []
-
-	if (user.queues && user.queues.length > 0) {
-		userQueueIds = user.queues.map(q => q.id)
+	const scope = {
+		showAll: "true",
+		withUnreadMessages: "false",
+		queueIds: JSON.stringify(user.queues?.map(q => q.id) ?? []),
 	}
-
-	const GetTickets = (status, showAll, withUnreadMessages) => {
-		const { count } = useTickets({
-			status: status,
-			showAll: showAll,
-			withUnreadMessages: withUnreadMessages,
-			queueIds: JSON.stringify(userQueueIds)
-		})
-		return count
-	}
-
-	const { operators, loading: metricsLoading } = useDashboardMetrics()
+	const open = useTickets({ ...scope, status: "open" })
+	const pending = useTickets({ ...scope, status: "pending" })
+	const closed = useTickets({ ...scope, status: "closed" })
+	const { operators, loading, failed } = useDashboardMetrics()
+	const operatorState = loading ? "operatorsLoading" : failed ? "operatorsError" : operators.length ? null : "operatorsEmpty"
 
 	return (
-		<div>
-			<Container maxWidth="lg" className={classes.container}>
-				<Grid container spacing={3}>
-					<Grid item xs={4}>
-						<Paper className={classes.customFixedHeightPaper} style={{ overflow: "hidden", borderLeft: "4px solid #6366f1" }}>
-							<PeopleAltIcon className={classes.statIcon} style={{ color: "#6366f1" }} />
-							<Typography component="h3" variant="h6" color="primary" paragraph>
-								{i18n.t("dashboard.messages.inAttendance.title")}
-							</Typography>
-							<Grid item>
-								<Typography component="h1" variant="h4" className={classes.statNumber}>
-									{GetTickets("open", "true", "false")}
-								</Typography>
-							</Grid>
-						</Paper>
-					</Grid>
-					<Grid item xs={4}>
-						<Paper className={classes.customFixedHeightPaper} style={{ overflow: "hidden", borderLeft: "4px solid #f59e0b" }}>
-							<HourglassEmptyIcon className={classes.statIcon} style={{ color: "#f59e0b" }} />
-							<Typography component="h3" variant="h6" color="primary" paragraph>
-								{i18n.t("dashboard.messages.waiting.title")}
-							</Typography>
-							<Grid item>
-								<Typography component="h1" variant="h4" className={classes.statNumber}>
-									{GetTickets("pending", "true", "false")}
-								</Typography>
-							</Grid>
-						</Paper>
-					</Grid>
-					<Grid item xs={4}>
-						<Paper className={classes.customFixedHeightPaper} style={{ overflow: "hidden", borderLeft: "4px solid #22c55e" }}>
-							<CheckCircleIcon className={classes.statIcon} style={{ color: "#22c55e" }} />
-							<Typography component="h3" variant="h6" color="primary" paragraph>
-								{i18n.t("dashboard.messages.closed.title")}
-							</Typography>
-							<Grid item>
-								<Typography component="h1" variant="h4" className={classes.statNumber}>
-									{GetTickets("closed", "true", "false")}
-								</Typography>
-							</Grid>
-						</Paper>
-					</Grid>
-					<Grid item xs={12}>
-						<Paper className={classes.fixedHeightPaper}>
-							<Chart />
-						</Paper>
-					</Grid>
-				</Grid>
-
-				<div className={classes.operatorSection}>
-					<Typography variant="h6" color="primary" gutterBottom style={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-						<PersonIcon />
-						Laporan Operator
-					</Typography>
-					<Paper style={{ overflowX: "auto" }}>
-						<Table size="small">
+		<div className={classes.container}>
+			<Typography component="h1" variant="h5" className={classes.title}>{i18n.t("mainDrawer.listItems.dashboard")}</Typography>
+			<dl className={classes.strip}>
+				<DashboardMetric classes={classes} icon={Inbox} label={i18n.t("dashboard.messages.inAttendance.title")} result={open} />
+				<DashboardMetric classes={classes} icon={Hourglass} label={i18n.t("dashboard.messages.waiting.title")} result={pending} />
+				<DashboardMetric classes={classes} icon={CircleCheck} label={i18n.t("dashboard.messages.closed.title")} result={closed} />
+			</dl>
+			<section className={classes.section} aria-labelledby="dashboard-hourly-title">
+				<Chart />
+			</section>
+			<section className={classes.section} aria-labelledby="dashboard-operators-title">
+				<Typography component="h2" id="dashboard-operators-title">{i18n.t("dashboard.operators.title")}</Typography>
+				{operatorState ? (
+					<p role="status" className={`${classes.state} ${failed ? classes.failed : classes.muted}`}>
+						{i18n.t(`dashboard.states.${operatorState}`)}
+					</p>
+				) : (
+					<div className={classes.tableScroll} role="region" aria-labelledby="dashboard-operators-title" tabIndex={0}>
+						<Table size="small" className={classes.table} aria-labelledby="dashboard-operators-title">
 							<TableHead>
-								<TableRow className={classes.operatorTableHeader}>
-									<TableCell><strong>Operator</strong></TableCell>
-									<TableCell align="center"><strong>Sedang Ditangani</strong></TableCell>
-									<TableCell align="center"><strong>Menunggu</strong></TableCell>
-									<TableCell align="center"><strong>Selesai</strong></TableCell>
-									<TableCell align="center"><strong>Total</strong></TableCell>
-									<TableCell align="center"><strong>Last Active</strong></TableCell>
+								<TableRow>
+									<TableCell scope="col">{i18n.t("dashboard.operators.name")}</TableCell>
+									{["open", "pending", "closed", "total", "lastActive"].map(key => (
+										<TableCell key={key} scope="col" align="right">{i18n.t(`dashboard.operators.${key}`)}</TableCell>
+									))}
 								</TableRow>
 							</TableHead>
 							<TableBody>
-								{metricsLoading
-									? Array.from({ length: 3 }).map((_, i) => (
-											<TableRow key={i}>
-												<TableCell><Skeleton width={120} /></TableCell>
-												<TableCell align="center"><Skeleton width={30} /></TableCell>
-												<TableCell align="center"><Skeleton width={30} /></TableCell>
-												<TableCell align="center"><Skeleton width={30} /></TableCell>
-												<TableCell align="center"><Skeleton width={30} /></TableCell>
-												<TableCell align="center"><Skeleton width={80} /></TableCell>
-											</TableRow>
-									  ))
-									: operators.map(op => (
-											<TableRow key={op.id} hover>
-												<TableCell>
-													<div className={classes.operatorNameCell}>
-														<Avatar className={classes.operatorAvatar}>
-															{op.name.charAt(0).toUpperCase()}
-														</Avatar>
-														<div>
-															<Typography variant="body2" style={{ fontWeight: 600 }}>{op.name}</Typography>
-															<Typography variant="caption" color="textSecondary">{op.email}</Typography>
-														</div>
-													</div>
-												</TableCell>
-												<TableCell align="center">
-													{op.openTickets > 0 ? (
-														<Chip label={op.openTickets} size="small" className={classes.chipOpen} />
-													) : (
-														<Typography variant="body2" color="textSecondary">0</Typography>
-													)}
-												</TableCell>
-												<TableCell align="center">
-													{op.pendingTickets > 0 ? (
-														<Chip label={op.pendingTickets} size="small" className={classes.chipPending} />
-													) : (
-														<Typography variant="body2" color="textSecondary">0</Typography>
-													)}
-												</TableCell>
-												<TableCell align="center">
-													{op.closedTickets > 0 ? (
-														<Chip label={op.closedTickets} size="small" className={classes.chipClosed} />
-													) : (
-														<Typography variant="body2" color="textSecondary">0</Typography>
-													)}
-												</TableCell>
-												<TableCell align="center">
-													<Typography variant="body2" style={{ fontWeight: 600 }}>{op.totalTickets}</Typography>
-												</TableCell>
-												<TableCell align="center">
-													<Typography className={classes.lastActiveText}>
-														{formatLastActive(op.lastActive || op.lastMessageAt)}
-													</Typography>
-												</TableCell>
-											</TableRow>
-									  ))}
+								{operators.map(op => (
+									<TableRow key={op.id}>
+										<TableCell component="th" scope="row" className={classes.identity}>
+											<strong>{op.name}</strong>
+											<small>{op.email || "—"}</small>
+										</TableCell>
+										<TableCell align="right">{op.openTickets > 0 ? op.openTickets : 0}</TableCell>
+										<TableCell align="right">{op.pendingTickets > 0 ? op.pendingTickets : 0}</TableCell>
+										<TableCell align="right">{op.closedTickets > 0 ? op.closedTickets : 0}</TableCell>
+										<TableCell align="right"><strong>{op.totalTickets}</strong></TableCell>
+										<TableCell align="right" className={classes.muted}>{formatLastActive(op.lastActive || op.lastMessageAt)}</TableCell>
+									</TableRow>
+								))}
 							</TableBody>
 						</Table>
-					</Paper>
-				</div>
-			</Container>
+					</div>
+				)}
+			</section>
 		</div>
 	)
 }

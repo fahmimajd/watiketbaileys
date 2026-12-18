@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
-import { getIO } from "../libs/socket";
-import { removeWbot } from "../libs/wbot";
+import { forSocketAccounts } from "../libs/socket";
+import { logger } from "../utils/logger";
+import { removeWbot, withConnectionLifecycle } from "../libs/wbot";
 import { StartWhatsAppSession } from "../services/WbotServices/StartWhatsAppSession";
 
 import CreateWhatsAppService from "../services/WhatsappService/CreateWhatsAppService";
@@ -8,6 +9,12 @@ import DeleteWhatsAppService from "../services/WhatsappService/DeleteWhatsAppSer
 import ListWhatsAppsService from "../services/WhatsappService/ListWhatsAppsService";
 import ShowWhatsAppService from "../services/WhatsappService/ShowWhatsAppService";
 import UpdateWhatsAppService from "../services/WhatsappService/UpdateWhatsAppService";
+import { loadTicketActor } from "../services/TicketServices/TicketAccess";
+import { canSeeConnection, connectionConfig, connectionStatus, parseConnectionId } from "../services/WhatsappService/ConnectionAccess";
+
+const refreshConnections = () => forSocketAccounts(socket => {
+  socket.emit("whatsapp", { action: "refresh" });
+});
 
 interface WhatsappData {
   name: string;
@@ -19,9 +26,11 @@ interface WhatsappData {
 }
 
 export const index = async (req: Request, res: Response): Promise<Response> => {
+  const actor = await loadTicketActor(req.user.id);
   const whatsapps = await ListWhatsAppsService();
-
-  return res.status(200).json(whatsapps);
+  return res.status(200).json(actor.profile === "admin"
+    ? whatsapps.map(connectionConfig)
+    : whatsapps.filter(whatsapp => canSeeConnection(actor, whatsapp)).map(connectionStatus));
 };
 
 export const store = async (req: Request, res: Response): Promise<Response> => {
@@ -34,7 +43,7 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
     queueIds
   }: WhatsappData = req.body;
 
-  const { whatsapp, oldDefaultWhatsapp } = await CreateWhatsAppService({
+  const { whatsapp } = await CreateWhatsAppService({
     name,
     status,
     isDefault,
@@ -43,74 +52,46 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
     queueIds
   });
 
-  StartWhatsAppSession(whatsapp);
+  void StartWhatsAppSession(whatsapp, Number(req.user.id)).catch(err => logger.error(err));
 
-  const io = getIO();
-  io.emit("whatsapp", {
-    action: "update",
-    whatsapp
-  });
-
-  if (oldDefaultWhatsapp) {
-    io.emit("whatsapp", {
-      action: "update",
-      whatsapp: oldDefaultWhatsapp
-    });
-  }
-
-  return res.status(200).json(whatsapp);
+  await refreshConnections();
+  return res.status(200).json(connectionConfig(whatsapp));
 };
 
 export const show = async (req: Request, res: Response): Promise<Response> => {
-  const { whatsappId } = req.params;
+  const whatsapp = await ShowWhatsAppService(parseConnectionId(req.params.whatsappId));
 
-  const whatsapp = await ShowWhatsAppService(whatsappId);
-
-  return res.status(200).json(whatsapp);
+  return res.status(200).json(connectionConfig(whatsapp));
 };
 
 export const update = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const { whatsappId } = req.params;
-  const whatsappData = req.body;
+  const whatsappId = parseConnectionId(req.params.whatsappId);
+  const { name, isDefault, greetingMessage, farewellMessage, queueIds }: WhatsappData = req.body;
 
-  const { whatsapp, oldDefaultWhatsapp } = await UpdateWhatsAppService({
-    whatsappData,
+  const { whatsapp } = await UpdateWhatsAppService({
+    whatsappData: { name, isDefault, greetingMessage, farewellMessage, queueIds },
     whatsappId
   });
 
-  const io = getIO();
-  io.emit("whatsapp", {
-    action: "update",
-    whatsapp
-  });
-
-  if (oldDefaultWhatsapp) {
-    io.emit("whatsapp", {
-      action: "update",
-      whatsapp: oldDefaultWhatsapp
-    });
-  }
-
-  return res.status(200).json(whatsapp);
+  await refreshConnections();
+  return res.status(200).json(connectionConfig(whatsapp));
 };
 
 export const remove = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const { whatsappId } = req.params;
+  const id = parseConnectionId(req.params.whatsappId);
 
-  await DeleteWhatsAppService(whatsappId);
-  removeWbot(+whatsappId);
-
-  const io = getIO();
-  io.emit("whatsapp", {
-    action: "delete",
-    whatsappId: +whatsappId
+  await withConnectionLifecycle(id, async () => {
+    await DeleteWhatsAppService(id);
+    await removeWbot(id);
   });
+
+  await refreshConnections();
 
   return res.status(200).json({ message: "Whatsapp deleted." });
 };

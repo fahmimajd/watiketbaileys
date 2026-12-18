@@ -1,0 +1,2156 @@
+{
+  "conditions": {
+    "repeats": 7,
+    "width": 1366,
+    "height": 768,
+    "cpuThrottle": 4,
+    "history": "8 pages of 50 messages",
+    "contacts": "5 pages of 50 contacts",
+    "cache": "disabled",
+    "encoding": "identity (fixture)",
+    "runs": "fresh browser profile per repeat; timed operations serial"
+  },
+  "assets": {
+    "Connections-Cwb9lYIL.js": {
+      "raw": 30499,
+      "gzip": 10480,
+      "sha256": "6e4f8ad1b9e8ea690d346086adaa3b238ba553e1cde33679d6a2037bb2fa771c"
+    },
+    "Contacts-DJL9Iqmo.js": {
+      "raw": 4781,
+      "gzip": 1890,
+      "sha256": "f21242f6c9fdeb1fdd75229ce488af1cb4609980e319e2289b2e3e1b3c24a003"
+    },
+    "Dashboard-iXgmBLLL.js": {
+      "raw": 374010,
+      "gzip": 98191,
+      "sha256": "4c460e4180373df4d65bc812ee5ba4e9a3c534985f86a5c0d437578a1388c317"
+    },
+    "ManagementList-Dsd9xt6V.js": {
+      "raw": 5265,
+      "gzip": 2110,
+      "sha256": "51cb312a36411c2a9544e115898e13341b4222876293a65c10d9837b0fe2c6cd"
+    },
+    "Queues-YGt9ZYTR.js": {
+      "raw": 121047,
+      "gzip": 31789,
+      "sha256": "c09920fa6b9ed9dcccfb8eca62b2fdfeeef642de4d04a7491f468d96bbf33202"
+    },
+    "QuickAnswers-BfcEvAUe.js": {
+      "raw": 6214,
+      "gzip": 2320,
+      "sha256": "d5ace3af2b822bf770502876badaff88ce3508880b2999065225c29bfda166cd"
+    },
+    "Settings-0nYXg5yc.js": {
+      "raw": 2930,
+      "gzip": 1308,
+      "sha256": "f68c9cfb517489e1ad79e3a4636b27d82f14e29cf3272f26a0095c69eac2b727"
+    },
+    "TableRow-CiY3Gste.js": {
+      "raw": 4368,
+      "gzip": 1659,
+      "sha256": "a49e07c2e29b02a336bb6dbc944edb557d610050cb5e754080a5b317c6c4fc23"
+    },
+    "Users-D_r8viQ1.js": {
+      "raw": 3819,
+      "gzip": 1526,
+      "sha256": "ed5adc85af67a6a5c62c1c106dd55ba62a1a819228d68e6867b9b36fa6b3c977"
+    },
+    "howler-BzJGXPkJ.js": {
+      "raw": 35912,
+      "gzip": 9522,
+      "sha256": "df506242abcfc0d6c6bdb4efe0ae18429220a3da02c58137e418c7da15a7f353"
+    },
+    "index-D_YSJ3ck.js": {
+      "raw": 1752140,
+      "gzip": 441171,
+      "sha256": "cd7daa62cf61a42df63b3036c2ca342775eca9cd8cc3aa224bc264b6bdf6f802"
+    },
+    "index-K4Ut7HWN.css": {
+      "raw": 14821,
+      "gzip": 3089,
+      "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+    },
+    "isPlainObject-Gl9hdF0S.js": {
+      "raw": 1156,
+      "gzip": 584,
+      "sha256": "7a7dfb5a10fd87063e5c36aa7e28886abdeaa85beb1d5ec514a869dd564bd2c4"
+    },
+    "sound-B8Ozh01y.mp3": {
+      "raw": 52244,
+      "gzip": 51036,
+      "sha256": "1c9e2f60bc03f5aed65f1f556e447175b5a65ca3bf1b88b2812e1246c424cdda"
+    }
+  },
+  "samples": [
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1217.3999999761581,
+          "domContentLoadedMs": 1218.3999999761581,
+          "loadMs": 1337.5,
+          "paintMs": 1312,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 883.9000000357628,
+          "domContentLoadedMs": 487.60000002384186,
+          "loadMs": 495.9000000357628,
+          "paintMs": 692,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1732.199999988079,
+          "domContentLoadedMs": 447.0999999642372,
+          "loadMs": 453.80000001192093,
+          "paintMs": 676,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1715.0999999642372,
+          "domContentLoadedMs": 480.0999999642372,
+          "loadMs": 490.0999999642372,
+          "paintMs": 972,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1884560,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 49
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50232232,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24397132,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 733.8000000119209,
+          "commits": 3,
+          "longTasks": [
+            657,
+            54
+          ]
+        },
+        {
+          "paintMs": 561.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            490
+          ]
+        },
+        {
+          "paintMs": 728.7999999523163,
+          "commits": 3,
+          "longTasks": [
+            649,
+            51
+          ]
+        },
+        {
+          "paintMs": 646,
+          "commits": 3,
+          "longTasks": [
+            568,
+            55
+          ]
+        },
+        {
+          "paintMs": 629.8999999761581,
+          "commits": 3,
+          "longTasks": [
+            541,
+            55
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 588.2999999523163,
+          "commits": 1,
+          "longTasks": [
+            538
+          ]
+        },
+        {
+          "paintMs": 445.9000000357628,
+          "commits": 1,
+          "longTasks": [
+            413
+          ]
+        },
+        {
+          "paintMs": 463.30000001192093,
+          "commits": 1,
+          "longTasks": [
+            421
+          ]
+        },
+        {
+          "paintMs": 495.60000002384186,
+          "commits": 1,
+          "longTasks": [
+            446
+          ]
+        },
+        {
+          "paintMs": 462.5,
+          "commits": 1,
+          "longTasks": [
+            432
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1175.699999988079,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41172624,
+      "typing": {
+        "paintMs": 57.59999996423721,
+        "commits": 7
+      },
+      "contactsHeap": 49121760
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1147.9000000357628,
+          "domContentLoadedMs": 1148.9000000357628,
+          "loadMs": 1233.7000000476837,
+          "paintMs": 1224,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 907.3999999761581,
+          "domContentLoadedMs": 460.39999997615814,
+          "loadMs": 470.39999997615814,
+          "paintMs": 696,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 2099.300000011921,
+          "domContentLoadedMs": 575.3000000119209,
+          "loadMs": 583.6999999880791,
+          "paintMs": 904,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1793.6000000238419,
+          "domContentLoadedMs": 433.10000002384186,
+          "loadMs": 442.2000000476837,
+          "paintMs": 1156,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1880386,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 29
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50235340,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24399168,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 747.1000000238419,
+          "commits": 3,
+          "longTasks": [
+            662,
+            66
+          ]
+        },
+        {
+          "paintMs": 652.2999999523163,
+          "commits": 3,
+          "longTasks": [
+            543,
+            58
+          ]
+        },
+        {
+          "paintMs": 571.8000000119209,
+          "commits": 3,
+          "longTasks": [
+            470,
+            68
+          ]
+        },
+        {
+          "paintMs": 562.6999999880791,
+          "commits": 3,
+          "longTasks": [
+            478,
+            51
+          ]
+        },
+        {
+          "paintMs": 546.5,
+          "commits": 3,
+          "longTasks": [
+            453,
+            66
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 490.69999998807907,
+          "commits": 1,
+          "longTasks": [
+            424
+          ]
+        },
+        {
+          "paintMs": 543.3999999761581,
+          "commits": 1,
+          "longTasks": [
+            510
+          ]
+        },
+        {
+          "paintMs": 498.60000002384186,
+          "commits": 1,
+          "longTasks": [
+            443
+          ]
+        },
+        {
+          "paintMs": 579.3000000119209,
+          "commits": 1,
+          "longTasks": [
+            532
+          ]
+        },
+        {
+          "paintMs": 544.5,
+          "commits": 1,
+          "longTasks": [
+            489
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1109.4000000357628,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41155412,
+      "typing": {
+        "paintMs": 88.90000003576279,
+        "commits": 7
+      },
+      "contactsHeap": 49127620
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1259.199999988079,
+          "domContentLoadedMs": 1260,
+          "loadMs": 1340.8999999761581,
+          "paintMs": 1324,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 953,
+          "domContentLoadedMs": 475.60000002384186,
+          "loadMs": 483.19999998807907,
+          "paintMs": 752,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1732.4000000357628,
+          "domContentLoadedMs": 432.80000001192093,
+          "loadMs": 441.30000001192093,
+          "paintMs": 696,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1585.3999999761581,
+          "domContentLoadedMs": 444.89999997615814,
+          "loadMs": 452,
+          "paintMs": 856,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1884560,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 46
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50143632,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24434680,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 693.6000000238419,
+          "commits": 3,
+          "longTasks": [
+            585,
+            88
+          ]
+        },
+        {
+          "paintMs": 613,
+          "commits": 3,
+          "longTasks": [
+            534,
+            53
+          ]
+        },
+        {
+          "paintMs": 594,
+          "commits": 3,
+          "longTasks": [
+            457,
+            88
+          ]
+        },
+        {
+          "paintMs": 526.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            424,
+            66
+          ]
+        },
+        {
+          "paintMs": 512.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            434,
+            52
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 466.5999999642372,
+          "commits": 1,
+          "longTasks": [
+            431
+          ]
+        },
+        {
+          "paintMs": 526.3999999761581,
+          "commits": 1,
+          "longTasks": [
+            494
+          ]
+        },
+        {
+          "paintMs": 481.5,
+          "commits": 1,
+          "longTasks": [
+            422
+          ]
+        },
+        {
+          "paintMs": 412.9000000357628,
+          "commits": 1,
+          "longTasks": [
+            371
+          ]
+        },
+        {
+          "paintMs": 419,
+          "commits": 1,
+          "longTasks": [
+            385
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1139.4000000357628,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41175060,
+      "typing": {
+        "paintMs": 58.59999996423721,
+        "commits": 7
+      },
+      "contactsHeap": 49117952
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1152.6000000238419,
+          "domContentLoadedMs": 1154.199999988079,
+          "loadMs": 1225.6000000238419,
+          "paintMs": 1216,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 863.4000000357628,
+          "domContentLoadedMs": 451.10000002384186,
+          "loadMs": 464.5,
+          "paintMs": 492,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1786.300000011921,
+          "domContentLoadedMs": 446.80000001192093,
+          "loadMs": 453,
+          "paintMs": 684,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1514.199999988079,
+          "domContentLoadedMs": 385.69999998807907,
+          "loadMs": 392.69999998807907,
+          "paintMs": 820,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1884560,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 49
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50145264,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24393696,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 871.4000000357628,
+          "commits": 3,
+          "longTasks": [
+            735,
+            110
+          ]
+        },
+        {
+          "paintMs": 679.1999999880791,
+          "commits": 3,
+          "longTasks": [
+            570,
+            83
+          ]
+        },
+        {
+          "paintMs": 827,
+          "commits": 3,
+          "longTasks": [
+            719,
+            81
+          ]
+        },
+        {
+          "paintMs": 646.4000000357628,
+          "commits": 3,
+          "longTasks": [
+            552,
+            62
+          ]
+        },
+        {
+          "paintMs": 727.8000000119209,
+          "commits": 3,
+          "longTasks": [
+            619,
+            80
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 482.69999998807907,
+          "commits": 1,
+          "longTasks": [
+            435
+          ]
+        },
+        {
+          "paintMs": 527.6999999880791,
+          "commits": 1,
+          "longTasks": [
+            491
+          ]
+        },
+        {
+          "paintMs": 382.10000002384186,
+          "commits": 1,
+          "longTasks": [
+            331
+          ]
+        },
+        {
+          "paintMs": 395.80000001192093,
+          "commits": 1,
+          "longTasks": [
+            349
+          ]
+        },
+        {
+          "paintMs": 399.30000001192093,
+          "commits": 1,
+          "longTasks": [
+            358
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1160.2000000476837,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41148240,
+      "typing": {
+        "paintMs": 79.60000002384186,
+        "commits": 7
+      },
+      "contactsHeap": 49120200
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1173.800000011921,
+          "domContentLoadedMs": 1174.800000011921,
+          "loadMs": 1261.699999988079,
+          "paintMs": 1244,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 911.8999999761581,
+          "domContentLoadedMs": 468.80000001192093,
+          "loadMs": 477,
+          "paintMs": 676,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1785.1000000238419,
+          "domContentLoadedMs": 403.80000001192093,
+          "loadMs": 410.30000001192093,
+          "paintMs": 636,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1726.0999999642372,
+          "domContentLoadedMs": 350.69999998807907,
+          "loadMs": 359.80000001192093,
+          "paintMs": 952,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1884560,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 45
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50145148,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24444856,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 770.8999999761581,
+          "commits": 3,
+          "longTasks": [
+            675,
+            62
+          ]
+        },
+        {
+          "paintMs": 810.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            667,
+            99
+          ]
+        },
+        {
+          "paintMs": 610.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            528,
+            61
+          ]
+        },
+        {
+          "paintMs": 579.3000000119209,
+          "commits": 3,
+          "longTasks": [
+            464,
+            80
+          ]
+        },
+        {
+          "paintMs": 513.6000000238419,
+          "commits": 3,
+          "longTasks": [
+            423,
+            67
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 494.80000001192093,
+          "commits": 1,
+          "longTasks": [
+            450
+          ]
+        },
+        {
+          "paintMs": 655.8000000119209,
+          "commits": 1,
+          "longTasks": [
+            605
+          ]
+        },
+        {
+          "paintMs": 530.1000000238419,
+          "commits": 1,
+          "longTasks": [
+            483
+          ]
+        },
+        {
+          "paintMs": 430.69999998807907,
+          "commits": 1,
+          "longTasks": [
+            368
+          ]
+        },
+        {
+          "paintMs": 465.60000002384186,
+          "commits": 1,
+          "longTasks": [
+            424
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1106.8999999761581,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41149744,
+      "typing": {
+        "paintMs": 73.69999998807907,
+        "commits": 7
+      },
+      "contactsHeap": 49118568
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1147.800000011921,
+          "domContentLoadedMs": 1148.800000011921,
+          "loadMs": 1218.0999999642372,
+          "paintMs": 1212,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1779493,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 855.1000000238419,
+          "domContentLoadedMs": 458.5,
+          "loadMs": 466.4000000357628,
+          "paintMs": 696,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1617.6000000238419,
+          "domContentLoadedMs": 410,
+          "loadMs": 420.5,
+          "paintMs": 624,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1606.199999988079,
+          "domContentLoadedMs": 433.5,
+          "loadMs": 446,
+          "paintMs": 940,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1884560,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 49
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50083388,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24489900,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 767.3000000119209,
+          "commits": 3,
+          "longTasks": [
+            675,
+            64
+          ]
+        },
+        {
+          "paintMs": 648.5,
+          "commits": 3,
+          "longTasks": [
+            553,
+            53
+          ]
+        },
+        {
+          "paintMs": 570.1999999880791,
+          "commits": 3,
+          "longTasks": [
+            477,
+            60
+          ]
+        },
+        {
+          "paintMs": 747.1999999880791,
+          "commits": 3,
+          "longTasks": [
+            640,
+            78
+          ]
+        },
+        {
+          "paintMs": 644.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            515,
+            99
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 459.5999999642372,
+          "commits": 1,
+          "longTasks": [
+            411
+          ]
+        },
+        {
+          "paintMs": 451.5,
+          "commits": 1,
+          "longTasks": [
+            415
+          ]
+        },
+        {
+          "paintMs": 463.89999997615814,
+          "commits": 1,
+          "longTasks": [
+            423
+          ]
+        },
+        {
+          "paintMs": 398.19999998807907,
+          "commits": 1,
+          "longTasks": [
+            350
+          ]
+        },
+        {
+          "paintMs": 500.30000001192093,
+          "commits": 1,
+          "longTasks": [
+            459
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1221.800000011921,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41250812,
+      "typing": {
+        "paintMs": 76.30000001192093,
+        "commits": 7
+      },
+      "contactsHeap": 49219416
+    },
+    {
+      "initial": {
+        "login": {
+          "readyMs": 1251.300000011921,
+          "domContentLoadedMs": 1252.300000011921,
+          "loadMs": 1322,
+          "paintMs": 1312,
+          "htmlTransfer": 1086,
+          "appTransfer": 1768647,
+          "totalTransfer": 1775005,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            }
+          ],
+          "commits": 3
+        },
+        "dashboard": {
+          "readyMs": 919.8999999761581,
+          "domContentLoadedMs": 462.39999997615814,
+          "loadMs": 470.0999999642372,
+          "paintMs": 512,
+          "htmlTransfer": 1086,
+          "appTransfer": 2185293,
+          "totalTransfer": 2246686,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Dashboard-iXgmBLLL.js",
+              "transferred": 374310,
+              "body": 374010
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/isPlainObject-Gl9hdF0S.js",
+              "transferred": 1456,
+              "body": 1156
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 18
+        },
+        "contacts": {
+          "readyMs": 1738.300000011921,
+          "domContentLoadedMs": 509.5,
+          "loadMs": 516.1999999880791,
+          "paintMs": 712,
+          "htmlTransfer": 1086,
+          "appTransfer": 1820173,
+          "totalTransfer": 1884763,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/Contacts-DJL9Iqmo.js",
+              "transferred": 5081,
+              "body": 4781
+            },
+            {
+              "path": "/static/TableRow-CiY3Gste.js",
+              "transferred": 4668,
+              "body": 4368
+            },
+            {
+              "path": "/static/ManagementList-Dsd9xt6V.js",
+              "transferred": 5565,
+              "body": 5265
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 25
+        },
+        "tickets": {
+          "readyMs": 1780.0999999642372,
+          "domContentLoadedMs": 427.89999997615814,
+          "loadMs": 435.30000001192093,
+          "paintMs": 940,
+          "htmlTransfer": 1086,
+          "appTransfer": 1804859,
+          "totalTransfer": 1881488,
+          "assets": [
+            {
+              "path": "/static/index-D_YSJ3ck.js",
+              "transferred": 1752440,
+              "body": 1752140
+            },
+            {
+              "path": "/static/index-K4Ut7HWN.css",
+              "transferred": 15121,
+              "body": 14821
+            },
+            {
+              "path": "/static/howler-BzJGXPkJ.js",
+              "transferred": 36212,
+              "body": 35912
+            }
+          ],
+          "commits": 39
+        }
+      },
+      "cycle": {
+        "start": {
+          "heap": 50148112,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 3,
+            "joinNotification": 3,
+            "disconnect": 2,
+            "joinTickets": 2,
+            "joinChatBox": 1,
+            "appMessage": 5,
+            "leaveRoom": 3,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 6,
+            "intervals": 0
+          }
+        },
+        "finish": {
+          "heap": 24397916,
+          "listeners": {
+            "pagehide/false": 1,
+            "offline/false": 1,
+            "message/false": 1,
+            "popstate/false": 1
+          },
+          "socket": {
+            "connect": 4,
+            "joinNotification": 4,
+            "disconnect": 3,
+            "joinTickets": 11,
+            "joinChatBox": 4,
+            "appMessage": 5,
+            "leaveRoom": 15,
+            "contact": 5
+          },
+          "rooms": [
+            [
+              "notification"
+            ]
+          ],
+          "timers": {
+            "timeouts": 1,
+            "intervals": 0
+          }
+        }
+      },
+      "conversation": [
+        {
+          "paintMs": 871.6999999880791,
+          "commits": 3,
+          "longTasks": [
+            740,
+            110
+          ]
+        },
+        {
+          "paintMs": 631.7000000476837,
+          "commits": 3,
+          "longTasks": [
+            526,
+            52
+          ]
+        },
+        {
+          "paintMs": 724.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            623,
+            84
+          ]
+        },
+        {
+          "paintMs": 583.6000000238419,
+          "commits": 3,
+          "longTasks": [
+            469,
+            90
+          ]
+        },
+        {
+          "paintMs": 594.3999999761581,
+          "commits": 3,
+          "longTasks": [
+            487,
+            70
+          ]
+        }
+      ],
+      "contacts": [
+        {
+          "paintMs": 610.5,
+          "commits": 1,
+          "longTasks": [
+            547
+          ]
+        },
+        {
+          "paintMs": 639.8000000119209,
+          "commits": 1,
+          "longTasks": [
+            592
+          ]
+        },
+        {
+          "paintMs": 543.5,
+          "commits": 1,
+          "longTasks": [
+            490
+          ]
+        },
+        {
+          "paintMs": 379.69999998807907,
+          "commits": 1,
+          "longTasks": [
+            343
+          ]
+        },
+        {
+          "paintMs": 465.9000000357628,
+          "commits": 1,
+          "longTasks": [
+            408
+          ]
+        }
+      ],
+      "firstContacts": {
+        "readyMs": 1054.5,
+        "assets": [
+          {
+            "path": "/static/Contacts-DJL9Iqmo.js",
+            "transferred": 5081,
+            "body": 4781
+          },
+          {
+            "path": "/static/ManagementList-Dsd9xt6V.js",
+            "transferred": 5565,
+            "body": 5265
+          }
+        ]
+      },
+      "conversationHeap": 41161080,
+      "typing": {
+        "paintMs": 74.59999996423721,
+        "commits": 7
+      },
+      "contactsHeap": 49126880
+    }
+  ],
+  "entries": [
+    "static/index-D_YSJ3ck.js",
+    "static/index-K4Ut7HWN.css"
+  ],
+  "browser": "Edg/158.0.4370.45"
+}

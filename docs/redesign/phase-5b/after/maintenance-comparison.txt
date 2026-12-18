@@ -1,0 +1,7 @@
+pass: exact except browser: phase-1-6
+pass: exact except browser: phase-2
+pass: exact except browser: phase-2-6/final
+pass: exact except browser: phase-3a/validation
+pass: exact except browser: phase-3b/validation
+pass: exact except browser: phase-3c/after-validation
+pass: exact except browser: phase-4/after

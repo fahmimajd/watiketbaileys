@@ -1,0 +1,2695 @@
+{
+  "autoCloseHours": 0,
+  "screenshots": {
+    "desktop-light-expanded": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 1104,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(255, 255, 255)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(20, 107, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "desktop-light-rail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 1236,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(255, 255, 255)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(20, 107, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "desktop-dark-expanded": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 1104,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "desktop-dark-rail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 1236,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "laptop-light-expanded": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 850,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(255, 255, 255)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(20, 107, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "laptop-light-rail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 982,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(255, 255, 255)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(20, 107, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(92, 98, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "laptop-dark-expanded": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 850,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "laptop-dark-rail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 982,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "tablet-768-overlay": {
+      "viewport": [
+        768,
+        900
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 384,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "phone-390-overlay": {
+      "viewport": [
+        390,
+        844
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 390,
+      "conversationWidth": 390,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        44,
+        44
+      ],
+      "editSize": 44,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "phone-320-overlay": {
+      "viewport": [
+        320,
+        720
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 320,
+      "conversationWidth": 320,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        44,
+        44
+      ],
+      "editSize": 44,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "desktop-draft-and-quote": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Contact details",
+      "panelWidth": 300,
+      "conversationWidth": 1236,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "close",
+      "closeSize": [
+        36,
+        36
+      ],
+      "editSize": 32,
+      "draft": "Fixture draft for paired inspector capture",
+      "quote": true,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Avery",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000000",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SYN-101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "desktop-edit-dialog": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Edit contact",
+      "panelWidth": 440,
+      "conversationWidth": 1236,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "name",
+      "closeSize": null,
+      "editSize": null,
+      "draft": "Fixture draft for paired inspector capture",
+      "quote": true,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Name",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Whatsapp number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Email",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Additional information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Field name",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Value",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Remove information field 1",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "18px"
+        },
+        {
+          "text": "+ Add information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Cancel",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Save",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(75, 185, 154)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "phone-320-edit-dialog": {
+      "viewport": [
+        320,
+        720
+      ],
+      "count": 1,
+      "modal": false,
+      "inert": false,
+      "name": "Edit contact",
+      "panelWidth": 296,
+      "conversationWidth": 20,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": null,
+      "active": "name",
+      "closeSize": null,
+      "editSize": null,
+      "draft": "Fixture draft for paired inspector capture",
+      "quote": true,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Name",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Whatsapp number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Email",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Additional information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Field name",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Value",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Remove information field 1",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "18px"
+        },
+        {
+          "text": "+ Add information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Cancel",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Save",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(75, 185, 154)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "phone-320-long-information": {
+      "viewport": [
+        320,
+        720
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 320,
+      "conversationWidth": 320,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        44,
+        44
+      ],
+      "editSize": 44,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000001",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#102",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Open",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Other information",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "International dispatch reference",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "SyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValueSyntheticNoBreakValue",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    },
+    "phone-320-missing-optional-fields": {
+      "viewport": [
+        320,
+        720
+      ],
+      "count": 1,
+      "modal": true,
+      "inert": true,
+      "name": "Contact details",
+      "panelWidth": 320,
+      "conversationWidth": 320,
+      "viewportOverflow": 0,
+      "panelOverflow": 0,
+      "clippedControls": 0,
+      "blur": "none",
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "active": "close",
+      "closeSize": [
+        44,
+        44
+      ],
+      "editSize": 44,
+      "draft": "",
+      "quote": false,
+      "surface": "rgb(23, 24, 27)",
+      "samples": [
+        {
+          "text": "Contact details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Close contact details",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "24px"
+        },
+        {
+          "text": "Fixture Drew",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "16px"
+        },
+        {
+          "text": "0000000003",
+          "foreground": "rgb(75, 185, 154)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Edit contact",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "13px"
+        },
+        {
+          "text": "Ticket details",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Ticket number",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "#104",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Status",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Resolved",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Queue",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Sales",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Assignee",
+          "foreground": "rgb(150, 154, 163)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Fixture Operator",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "crossAgent": {
+      "observer": "operator",
+      "reader": "admin",
+      "inboxCleared": true,
+      "notificationCleared": true,
+      "rest": [
+        {
+          "method": "GET",
+          "path": "/messages/101",
+          "query": {
+            "pageNumber": "1"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/messages/101/read",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "event": "appMessage",
+          "action": "create",
+          "ticketId": 101,
+          "fromMe": false,
+          "read": false,
+          "targets": [
+            "101",
+            "open",
+            "notification"
+          ]
+        },
+        {
+          "event": "ticket",
+          "action": "updateUnread",
+          "ticketId": 101,
+          "targets": [
+            "101",
+            "open",
+            "notification"
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "rest": 0,
+      "socket": 0,
+      "tabContained": true,
+      "pointerBlocked": true,
+      "focusRestored": true,
+      "ownersRetained": true,
+      "anchor": {
+        "text": "Yes, it is SYN-101. Thanks for your help. [8]12:00",
+        "offset": 0.71875
+      },
+      "anchorAfter": {
+        "text": "Yes, it is SYN-101. Thanks for your help. [8]12:00",
+        "offset": 0.71875
+      },
+      "anchorDisplacement": 0,
+      "validImage": {
+        "src": "data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"%3E%3Ccircle cx=\"16\" cy=\"16\" r=\"16\" fill=\"%236366f1\"/%3E%3C/svg%3E",
+        "filter": "none"
+      }
+    },
+    "edit": {
+      "validationWithoutPut": true,
+      "cancelWithoutPut": true,
+      "retainedRejectedValues": true,
+      "submittingControls": true,
+      "staleResult": "Fixture unsaved edit",
+      "staleProtected": true,
+      "puts": [
+        {
+          "method": "PUT",
+          "path": "/contacts/51",
+          "status": 400,
+          "payload": {
+            "id": 51,
+            "name": "Fixture Avery Saved",
+            "number": "0000000000",
+            "profilePicUrl": "data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"%3E%3Ccircle cx=\"16\" cy=\"16\" r=\"16\" fill=\"%236366f1\"/%3E%3C/svg%3E",
+            "extraInfo": [
+              {
+                "id": 1,
+                "name": "Reference",
+                "value": "SYN-101"
+              },
+              {
+                "name": "Window",
+                "value": "14:30"
+              }
+            ],
+            "email": "[redacted]"
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/contacts/51",
+          "status": 200,
+          "payload": {
+            "id": 51,
+            "name": "Fixture Avery Saved",
+            "number": "0000000000",
+            "profilePicUrl": "data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"%3E%3Ccircle cx=\"16\" cy=\"16\" r=\"16\" fill=\"%236366f1\"/%3E%3C/svg%3E",
+            "extraInfo": [
+              {
+                "id": 1,
+                "name": "Reference",
+                "value": "SYN-101"
+              },
+              {
+                "name": "Window",
+                "value": "14:30"
+              }
+            ],
+            "email": "[redacted]"
+          }
+        }
+      ],
+      "roles": [
+        "operator: edit/save/retry/cancel",
+        "admin: edit/cancel"
+      ]
+    },
+    "stagedMedia": {
+      "attachmentRetained": true,
+      "readyRecordingRetained": true,
+      "rest": 0,
+      "socket": 0
+    }
+  },
+  "voiceAttempts": [
+    {
+      "path": "/messages/101",
+      "bytes": 21517,
+      "status": 400
+    }
+  ],
+  "rest": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "query": {},
+      "body": {
+        "email": "[redacted]",
+        "password": "[redacted]"
+      },
+      "authorization": "none",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/21",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "false",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/104",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/104",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/104/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/54",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "query": {},
+      "body": {
+        "email": "[redacted]",
+        "password": "[redacted]"
+      },
+      "authorization": "none",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/22",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11,12]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11,12]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    }
+  ],
+  "socket": [
+    {
+      "connection": 1,
+      "event": "connect"
+    },
+    {
+      "connection": 1,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "104"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "104"
+    },
+    {
+      "event": "contact",
+      "action": "update",
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "contact",
+      "action": "update",
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "contact",
+      "action": "update",
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 2,
+      "event": "connect"
+    },
+    {
+      "connection": 2,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 2,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 2,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 2,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 2,
+      "event": "disconnect"
+    },
+    {
+      "connection": 1,
+      "event": "disconnect"
+    },
+    {
+      "connection": 3,
+      "event": "connect"
+    },
+    {
+      "connection": 3,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 3,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 3,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 3,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 3,
+      "event": "disconnect"
+    }
+  ],
+  "browserErrors": {
+    "network: Failed to load resource: the server responded with a status of 400 (Bad Request)": 2
+  },
+  "blocked": {
+    "http://edge.microsoft.com": 1,
+    "CONNECT://edge.microsoft.com:443": 17,
+    "CONNECT://www.bing.com:443": 12,
+    "CONNECT://arc.msn.com:443": 1,
+    "CONNECT://mss.office.com:443": 2,
+    "CONNECT://substrate.office.com:443": 5,
+    "CONNECT://prod.rewardsplatform.microsoft.com:443": 1,
+    "CONNECT://turing-writingassistance.edge.microsoft.com:443": 1
+  }
+}

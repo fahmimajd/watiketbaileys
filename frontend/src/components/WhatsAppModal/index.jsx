@@ -22,6 +22,7 @@ import api from "../../services/api";
 import { i18n } from "../../translate/i18n";
 import toastError from "../../errors/toastError";
 import QueueSelect from "../QueueSelect";
+import { useManagementDialogStyles } from "../ManagementList/dialogStyles";
 
 const useStyles = makeStyles(theme => ({
 	root: {
@@ -31,9 +32,8 @@ const useStyles = makeStyles(theme => ({
 
 	multFieldLine: {
 		display: "flex",
-		"& > *:not(:last-child)": {
-			marginRight: theme.spacing(1),
-		},
+		gap: theme.spacing(2),
+		[`@media ${theme.workspace.compact}`]: { flexDirection: "column", gap: 0 },
 	},
 
 	btnWrapper: {
@@ -52,13 +52,14 @@ const useStyles = makeStyles(theme => ({
 
 const SessionSchema = Yup.object().shape({
 	name: Yup.string()
-		.min(2, "Too Short!")
-		.max(50, "Too Long!")
-		.required("Required"),
+		.min(2, () => i18n.t("validation.tooShort"))
+		.max(50, () => i18n.t("validation.tooLong"))
+		.required(() => i18n.t("validation.required")),
 });
 
 const WhatsAppModal = ({ open, onClose, whatsAppId }) => {
 	const classes = useStyles();
+	const dialog = useManagementDialogStyles();
 	const initialState = {
 		name: "",
 		greetingMessage: "",
@@ -114,8 +115,10 @@ const WhatsAppModal = ({ open, onClose, whatsAppId }) => {
 				maxWidth="sm"
 				fullWidth
 				scroll="paper"
+				classes={{ paper: dialog.paper }}
+				aria-labelledby="connection-dialog-title"
 			>
-				<DialogTitle>
+				<DialogTitle id="connection-dialog-title">
 					{whatsAppId
 						? i18n.t("whatsappModal.title.edit")
 						: i18n.t("whatsappModal.title.add")}
@@ -132,7 +135,7 @@ const WhatsAppModal = ({ open, onClose, whatsAppId }) => {
 					}}
 				>
 					{({ values, touched, errors, isSubmitting }) => (
-						<Form>
+						<Form className={dialog.form}>
 							<DialogContent dividers>
 								<div className={classes.multFieldLine}>
 									<Field
@@ -144,7 +147,7 @@ const WhatsAppModal = ({ open, onClose, whatsAppId }) => {
 										helperText={touched.name && errors.name}
 										variant="outlined"
 										margin="dense"
-										className={classes.textField}
+										fullWidth
 									/>
 									<FormControlLabel
 										control={

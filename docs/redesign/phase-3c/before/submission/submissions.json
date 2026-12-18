@@ -1,0 +1,2038 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "cases": {
+    "rejected-quoted-draft": {
+      "status": "failed",
+      "before": {
+        "draft": "  Synthetic quoted draft  ",
+        "disabled": false,
+        "focused": true,
+        "quote": "Hello! Can you check the delivery window? [1]",
+        "attachment": false,
+        "toasts": [
+          "Login successfully!"
+        ]
+      },
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "Login successfully!",
+          "Fixture request rejected before send"
+        ]
+      },
+      "reason": "confirmed rejection must keep the exact draft\n+ actual - expected\n\n+ ''\n- '  Synthetic quoted draft  '\n",
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "*Fixture Operator:*\nSynthetic quoted draft",
+            "quotedMsg": {
+              "id": "101-0"
+            }
+          },
+          "status": 413
+        }
+      ]
+    },
+    "timeout-after-socket": {
+      "status": "failed",
+      "before": {
+        "draft": "Synthetic uncertain draft",
+        "disabled": false,
+        "focused": true,
+        "quote": "I can check that. Do you have your reference? [2]",
+        "attachment": false,
+        "toasts": [
+          "Login successfully!",
+          "Fixture request rejected before send"
+        ]
+      },
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "An error occurred!"
+        ]
+      },
+      "reason": "timeout does not prove non-delivery and must preserve draft\n+ actual - expected\n\n+ ''\n- 'Synthetic uncertain draft'\n",
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic uncertain draft",
+            "quotedMsg": {
+              "id": "101-1"
+            }
+          },
+          "status": 200
+        }
+      ]
+    },
+    "success-one-in-flight": {
+      "status": "pass",
+      "pending": {
+        "draft": "Synthetic duplicate guard",
+        "disabled": true,
+        "focused": false,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "An error occurred!"
+        ]
+      },
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "An error occurred!"
+        ]
+      },
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic duplicate guard",
+            "quotedMsg": null
+          },
+          "status": 200
+        }
+      ]
+    },
+    "newer-quote-during-send": {
+      "status": "failed",
+      "before": {
+        "draft": "Synthetic old quote submission",
+        "disabled": true,
+        "focused": false,
+        "quote": "I can check that. Do you have your reference? [2]",
+        "attachment": false,
+        "toasts": []
+      },
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "reason": "2xx must not clear a quote selected during the send\n+ actual - expected\n\n+ null\n- 'I can check that. Do you have your reference? [2]'\n",
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic old quote submission",
+            "quotedMsg": {
+              "id": "101-0"
+            }
+          },
+          "status": 200
+        }
+      ]
+    },
+    "old-200-after-ticket-switch": {
+      "status": "failed",
+      "before": {
+        "draft": "",
+        "disabled": true,
+        "focused": false,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "afterOld": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "reason": "previous ticket must not keep the next composer disabled",
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic old ticket send",
+            "quotedMsg": null
+          },
+          "status": 200
+        }
+      ]
+    },
+    "old-400-after-ticket-switch": {
+      "status": "failed",
+      "before": {
+        "draft": "",
+        "disabled": true,
+        "focused": false,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "afterOld": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "Error sending WhatsApp message. Check connections page."
+        ]
+      },
+      "reason": "previous ticket must not keep the next composer disabled",
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic old ticket send",
+            "quotedMsg": null
+          },
+          "status": 400
+        }
+      ]
+    },
+    "old-success-after-reopen-same-ticket": {
+      "status": "pass",
+      "before": {
+        "draft": "Synthetic reopened draft",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "Error sending WhatsApp message. Check connections page."
+        ]
+      },
+      "after": {
+        "draft": "Synthetic reopened draft",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "Error sending WhatsApp message. Check connections page."
+        ]
+      },
+      "posts": [
+        {
+          "id": 101,
+          "payload": {
+            "read": 1,
+            "fromMe": true,
+            "mediaUrl": "",
+            "body": "Synthetic old mount",
+            "quotedMsg": null
+          },
+          "status": 200
+        }
+      ]
+    },
+    "closed-ticket-metadata-pending": {
+      "status": "failed",
+      "pending": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "reason": "previous open metadata must not enable composer on the next route",
+      "posts": []
+    },
+    "close-while-open-metadata-is-held": {
+      "status": "failed",
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": []
+      },
+      "reason": "held Open response must not supersede a Closed socket update",
+      "posts": []
+    },
+    "staged-attachment-after-close": {
+      "status": "pass",
+      "after": {
+        "draft": "",
+        "disabled": true,
+        "focused": false,
+        "quote": null,
+        "attachment": true,
+        "toasts": []
+      },
+      "posts": [
+        {
+          "id": 101,
+          "payload": [
+            [
+              "fromMe",
+              "true"
+            ],
+            [
+              "medias",
+              {
+                "name": "reliability.txt",
+                "size": 20,
+                "type": "text/plain"
+              }
+            ],
+            [
+              "body",
+              "reliability.txt"
+            ]
+          ],
+          "status": 200
+        }
+      ]
+    },
+    "rejected-attachment": {
+      "status": "failed",
+      "after": {
+        "draft": "Synthetic text below attachment",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "Error sending WhatsApp message. Check connections page."
+        ]
+      },
+      "reason": "failed upload must keep its staged file",
+      "posts": [
+        {
+          "id": 101,
+          "payload": [
+            [
+              "fromMe",
+              "true"
+            ],
+            [
+              "medias",
+              {
+                "name": "reliability.txt",
+                "size": 20,
+                "type": "text/plain"
+              }
+            ],
+            [
+              "body",
+              "reliability.txt"
+            ]
+          ],
+          "status": 400
+        }
+      ]
+    },
+    "timeout-attachment": {
+      "status": "failed",
+      "after": {
+        "draft": "",
+        "disabled": false,
+        "focused": true,
+        "quote": null,
+        "attachment": false,
+        "toasts": [
+          "An error occurred!"
+        ]
+      },
+      "reason": "transport failure must keep its staged file",
+      "posts": [
+        {
+          "id": 101,
+          "payload": [
+            [
+              "fromMe",
+              "true"
+            ],
+            [
+              "medias",
+              {
+                "name": "reliability.txt",
+                "size": 20,
+                "type": "text/plain"
+              }
+            ],
+            [
+              "body",
+              "reliability.txt"
+            ]
+          ],
+          "status": 200
+        }
+      ]
+    },
+    "voice-permission-after-switch": {
+      "status": "failed",
+      "tracks": [
+        "live",
+        "live"
+      ],
+      "newRecorder": true,
+      "reason": "an old microphone permission must not start recording on the new ticket",
+      "posts": []
+    },
+    "voice-permission-after-close": {
+      "status": "failed",
+      "tracks": [
+        "live",
+        "live"
+      ],
+      "newRecorder": true,
+      "reason": "a grant arriving after close must release the stream\n+ actual - expected\n\n  [\n+   'live',\n+   'live'\n-   'ended'\n  ]\n",
+      "posts": []
+    },
+    "rejected-encoded-voice": {
+      "status": "failed",
+      "retryAvailable": false,
+      "reason": "a rejected upload must keep its encoded voice draft",
+      "posts": [
+        {
+          "id": 101,
+          "payload": [
+            [
+              "medias",
+              {
+                "name": "1796451525856.mp3",
+                "size": 63360,
+                "type": "audio/mp3"
+              }
+            ],
+            [
+              "body",
+              "1796451525856.mp3"
+            ],
+            [
+              "fromMe",
+              "true"
+            ]
+          ],
+          "status": 400
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "event": "loadend",
+      "status": 413,
+      "path": "/messages/101"
+    },
+    {
+      "event": "timeout",
+      "status": 0,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 0,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 200,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 200,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 200,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 400,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 200,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 200,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 400,
+      "path": "/messages/101"
+    },
+    {
+      "event": "timeout",
+      "status": 0,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 0,
+      "path": "/messages/101"
+    },
+    {
+      "event": "loadend",
+      "status": 400,
+      "path": "/messages/101"
+    }
+  ],
+  "rest": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "query": {},
+      "body": {
+        "email": "[redacted]",
+        "password": "[redacted]"
+      },
+      "authorization": "none",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/21",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "false",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 0,
+      "status": 413
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 1,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 2,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 3,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 4,
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 5,
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 6,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/104/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/104",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/104",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/104/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/54",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "closed",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "open",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "closed",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 7,
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "open",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 8,
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 9,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "closed",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "open",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "submission": 10,
+      "status": 400
+    }
+  ],
+  "socket": [
+    {
+      "connection": 1,
+      "event": "connect"
+    },
+    {
+      "connection": 1,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": true,
+      "read": true,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": true,
+      "read": true,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "104"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "104"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "open"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "closed",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "closed"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "open"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "closed",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "closed"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "open"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "closed",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 101,
+      "targets": [
+        "closed"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "disconnect"
+    }
+  ],
+  "unexpected": [],
+  "browserErrors": {
+    "network: Failed to load resource: the server responded with a status of 413 (Payload Too Large)": 1,
+    "network: Failed to load resource: the server responded with a status of 400 (Bad Request)": 3
+  },
+  "blocked": {
+    "http://edge.microsoft.com": 1,
+    "CONNECT://www.bing.com:443": 66,
+    "CONNECT://edge.microsoft.com:443": 21,
+    "CONNECT://substrate.office.com:443": 6,
+    "CONNECT://mss.office.com:443": 2,
+    "CONNECT://prod.rewardsplatform.microsoft.com:443": 1,
+    "CONNECT://arc.msn.com:443": 1,
+    "CONNECT://turing-writingassistance.edge.microsoft.com:443": 9,
+    "CONNECT://editor.svc.cloud.microsoft:443": 1
+  },
+  "interceptionErrors": []
+}

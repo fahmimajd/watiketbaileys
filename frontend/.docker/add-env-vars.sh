@@ -1,33 +1,31 @@
-_writeFrontendEnvVars() {
-    ENV_JSON="$(jq --compact-output --null-input 'env | with_entries(select(.key | startswith("REACT_APP_")))')"
-    ENV_JSON_ESCAPED="$(printf "%s" "${ENV_JSON}" | sed -e 's/[\&/]/\\&/g')"
-    sed -i "s/<noscript id=\"env-insertion-point\"><\/noscript>/<script>var ENV=${ENV_JSON_ESCAPED}<\/script>/g" ${PUBLIC_HTML}index.html
+#!/bin/sh
+set -eu
+
+valid_host() {
+    printf '%s\n' "$1" | grep -Eq '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?$'
 }
 
-_writeNginxEnvVars() {
-    dockerize -template /etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
-}
+if ! valid_host "$FRONTEND_SERVER_NAME" || ! valid_host "$BACKEND_SERVER_NAME" ||
+   [ "$FRONTEND_SERVER_NAME" = "$BACKEND_SERVER_NAME" ] ||
+   [ "${FRONTEND_SERVER_NAME#*.}" != "${BACKEND_SERVER_NAME#*.}" ]; then
+    echo 'Set distinct frontend and API sibling hostnames within the same site' >&2
+    exit 1
+fi
 
-_addSslConfig() {
-    SSL_CERTIFICATE=/etc/nginx/ssl/${1}/fullchain.pem;
-    SSL_CERTIFICATE_KEY=/etc/nginx/ssl/${1}/privkey.pem;
-    FILE_CONF=/etc/nginx/sites.d/${1}.conf
-    FILE_SSL_CONF=/etc/nginx/conf.d/00-ssl-redirect.conf;
+case "$REACT_APP_BACKEND_URL" in
+    "https://$BACKEND_SERVER_NAME:"*) port=${REACT_APP_BACKEND_URL##*:} ;;
+    *) echo 'The public API URL must use HTTPS and the configured API hostname' >&2; exit 1 ;;
+esac
+case "$port" in
+    ''|*[!0-9]*) echo 'Invalid public HTTPS port' >&2; exit 1 ;;
+esac
 
-    if [ -f ${SSL_CERTIFICATE} ] && [ -f ${SSL_CERTIFICATE_KEY} ]; then
-        echo "saving ssl config in ${FILE_CONF}"
-        echo 'include include.d/ssl-redirect.conf;' >> ${FILE_SSL_CONF};
-        echo 'include "include.d/ssl.conf";' >> ${FILE_CONF};
-        echo "ssl_certificate ${SSL_CERTIFICATE};" >> ${FILE_CONF};
-        echo "ssl_certificate_key ${SSL_CERTIFICATE_KEY};" >> ${FILE_CONF};
-    else
-        echo 'listen 80;' >> ${FILE_CONF};
-        echo "ssl ${1} not found >> ${SSL_CERTIFICATE} -> ${SSL_CERTIFICATE_KEY}"
-    fi;
-}
+jq --compact-output --null-input '
+    { REACT_APP_BACKEND_URL: env.REACT_APP_BACKEND_URL,
+      REACT_APP_HOURS_CLOSE_TICKETS_AUTO: env.REACT_APP_HOURS_CLOSE_TICKETS_AUTO }
+    | "window.ENV=\(tojson);"
+' --raw-output > "${PUBLIC_HTML}lawet-env.js"
+sed -i 's|<noscript id="env-insertion-point"></noscript>|<script src="/lawet-env.js"></script>|' "${PUBLIC_HTML}index.html"
 
-_writeFrontendEnvVars;
-_writeNginxEnvVars;
-
-_addSslConfig 'backend'
-_addSslConfig 'frontend'
+envsubst '${FRONTEND_SERVER_NAME} ${BACKEND_SERVER_NAME}' \
+    < /etc/nginx/lawet.conf.template > /etc/nginx/conf.d/default.conf

@@ -1,0 +1,3 @@
+submission/submissions.json 150 REST, 58 socket, exact event multisets
+scroll/measurements.json 115 REST, 47 socket, exact event multisets
+visual/visual.json 17 REST, 8 socket, exact event multisets

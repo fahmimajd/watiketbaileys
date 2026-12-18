@@ -1,0 +1,109 @@
+{
+  "nativeMatches": 59,
+  "candidateOnly": [
+    "queues-loading-320-dark.png",
+    "queues-empty-320-dark.png",
+    "queues-error-320-dark.png",
+    "queues-long-missing-320-dark.png",
+    "settings-denied-320-light.png"
+  ],
+  "browser": "Edg/158.0.4370.45",
+  "min": {
+    "light": {
+      "text": 5.74,
+      "control border": 3.43,
+      "icon": 4.59
+    },
+    "dark": {
+      "text": 6.3,
+      "control border": 3.47,
+      "icon": 6.3
+    }
+  },
+  "breakpoint": {
+    "767": {
+      "column": "1",
+      "left": 0,
+      "overflow": false
+    },
+    "768": {
+      "column": "2",
+      "left": 60,
+      "overflow": false
+    }
+  },
+  "focus": {
+    "light": {
+      "region": true,
+      "width": "2px",
+      "fg": "rgb(20, 107, 83)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 6.45
+    },
+    "dark": {
+      "region": true,
+      "width": "2px",
+      "fg": "rgb(75, 185, 154)",
+      "bg": "rgb(23, 24, 27)",
+      "ratio": 7.36
+    }
+  },
+  "zoom": {
+    "left": 0,
+    "right": 320,
+    "clientWidth": 318,
+    "scrollWidth": 520
+  },
+  "queueRows": [
+    {
+      "height": 177,
+      "cells": [
+        54,
+        7,
+        256,
+        0
+      ]
+    },
+    {
+      "height": 61,
+      "cells": [
+        8,
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "reducedMotion": [
+    {
+      "animation": "1e-05s",
+      "transition": "1e-05s",
+      "scroll": "auto"
+    },
+    {
+      "animation": "1e-05s",
+      "transition": "1e-05s",
+      "scroll": "auto"
+    }
+  ],
+  "journeys": [
+    [
+      "contacts: debounce, page 2, empty/error/recovery, validation, CRUD and confirmation",
+      "users: debounce, page 2, empty/error/recovery, validation, CRUD and confirmation",
+      "contact import and ticket creation",
+      "operator contact role and account dialog"
+    ],
+    [
+      "connection dates and session transitions",
+      "connection CRUD, validation and queue selection",
+      "queue color, wrapping, picker, CRUD and silent cancel",
+      "operator Connections visible and Queues absent from navigation"
+    ],
+    [
+      "Settings grouping, read-only token, immediate writes, rejection and socket state",
+      "Quick Answers debounce, filtered paging, loading, empty, error, recovery and obsolete failure",
+      "Quick Answers CRUD, validation, socket updates and silent cancel",
+      "Operator Quick Answers visibility and direct Settings denial after refresh"
+    ]
+  ]
+}

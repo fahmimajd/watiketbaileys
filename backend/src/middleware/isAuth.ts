@@ -1,42 +1,14 @@
-import { verify } from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
+import { accessIdentity, assertLiveAccess } from "../services/AuthServices/BrowserSessions";
 
-import AppError from "../errors/AppError";
-import authConfig from "../config/auth";
+export const accessClaims = async (token?: string): Promise<Request["user"]> => {
+  const claims = accessIdentity(token);
+  return { id: String(claims.id), profile: await assertLiveAccess(claims) };
+};
 
-interface TokenPayload {
-  id: string;
-  username: string;
-  profile: string;
-  iat: number;
-  exp: number;
-}
-
-const isAuth = (req: Request, res: Response, next: NextFunction): void => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader) {
-    throw new AppError("ERR_SESSION_EXPIRED", 401);
-  }
-
-  const [, token] = authHeader.split(" ");
-
-  try {
-    const decoded = verify(token, authConfig.secret);
-    const { id, profile } = decoded as TokenPayload;
-
-    req.user = {
-      id,
-      profile
-    };
-  } catch (err) {
-    throw new AppError(
-      "Invalid token. We'll try to assign a new one on next request",
-      403
-    );
-  }
-
-  return next();
+const isAuth = async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
+  req.user = await accessClaims(req.headers.authorization?.match(/^Bearer (\S+)$/i)?.[1]);
+  next();
 };
 
 export default isAuth;

@@ -1,0 +1,15 @@
+{
+  "index": "d623407ce89452f92261692141c0b64522090571e2d7a6bd4dab6d79d2689598",
+  "js": {
+    "file": "static/index-DNcianyK.js",
+    "bytes": 2269927,
+    "gzip": 576402,
+    "sha256": "af79d51152724b7cf03c79d1f51a91991d967cd38757cf6bd31eb038ee2fdbab"
+  },
+  "css": {
+    "file": "static/index-K4Ut7HWN.css",
+    "bytes": 14821,
+    "gzip": 3089,
+    "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+  }
+}

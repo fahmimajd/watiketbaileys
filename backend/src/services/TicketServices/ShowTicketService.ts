@@ -1,12 +1,17 @@
+import { Transaction } from "sequelize";
 import Ticket from "../../models/Ticket";
 import AppError from "../../errors/AppError";
 import Contact from "../../models/Contact";
 import User from "../../models/User";
 import Queue from "../../models/Queue";
 import Whatsapp from "../../models/Whatsapp";
+import { TicketActor, canReadTicket } from "./TicketAccess";
 
-const ShowTicketService = async (id: string | number): Promise<Ticket> => {
+const ShowTicketService = async (
+  id: string | number, actor?: TicketActor, transaction?: Transaction
+): Promise<Ticket> => {
   const ticket = await Ticket.findByPk(id, {
+    transaction,
     include: [
       {
         model: Contact,
@@ -32,7 +37,7 @@ const ShowTicketService = async (id: string | number): Promise<Ticket> => {
     ]
   });
 
-  if (!ticket) {
+  if (!ticket || (actor && !canReadTicket(actor, ticket))) {
     throw new AppError("ERR_NO_TICKET_FOUND", 404);
   }
 

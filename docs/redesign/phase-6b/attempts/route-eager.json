@@ -1,0 +1,16 @@
+{
+  "status": "fail",
+  "denied": [],
+  "attempts": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    }
+  ],
+  "shellStable": false,
+  "browser": "Edg/158.0.4370.45",
+  "unauthorizedAssets": [
+    "/static/index-CS5iSTEr.js"
+  ]
+}

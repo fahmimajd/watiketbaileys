@@ -1,0 +1,164 @@
+a60d3d1477574404fb3c1df056cf2f19b6e46d15
+ M backend/src/controllers/SettingController.ts
+ M backend/src/libs/socket.ts
+ M backend/src/services/SettingServices/ListSettingByValueService.ts
+ M frontend/index.html
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/public/android-chrome-192x192.png
+ M frontend/public/apple-touch-icon.png
+ M frontend/public/favicon-16x16.png
+ M frontend/public/favicon-32x32.png
+ M frontend/public/favicon.ico
+ M frontend/public/manifest.json
+ M frontend/public/mstile-150x150.png
+ M frontend/src/App.jsx
+ M frontend/src/components/Audio/index.jsx
+ M frontend/src/components/BackdropLoading/index.jsx
+ M frontend/src/components/ContactDrawer/index.jsx
+ M frontend/src/components/ContactDrawerSkeleton/index.jsx
+ M frontend/src/components/ContactModal/index.jsx
+ M frontend/src/components/LocationPreview/index.jsx
+ M frontend/src/components/MessageInput/index.jsx
+ M frontend/src/components/MessagesList/index.jsx
+ M frontend/src/components/ModalImageCors/index.jsx
+ M frontend/src/components/NotificationsPopOver/index.jsx
+ M frontend/src/components/QrcodeModal/index.jsx
+ M frontend/src/components/QueueModal/index.jsx
+ M frontend/src/components/QuickAnswersModal/index.jsx
+ M frontend/src/components/Ticket/index.jsx
+ M frontend/src/components/TicketActionButtons/index.jsx
+ M frontend/src/components/TicketHeader/index.jsx
+ M frontend/src/components/TicketHeaderSkeleton/index.jsx
+ M frontend/src/components/TicketInfo/index.jsx
+ M frontend/src/components/TicketListItem/index.jsx
+ M frontend/src/components/TicketOptionsMenu/index.jsx
+ M frontend/src/components/TicketsList/index.jsx
+ M frontend/src/components/TicketsListSkeleton/index.jsx
+ M frontend/src/components/TicketsManager/index.jsx
+ M frontend/src/components/TicketsQueueSelect/index.jsx
+ M frontend/src/components/TransferTicketModal/index.jsx
+ M frontend/src/components/UserModal/index.jsx
+ M frontend/src/components/VcardPreview/index.jsx
+ M frontend/src/components/WhatsAppModal/index.jsx
+ M frontend/src/context/DarkMode/index.jsx
+ M frontend/src/errors/toastError.js
+ M frontend/src/hooks/useDashboardMetrics/index.js
+ M frontend/src/hooks/useTickets/index.js
+ M frontend/src/index.jsx
+ M frontend/src/layout/MainListItems.jsx
+ M frontend/src/layout/index.jsx
+ M frontend/src/pages/Connections/index.jsx
+ M frontend/src/pages/Contacts/index.jsx
+ M frontend/src/pages/Dashboard/Chart.jsx
+ D frontend/src/pages/Dashboard/Title.jsx
+ M frontend/src/pages/Dashboard/index.jsx
+ M frontend/src/pages/Login/index.jsx
+ M frontend/src/pages/Queues/index.jsx
+ M frontend/src/pages/QuickAnswers/index.jsx
+ M frontend/src/pages/Settings/index.jsx
+ M frontend/src/pages/Signup/index.jsx
+ M frontend/src/pages/Tickets/index.jsx
+ M frontend/src/pages/Users/index.jsx
+ M frontend/src/routes/Route.jsx
+ M frontend/src/routes/index.jsx
+ M frontend/src/translate/languages/en.js
+ M frontend/src/translate/languages/es.js
+ M frontend/src/translate/languages/pt.js
+?? docs/redesign/PROJECT-RULES.md
+?? docs/redesign/REGRESSION-GATE.md
+?? frontend/parity/auth.mjs
+?? frontend/parity/browser.mjs
+?? frontend/parity/compare-phase2.mjs
+?? frontend/parity/composer.mjs
+?? frontend/parity/conversation.mjs
+?? frontend/parity/dashboard.mjs
+?? frontend/parity/fixture.mjs
+?? frontend/parity/inbox.mjs
+?? frontend/parity/inspector.mjs
+?? frontend/parity/lawet-shell.mjs
+?? frontend/parity/maintenance.mjs
+?? frontend/parity/management-visual.mjs
+?? frontend/parity/management.mjs
+?? frontend/parity/refinement.mjs
+?? frontend/parity/reliability-scroll.mjs
+?? frontend/parity/reliability-submit.mjs
+?? frontend/parity/reliability-visual.mjs
+?? frontend/parity/run.mjs
+?? frontend/parity/settings-security.cjs
+?? frontend/public/LUCIDE-LICENSE.txt
+?? frontend/public/sapuan.svg
+?? frontend/src/components/AuthFormLayout/index.jsx
+?? frontend/src/components/ManagementList/dialogStyles.js
+?? frontend/src/components/ManagementList/index.jsx
+?? frontend/src/theme.js
+ backend/src/controllers/SettingController.ts       |  21 +-
+ backend/src/libs/socket.ts                         |   3 +-
+ .../SettingServices/ListSettingByValueService.ts   |   2 +-
+ frontend/index.html                                |   9 +-
+ frontend/package-lock.json                         |  16 +
+ frontend/package.json                              |   1 +
+ frontend/public/android-chrome-192x192.png         | Bin 3127 -> 4465 bytes
+ frontend/public/apple-touch-icon.png               | Bin 2573 -> 4635 bytes
+ frontend/public/favicon-16x16.png                  | Bin 638 -> 501 bytes
+ frontend/public/favicon-32x32.png                  | Bin 1027 -> 992 bytes
+ frontend/public/favicon.ico                        | Bin 15086 -> 4188 bytes
+ frontend/public/manifest.json                      |   8 +-
+ frontend/public/mstile-150x150.png                 | Bin 3253 -> 3793 bytes
+ frontend/src/App.jsx                               |  69 +-
+ frontend/src/components/Audio/index.jsx            |   4 +-
+ frontend/src/components/BackdropLoading/index.jsx  |  11 +-
+ frontend/src/components/ContactDrawer/index.jsx    | 266 +++---
+ .../src/components/ContactDrawerSkeleton/index.jsx |  33 +-
+ frontend/src/components/ContactModal/index.jsx     |  67 +-
+ frontend/src/components/LocationPreview/index.jsx  |  24 +-
+ frontend/src/components/MessageInput/index.jsx     | 905 +++++++++------------
+ frontend/src/components/MessagesList/index.jsx     | 579 ++++++-------
+ frontend/src/components/ModalImageCors/index.jsx   |   8 +-
+ .../src/components/NotificationsPopOver/index.jsx  |   4 +-
+ frontend/src/components/QrcodeModal/index.jsx      |  25 +-
+ frontend/src/components/QueueModal/index.jsx       |  26 +-
+ .../src/components/QuickAnswersModal/index.jsx     |  29 +-
+ frontend/src/components/Ticket/index.jsx           | 122 ++-
+ .../src/components/TicketActionButtons/index.jsx   | 133 +--
+ frontend/src/components/TicketHeader/index.jsx     |  73 +-
+ .../src/components/TicketHeaderSkeleton/index.jsx  |   6 +-
+ frontend/src/components/TicketInfo/index.jsx       |  89 +-
+ frontend/src/components/TicketListItem/index.jsx   | 247 +++---
+ .../src/components/TicketOptionsMenu/index.jsx     | 135 +--
+ frontend/src/components/TicketsList/index.jsx      |  56 +-
+ .../src/components/TicketsListSkeleton/index.jsx   |  55 +-
+ frontend/src/components/TicketsManager/index.jsx   | 238 +++---
+ .../src/components/TicketsQueueSelect/index.jsx    |  30 +-
+ .../src/components/TransferTicketModal/index.jsx   |  33 +-
+ frontend/src/components/UserModal/index.jsx        |  42 +-
+ frontend/src/components/VcardPreview/index.jsx     |  20 +-
+ frontend/src/components/WhatsAppModal/index.jsx    |  15 +-
+ frontend/src/context/DarkMode/index.jsx            |  45 +-
+ frontend/src/errors/toastError.js                  |   6 +-
+ frontend/src/hooks/useDashboardMetrics/index.js    |   4 +-
+ frontend/src/hooks/useTickets/index.js             |   8 +-
+ frontend/src/index.jsx                             |  18 +-
+ frontend/src/layout/MainListItems.jsx              | 271 ++++--
+ frontend/src/layout/index.jsx                      | 279 ++-----
+ frontend/src/pages/Connections/index.jsx           | 244 ++----
+ frontend/src/pages/Contacts/index.jsx              |  70 +-
+ frontend/src/pages/Dashboard/Chart.jsx             |  74 +-
+ frontend/src/pages/Dashboard/Title.jsx             |  12 -
+ frontend/src/pages/Dashboard/index.jsx             | 327 +++-----
+ frontend/src/pages/Login/index.jsx                 | 159 +---
+ frontend/src/pages/Queues/index.jsx                | 147 ++--
+ frontend/src/pages/QuickAnswers/index.jsx          |  66 +-
+ frontend/src/pages/Settings/index.jsx              | 316 +++----
+ frontend/src/pages/Signup/index.jsx                | 194 ++---
+ frontend/src/pages/Tickets/index.jsx               | 122 +--
+ frontend/src/pages/Users/index.jsx                 |  58 +-
+ frontend/src/routes/Route.jsx                      |   4 +-
+ frontend/src/routes/index.jsx                      |   3 +-
+ frontend/src/translate/languages/en.js             | 104 ++-
+ frontend/src/translate/languages/es.js             | 105 ++-
+ frontend/src/translate/languages/pt.js             | 103 ++-
+ 66 files changed, 2844 insertions(+), 3299 deletions(-)
+.git
+.git
+v24.13.0

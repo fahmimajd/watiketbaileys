@@ -1,0 +1,88 @@
+- generic [ref=e28]:
+  - link "Lewati ke konten" [ref=e29] [cursor=pointer]:
+    - /url: "#workspace-content"
+  - banner [ref=e30]:
+    - generic [ref=e31]: Lawet Kebumen
+    - switch "Mode gelap" [ref=e39] [cursor=pointer]
+    - button "Buka notifikasi" [ref=e42] [cursor=pointer]:
+      - generic [ref=e43]: "0"
+    - button "Akun" [ref=e49] [cursor=pointer]
+  - navigation "Navigasi ruang kerja" [ref=e55]:
+    - button "Perluas bilah samping" [ref=e56] [cursor=pointer]
+    - link "Dasbor" [ref=e61] [cursor=pointer]:
+      - /url: /
+    - link "Koneksi" [ref=e67] [cursor=pointer]:
+      - /url: /connections
+    - link "Percakapan" [ref=e72] [cursor=pointer]:
+      - /url: /tickets
+    - link "Kontak" [ref=e76] [cursor=pointer]:
+      - /url: /contacts
+    - link "Balasan Cepat" [ref=e81] [cursor=pointer]:
+      - /url: /quickAnswers
+  - main [ref=e85]:
+    - generic [ref=e86]:
+      - region "Percakapan" [ref=e87]:
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - heading "Kotak masuk" [level=1] [ref=e90]
+            - button "Percakapan baru" [ref=e91] [cursor=pointer]:
+              - generic [ref=e92]: Baru
+            - generic [ref=e95]:
+              - button "Antrean" [ref=e96] [cursor=pointer]
+              - textbox [aria-hidden]: "1"
+              - group [aria-hidden]
+          - tablist "Tampilan percakapan" [ref=e99]:
+            - tab "Kotak masuk" [selected] [ref=e100] [cursor=pointer]
+            - tab "Selesai" [ref=e102] [cursor=pointer]
+            - tab "Cari" [ref=e104] [cursor=pointer]
+          - tabpanel "Kotak masuk" [ref=e110]:
+            - tablist "Kotak masuk" [ref=e113]:
+              - tab "Sedang ditangani 1" [selected] [ref=e114] [cursor=pointer]:
+                - generic [ref=e115]:
+                  - text: Sedang ditangani
+                  - generic [ref=e116]: "1"
+              - tab "Antrean" [ref=e117] [cursor=pointer]
+            - list [ref=e122]:
+              - button "STG Intake Synthetic Intake 13:30 STG-001 synthetic intake STG Intake · Anda" [ref=e123] [cursor=pointer]:
+                - generic "STG Intake" [ref=e124]
+                - generic [aria-hidden] [ref=e126]: SI
+                - generic [ref=e127]:
+                  - generic [ref=e128]:
+                    - generic "Synthetic Intake" [ref=e129]
+                    - generic [ref=e130]: 13:30
+                  - generic "STG-001 synthetic intake" [ref=e132]
+                  - generic "STG Intake · Anda" [ref=e133]
+              - separator [ref=e134]
+      - region "Percakapan" [ref=e135]:
+        - generic [ref=e138]:
+          - generic [ref=e139]:
+            - button "Kembali ke kotak masuk" [ref=e140] [cursor=pointer]
+            - 'button "Detail kontak: Synthetic Intake #1" [ref=e144] [cursor=pointer]':
+              - generic [ref=e145]:
+                - 'generic "Synthetic Intake #1" [ref=e146]'
+                - 'generic "Ditugaskan kepada: agent a" [ref=e147]'
+            - generic [ref=e153]:
+              - generic [ref=e154]: Terbuka
+              - button "Tindakan" [ref=e155] [cursor=pointer]
+              - button "Selesaikan" [ref=e162] [cursor=pointer]
+          - generic [ref=e166]:
+            - time [ref=e167]: 15/12/2026
+            - generic [ref=e168]:
+              - button "Unduh" [ref=e170] [cursor=pointer]
+              - separator [ref=e176]
+              - generic [ref=e177]:
+                - generic [ref=e178]: Synthetic private attachment
+                - generic [ref=e179]:
+                  - time [ref=e180]: 16:28
+                  - button "Opsi pesan" [ref=e181] [cursor=pointer]
+          - generic [ref=e187]:
+            - textbox "Pesan" [active] [ref=e189]:
+              - /placeholder: Ketik pesan atau tekan ''/'' untuk memakai balasan cepat.
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - button "Emoji" [ref=e192] [cursor=pointer]
+                - button "Lampirkan berkas" [ref=e197] [cursor=pointer]
+                - button "Balasan cepat" [ref=e201] [cursor=pointer]
+                - button "Tanda tangan" [pressed] [ref=e205] [cursor=pointer]:
+                  - generic [ref=e206]: Tanda tangan aktif
+              - button "Rekam suara" [ref=e210] [cursor=pointer]

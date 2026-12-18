@@ -1,0 +1,54 @@
+
+> frontend@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 D:/app/watiket/frontend
+
+ ✓ src/services/socket-io.test.js > keeps one idle socket and retains a room until its last listener leaves 6ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads an old cross-origin spreadsheet with its original filename 8ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads a captioned legacy spreadsheet with an Excel extension 1ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  12:58:58
+   Duration  23.38s (environment 88%, import 10%, transform 1%)
+
+
+> frontend@0.1.0 build
+> vite build --outDir C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build --bypass-lock
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 9961 modules transformed.
+
+(!) outDir C:\Users\DUKCAPIL\AppData\Local\Temp\lawet3c-base-mXJmr2\build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build/index.html                     0.78 kB │ gzip:   0.42 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build/static/sound-B8Ozh01y.mp3     52.24 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build/static/index-K4Ut7HWN.css     14.82 kB │ gzip:   3.09 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build/static/howler-6_B8w1XD.js     35.91 kB │ gzip:   9.58 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet3c-base-mXJmr2/build/static/index-Dup4GoXD.js   2,267.30 kB │ gzip: 577.10 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 36.37s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 1.7s of the 36.1s build (5%).
+
+  total  %build  calls    avg   max  callback
+   1.0s      3%      2  514ms  1.0s  plugin vite:css-post · renderChunk
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+frontend@0.1.0 D:\app\watiket\frontend
+├── @material-ui/core@4.12.4
+├── lucide-react@1.86.0
+├── react-dom@16.14.0
+└── react@16.14.0
+

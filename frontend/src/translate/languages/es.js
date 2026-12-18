@@ -1,6 +1,59 @@
 const messages = {
   es: {
     translations: {
+      validation: {
+        required: "Campo obligatorio",
+        tooShort: "¡Demasiado corto!",
+        tooLong: "¡Demasiado largo!",
+        email: "Correo electrónico no válido",
+        colorRequired: "El color es obligatorio",
+      },
+      roles: {
+        admin: "Administrador",
+        user: "Usuario",
+      },
+      errors: { generic: "¡Se produjo un error!" },
+      routeLoad: { loading: "Cargando página…", error: "No se pudo cargar esta página.", reload: "Recargar página" },
+      media: { image: "imagen" },
+      toast: { close: "cerrar" },
+      autocomplete: {
+        loading: "Cargando…",
+        noOptions: "No hay opciones",
+        clear: "Borrar",
+        open: "Abrir",
+        close: "Cerrar",
+      },
+      emojiPicker: {
+        title: "Selector de emojis",
+        search: "Buscar",
+        clear: "Borrar",
+        notfound: "No se encontraron emojis",
+        categorieslabel: "Categorías de emojis",
+        categories: {
+          search: "Resultados de búsqueda",
+          recent: "Más usados",
+          people: "Caras y personas",
+          nature: "Animales y naturaleza",
+          foods: "Comida y bebida",
+          activity: "Actividades",
+          places: "Viajes y lugares",
+          objects: "Objetos",
+          symbols: "Símbolos",
+          flags: "Banderas",
+          custom: "Personalizados",
+        },
+      },
+      management: {
+        search: "Buscar registros",
+        avatar: "Avatar",
+        openChat: "Abrir chat",
+        edit: "Editar",
+        delete: "Eliminar",
+        loading: "Cargando registros…",
+        empty: "No se encontraron registros.",
+        loadError: "No se pudieron cargar los registros.",
+        scrollHint: "Desplázate hacia los lados para ver más columnas.",
+      },
       signup: {
         title: "Registro",
         toasts: {
@@ -15,6 +68,7 @@ const messages = {
         },
         buttons: {
           submit: "Regístrate",
+          submitting: "Registrando…",
           login: "¿Ya tienes una cuenta? ¡Inicia sesión!",
         },
       },
@@ -26,19 +80,41 @@ const messages = {
         },
         buttons: {
           submit: "Ingresa",
+          submitting: "Iniciando sesión…",
           register: "¿No tienes cuenta? ¡Regístrate!",
         },
       },
       auth: {
+        showPassword: "Mostrar contraseña",
         toasts: {
           success: "¡Inicio de sesión exitoso!",
         },
       },
       dashboard: {
         charts: {
+          hourly: "Tickets creados por hora",
           perDay: {
             title: "Tickets hoy: ",
           },
+        },
+        operators: {
+          title: "Actividad de operadores",
+          name: "Operador",
+          open: "Abiertos",
+          pending: "En espera",
+          closed: "Cerrados",
+          total: "Total",
+          lastActive: "Última actividad",
+        },
+        states: {
+          countLoading: "Cargando total…",
+          countError: "No se pudo cargar el total.",
+          chartLoading: "Cargando los tickets de hoy…",
+          chartError: "No se pudieron cargar los tickets de hoy.",
+          chartEmpty: "Hoy no se han creado tickets.",
+          operatorsLoading: "Cargando la actividad de los operadores…",
+          operatorsError: "No se pudo cargar la actividad de los operadores.",
+          operatorsEmpty: "No hay actividad de operadores.",
         },
         messages: {
           inAttendance: {
@@ -53,6 +129,7 @@ const messages = {
         }
       },
       connections: {
+        status: { CONNECTED: "Conectado", DISCONNECTED: "Desconectado", OPENING: "Conectando", PAIRING: "Vinculando", TIMEOUT: "Tiempo agotado", qrcode: "Pendiente de escanear el QR", unknown: "Desconocido" },
         title: "Conexiones",
         toasts: {
           deleted:
@@ -109,6 +186,7 @@ const messages = {
         form: {
           name: "Nombre",
           default: "Por Defecto",
+          farewellMessage: "Mensaje de despedida",
         },
         buttons: {
           okAdd: "Agregar",
@@ -119,6 +197,8 @@ const messages = {
       },
       qrCode: {
         message: "Lée el código QR para empezar la sesión.",
+        title: "Escanear código QR de WhatsApp",
+        waiting: "Esperando código QR…",
       },
       contacts: {
         title: "Contactos",
@@ -156,6 +236,7 @@ const messages = {
           name: "Nombre",
           number: "Número de Whatsapp",
           email: "Correo Electrónico",
+          emailPlaceholder: "Dirección de correo electrónico",
           extraName: "Nombre del Campo",
           extraValue: "Valor",
         },
@@ -198,6 +279,7 @@ const messages = {
           okEdit: "Ahorrar",
           cancel: "Cancelar",
         },
+        success: "Cola guardada correctamente",
       },
       userModal: {
         title: {
@@ -217,21 +299,27 @@ const messages = {
           cancel: "Cancelar",
         },
         success: "Usuario guardado satisfactoriamente.",
+        passwordVisibility: "Cambiar la visibilidad de la contraseña",
       },
       chat: {
+        conversation: "Conversación",
+        backToInbox: "Volver a la bandeja",
+        ticketViews: "Vistas de tickets",
         noTicketMessage: "Selecciona un ticket para empezar a chatear.",
       },
       ticketsManager: {
         buttons: {
           newTicket: "Nuevo",
+          newConversation: "Nueva conversación",
         },
       },
       ticketsQueueSelect: {
-        placeholder: "Linhas",
+        placeholder: "Colas",
       },
       tickets: {
         toasts: {
           deleted: "El ticket en el que estabas ha sido borrado.",
+          deleteSuccess: "Ticket eliminado correctamente.",
         },
         notification: {
           message: "Mensaje de",
@@ -264,10 +352,19 @@ const messages = {
       ticketsList: {
         pendingHeader: "Cola",
         assignedHeader: "Trabajando en",
-        noTicketsTitle: "¡Nada acá!",
+        noTicketsTitle: "No hay tickets",
         connectionTitle: "Conexión que se está utilizando actualmente.",
-        noTicketsMessage:
-          "No se encontraron tickets con este estado o término de búsqueda",
+        noTicketsMessage: "Aquí aparecerán los tickets de esta vista.",
+        noSearchTitle: "Buscar tickets",
+        noSearchMessage: "Busca por contacto, teléfono o texto del mensaje.",
+        noResultsTitle: "No hay tickets que coincidan",
+        noResultsMessage: "Prueba otra búsqueda o cambia el filtro de colas.",
+        loading: "Cargando tickets",
+        noQueue: "Sin cola",
+        assignedToYou: "Tú",
+        assigned: "Asignado",
+        unassigned: "Sin asignar",
+        unread: "Sin leer: {{count}}",
         buttons: {
           accept: "Acceptar",
         },
@@ -282,6 +379,12 @@ const messages = {
         },
       },
       mainDrawer: {
+        navigation: "Navegación del espacio de trabajo",
+        menu: "Menú",
+        closeNavigation: "Cerrar menú",
+        collapseNavigation: "Contraer barra lateral",
+        expandNavigation: "Expandir barra lateral",
+        skip: "Saltar al contenido",
         listItems: {
           dashboard: "Dashboard",
           connections: "Conexiones",
@@ -294,6 +397,8 @@ const messages = {
           settings: "Configuración",
         },
         appBar: {
+          darkMode: "Modo oscuro",
+          account: "Cuenta",
           user: {
             profile: "Perfil",
             logout: "Cerrar Sesión",
@@ -301,10 +406,12 @@ const messages = {
         },
       },
       notifications: {
+        open: "Abrir notificaciones",
         noTickets: "Sin notificaciones.",
       },
       queues: {
         title: "Linhas",
+        toasts: { deleted: "¡Cola eliminada correctamente!" },
         table: {
           name: "Nombre",
           color: "Color",
@@ -367,6 +474,16 @@ const messages = {
       settings: {
         success: "Configuración guardada satisfactoriamente.",
         title: "Configuración",
+        loading: "Cargando la configuración…",
+        denied: "Solo los administradores pueden ver la configuración.",
+        loadError: "No se pudo cargar la configuración.",
+        sections: { account: "Creación de cuentas", integration: "API de integración", reply: "Respuesta fuera de horario", hours: "Horario de atención" },
+        fields: {
+          token: "Token de API", autoReply: "Respuesta automática", replyMessage: "Mensaje de respuesta",
+          start: "Inicio (HH:mm)", end: "Fin (HH:mm)", days: "Días laborables", offset: "Diferencia con UTC (minutos)",
+          daysHelp: "Separa los días con comas. El 0 es domingo y el 6 es sábado.",
+          offsetHelp: "Usa 420 para UTC+7 o -60 para UTC-1.",
+        },
         settings: {
           userCreation: {
             name: "Creación de usuarios",
@@ -380,6 +497,8 @@ const messages = {
       messagesList: {
         header: {
           assignedTo: "Asignado a:",
+          unassigned: "Sin asignar",
+          status: { open: "Abierto", pending: "Pendiente", closed: "Resuelto" },
           buttons: {
             return: "Devolver",
             resolve: "Resolver",
@@ -387,21 +506,49 @@ const messages = {
             accept: "Aceptar",
           },
         },
+        ack: { pending: "Enviando", sent: "Enviado", acknowledged: "Confirmado", read: "Leído" },
+        media: { openLocation: "Abrir ubicación", startChat: "Iniciar chat", download: "Descargar" },
       },
       messagesInput: {
+        actions: "Acciones del mensaje",
         placeholderOpen: "Escriba un mensaje o presione '' / '' para usar las respuestas rápidas registradas",
         placeholderClosed:
           "Vuelva a abrir o acepte este ticket para enviar un mensaje.",
         signMessage: "Firmar",
+        signOn: "Firmar: sí",
+        signOff: "Firmar: no",
+        editor: "Mensaje",
+        emoji: "Emoji",
+        attach: "Adjuntar archivos",
+        quickAnswers: "Respuestas rápidas",
+        cancelReply: "Cancelar respuesta",
+        cancelAttachment: "Cancelar adjunto",
+        sendAttachment: "Enviar adjunto",
+        record: "Grabar audio",
+        cancelRecording: "Cancelar grabación",
+        sendRecording: "Enviar grabación",
+        send: "Enviar mensaje",
+        sending: "Enviando",
+        recordingReady: "Grabación lista",
+        recordingTooShort: "La grabación es demasiado corta para enviarla.",
+        deliveryUnknown: "No se pudo confirmar el envío. Revise la conversación antes de volver a enviar.",
       },
       contactDrawer: {
         header: "Detalles del contacto",
         buttons: {
+          close: "Cerrar detalles del contacto",
           edit: "Editar contacto",
         },
         extraInfo: "Otra información",
+        ticket: "Detalles del ticket",
+        ticketNumber: "Número de ticket",
+        status: "Estado",
+        queue: "Cola",
+        assignee: "Asignado a",
+        removeAttribute: "Quitar campo de información {{index}}",
       },
       ticketOptionsMenu: {
+        actions: "Acciones",
         delete: "Borrar",
         transfer: "Transferir",
         confirmationModal: {
@@ -465,6 +612,7 @@ const messages = {
         ERR_NO_TICKET_FOUND: "No se encontró ningún ticket con este ID.",
         ERR_NO_USER_FOUND: "No se encontró ningún usuario con este ID.",
         ERR_NO_WAPP_FOUND: "No se encontró WhatsApp con este ID.",
+        ERR_WHATSAPP_REMOTE_UNLINK_UNCONFIRMED: "Conexión local cerrada. WhatsApp no confirmó la desvinculación.",
         ERR_CREATING_MESSAGE: "Error al crear el mensaje en la base de datos.",
         ERR_CREATING_TICKET: "Error al crear el ticket en la base de datos.",
         ERR_FETCH_WAPP_MSG:

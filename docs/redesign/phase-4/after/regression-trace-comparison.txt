@@ -1,0 +1,55 @@
+Phase 3C → final submission/submissions.json : 150 REST exact multiset, 58 Socket.IO exact ordered
+  REST changes at 1-based positions: [[24,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[25,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[80,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[81,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[86,"GET /tickets/104 {} (200)","POST /messages/104/read {} (200)"],[87,"POST /messages/104/read {} (200)","GET /tickets/104 {} (200)"],[134,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[135,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final submission/submissions.json : 150 REST exact multiset, 58 Socket.IO exact ordered
+  REST changes at 1-based positions: [[9,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[10,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[122,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[123,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[134,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[135,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[144,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[145,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final scroll/measurements.json : 115 REST exact multiset, 47 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /users/21 {} (200)","GET /whatsapp {} (200)"],[4,"GET /whatsapp {} (200)","GET /users/21 {} (200)"],[9,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[10,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[27,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[28,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[39,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[40,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[59,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[60,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[78,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[79,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final scroll/measurements.json : 115 REST exact multiset, 47 Socket.IO exact ordered
+  REST changes at 1-based positions: [[27,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[28,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[39,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[40,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[52,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[53,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[90,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[91,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final visual/visual.json : 17 REST exact multiset, 8 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/21 {} (200)"],[4,"GET /users/21 {} (200)","GET /whatsapp {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final visual/visual.json : 17 REST exact multiset, 8 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/21 {} (200)"],[4,"GET /users/21 {} (200)","GET /whatsapp {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final parity/browser-parity.json : 118 REST exact multiset, 101 Socket.IO exact multiset
+  REST changes at 1-based positions: [[13,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[14,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","GET /tickets/101 {} (200)"],[15,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"],[16,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)"],[17,"POST /messages/101/read {} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)"],[68,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[69,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[107,"GET /users/21 {} (200)","GET /whatsapp {} (200)"],[108,"GET /whatsapp {} (200)","GET /users/21 {} (200)"]]
+  Socket.IO changes at 1-based positions: [[16,"{\"connection\":1,\"event\":\"disconnect\"}","{\"connection\":2,\"event\":\"joinChatBox\",\"room\":\"102\"}"],[17,"{\"connection\":2,\"event\":\"joinChatBox\",\"room\":\"102\"}","{\"connection\":2,\"event\":\"leaveRoom\",\"room\":\"101\"}"],[18,"{\"connection\":2,\"event\":\"leaveRoom\",\"room\":\"101\"}","{\"connection\":1,\"event\":\"disconnect\"}"]]
+Untouched Phase 4 → final parity/browser-parity.json : 118 REST exact multiset, 101 Socket.IO exact ordered
+  REST changes at 1-based positions: [[13,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","POST /messages/101/read {} (200)"],[14,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)","GET /tickets/101 {} (200)"],[15,"GET /tickets/101 {} (200)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"],[16,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)"],[17,"POST /messages/101/read {} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)"],[68,"GET /tickets/102 {} (200)","POST /messages/102/read {} (200)"],[69,"POST /messages/102/read {} (200)","GET /tickets/102 {} (200)"],[78,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[]\"} (200)","POST /auth/refresh_token {} (200)"],[79,"POST /auth/refresh_token {} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[]\"} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final conversation/measurements.json operator: 76 REST exact multiset, 37 Socket.IO exact ordered
+  REST changes at 1-based positions: []
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final conversation/measurements.json admin: 39 REST exact multiset, 19 Socket.IO exact ordered
+  REST changes at 1-based positions: [[37,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","GET /tickets/999 {} (404)"],[38,"GET /tickets/999 {} (404)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final conversation/measurements.json operator: 76 REST exact multiset, 37 Socket.IO exact ordered
+  REST changes at 1-based positions: [[41,"POST /messages/103/read {} (200)","GET /tickets/103 {} (200)"],[42,"GET /tickets/103 {} (200)","POST /messages/103/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final conversation/measurements.json admin: 39 REST exact multiset, 19 Socket.IO exact ordered
+  REST changes at 1-based positions: []
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final composer/composer.json operator: 39 REST exact multiset, 17 Socket.IO exact ordered
+  REST changes at 1-based positions: [[9,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[10,"GET /tickets/101 {} (200)","POST /messages/101/read {} (200)"],[22,"POST /messages/101/read {} (200)","GET /tickets/101 {} (200)"],[23,"GET /tickets/101 {} (200)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"],[24,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)"],[25,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"false\",\"queueIds\":\"[11]\"} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)"],[26,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"pending\",\"queueIds\":\"[11]\"} (200)","POST /messages/101/read {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final composer/composer.json admin: 36 REST exact multiset, 16 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/22 {} (200)"],[4,"GET /users/22 {} (200)","GET /whatsapp {} (200)"],[25,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"true\",\"queueIds\":\"[11,12]\"} (200)","POST /messages/101/read {} (200)"],[26,"POST /messages/101/read {} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"true\",\"queueIds\":\"[11,12]\"} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final composer/composer.json operator: 39 REST exact multiset, 17 Socket.IO exact ordered
+  REST changes at 1-based positions: [[22,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","GET /tickets/101 {} (200)"],[23,"GET /tickets/101 {} (200)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final composer/composer.json admin: 36 REST exact multiset, 16 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/22 {} (200)"],[4,"GET /users/22 {} (200)","GET /whatsapp {} (200)"],[22,"GET /tickets {\"withUnreadMessages\":\"true\"} (200)","GET /tickets/101 {} (200)"],[23,"GET /tickets/101 {} (200)","GET /tickets {\"withUnreadMessages\":\"true\"} (200)"],[25,"GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"true\",\"queueIds\":\"[11,12]\"} (200)","POST /messages/101/read {} (200)"],[26,"POST /messages/101/read {} (200)","GET /tickets {\"pageNumber\":\"1\",\"status\":\"open\",\"showAll\":\"true\",\"queueIds\":\"[11,12]\"} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Phase 3C → final inbox/measurements.json : 27 REST exact multiset, 30 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/22 {} (200)"],[4,"GET /users/22 {} (200)","GET /whatsapp {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Untouched Phase 4 → final inbox/measurements.json : 27 REST exact multiset, 30 Socket.IO exact ordered
+  REST changes at 1-based positions: [[3,"GET /whatsapp {} (200)","GET /users/22 {} (200)"],[4,"GET /users/22 {} (200)","GET /whatsapp {} (200)"]]
+  Socket.IO changes at 1-based positions: []
+Historical comparator JSON exactly equals both references.

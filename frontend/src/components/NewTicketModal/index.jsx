@@ -142,6 +142,11 @@ const NewTicketModal = ({ modalOpen, onClose }) => {
 				</DialogTitle>
 				<DialogContent dividers>
 					<Autocomplete
+						loadingText={i18n.t("autocomplete.loading")}
+						noOptionsText={i18n.t("autocomplete.noOptions")}
+						clearText={i18n.t("autocomplete.clear")}
+						openText={i18n.t("autocomplete.open")}
+						closeText={i18n.t("autocomplete.close")}
 						options={options}
 						loading={loading}
 						style={{ width: 300 }}

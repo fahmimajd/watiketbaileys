@@ -1,7 +1,5 @@
-import { getIO } from "../../libs/socket";
+import { publishMessageEvent } from "../../libs/socket";
 import Message from "../../models/Message";
-import Ticket from "../../models/Ticket";
-import Whatsapp from "../../models/Whatsapp";
 
 interface MessageData {
   id: string;
@@ -26,18 +24,6 @@ const CreateMessageService = async ({
     include: [
       "contact",
       {
-        model: Ticket,
-        as: "ticket",
-        include: [
-          "contact", "queue",
-          {
-            model: Whatsapp,
-            as: "whatsapp",
-            attributes: ["name"]
-          }
-        ]
-      },
-      {
         model: Message,
         as: "quotedMsg",
         include: ["contact"]
@@ -49,14 +35,7 @@ const CreateMessageService = async ({
     throw new Error("ERR_CREATING_MESSAGE");
   }
 
-  const io = getIO();
-  const rooms = [message.ticketId.toString(), message.ticket.status, "notification"];
-  io.to(rooms).emit("appMessage", {
-    action: "create",
-    message,
-    ticket: message.ticket,
-    contact: message.ticket.contact
-  }, rooms);
+  await publishMessageEvent(message, "create");
 
   return message;
 };

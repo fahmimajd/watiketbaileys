@@ -1,64 +1,87 @@
-version: '3'
-
 networks:
   whaticket:
+  sql:
+    internal: true
+
+volumes:
+  database:
+  media:
+  baileys-auth:
 
 services:
-
   backend:
-    build:
-      context: ./backend
-      dockerfile: ./Dockerfile
+    image: lawet-backend:local
+    build: ./backend
     environment:
-      - DB_HOST=mysql
-      - DB_USER=root
-      - DB_PASS=${MYSQL_ROOT_PASSWORD:-strongpassword}
-      - DB_NAME=${MYSQL_DATABASE:-whaticket}
-      - JWT_SECRET=${JWT_SECRET:-3123123213123}
-      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-75756756756}
-      - MEDIA_RECOVERY_KEY=${MEDIA_RECOVERY_KEY:?Set MEDIA_RECOVERY_KEY to 32 random bytes in base64}
-      - BACKEND_URL=${BACKEND_URL:-http://localhost}
-      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
-      - PROXY_PORT=${PROXY_PORT:-8080}
-    ports:
-      - ${BACKEND_PORT:-8080}:3000
+      DB_HOST: mysql
+      DB_USER: lawet_runtime
+      DB_PASS: ${LAWET_DB_RUNTIME_PASSWORD:?Set LAWET_DB_RUNTIME_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE:-whaticket}
+      JWT_SECRET: ${JWT_SECRET:?Set a unique JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set a unique JWT_REFRESH_SECRET}
+      MEDIA_RECOVERY_KEY: ${MEDIA_RECOVERY_KEY:?Set MEDIA_RECOVERY_KEY to 32 random bytes in base64}
+      BACKEND_URL: https://${BACKEND_SERVER_NAME:?Set BACKEND_SERVER_NAME}:${FRONTEND_SSL_PORT:-443}
+      FRONTEND_URL: https://${FRONTEND_SERVER_NAME:?Set FRONTEND_SERVER_NAME}:${FRONTEND_SSL_PORT:-443}
+      BAILEYS_AUTH_ROOT: /usr/src/app/baileys-auth
+      BAILEYS_AUTH_REQUIRE_MAPPING: 'true'
+      BAILEYS_AUTH_CONNECTION_IDS: ${BAILEYS_AUTH_CONNECTION_IDS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     volumes:
-      - ./backend/public/:/usr/src/app/public/
-      - ./backend/.wwebjs_auth/:/usr/src/app/.wwebjs_auth/
-    restart: always
-    networks:
-      - whaticket
+      - media:/usr/src/app/public
+      - baileys-auth:/usr/src/app/baileys-auth
+    stop_grace_period: 60s
+    restart: unless-stopped
+    networks: [whaticket, sql]
+
+  migrate:
+    image: lawet-backend:local
+    build: ./backend
+    command: [./node_modules/.bin/sequelize, db:migrate]
+    environment:
+      DB_HOST: mysql
+      DB_USER: lawet_migrate
+      DB_PASS: ${LAWET_DB_MIGRATE_PASSWORD:?Set LAWET_DB_MIGRATE_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE:-whaticket}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [sql]
 
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: ./Dockerfile
+    build: ./frontend
     environment:
-      - URL_BACKEND=backend:3000
-      - REACT_APP_BACKEND_URL=${BACKEND_URL:-http://localhost}:${PROXY_PORT:-8080}/
-      - FRONTEND_SERVER_NAME=${FRONTEND_SERVER_NAME}
-      - BACKEND_SERVER_NAME=${BACKEND_SERVER_NAME}
+      REACT_APP_BACKEND_URL: https://${BACKEND_SERVER_NAME:?Set BACKEND_SERVER_NAME}:${FRONTEND_SSL_PORT:-443}
+      REACT_APP_HOURS_CLOSE_TICKETS_AUTO: ${REACT_APP_HOURS_CLOSE_TICKETS_AUTO:-0}
+      FRONTEND_SERVER_NAME: ${FRONTEND_SERVER_NAME:?Set FRONTEND_SERVER_NAME}
+      BACKEND_SERVER_NAME: ${BACKEND_SERVER_NAME:?Set BACKEND_SERVER_NAME}
     ports:
-      - ${FRONTEND_PORT:-3000}:80
-      - ${FRONTEND_SSL_PORT:-3001}:443
+      - ${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_SSL_PORT:-443}:443
     volumes:
-      - ./ssl/certs/:/etc/nginx/ssl/
-      - ./ssl/www/:/var/www/letsencrypt/
-    restart: always
-    networks:
-      - whaticket
+      - ${LAWET_TLS_DIR:?Set LAWET_TLS_DIR}:/etc/nginx/ssl:ro
+    depends_on: [backend]
+    restart: unless-stopped
+    networks: [whaticket]
 
   mysql:
-    image: ${MYSQL_ENGINE:-mariadb}:${MYSQL_VERSION:-10.6}
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin    
+    image: mariadb:10.6
+    entrypoint: [bash, -ec, 'bash /lawet-init-roles.sh; install -m 0644 /lawet-init-roles.sh /docker-entrypoint-initdb.d/10-lawet-roles.sh; exec docker-entrypoint.sh "$@"', --]
+    command: [mariadbd, --character-set-server=utf8mb4, --collation-server=utf8mb4_bin]
     volumes:
-      - ./.docker/data/:/var/lib/mysql
+      - database:/var/lib/mysql
+      - ./.docker/init-roles.sh:/lawet-init-roles.sh:ro
     environment:
-      - MYSQL_DATABASE=${MYSQL_DATABASE:-whaticket}
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-strongpassword}
-      - TZ=${TZ:-America/Fortaleza}
-    ports:
-      - ${MYSQL_PORT:-3306}:3306
-    restart: always
-    networks:
-      - whaticket
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-whaticket}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      MARIADB_ROOT_HOST: localhost
+      LAWET_DB_RUNTIME_PASSWORD: ${LAWET_DB_RUNTIME_PASSWORD:?Set LAWET_DB_RUNTIME_PASSWORD}
+      LAWET_DB_MIGRATE_PASSWORD: ${LAWET_DB_MIGRATE_PASSWORD:?Set LAWET_DB_MIGRATE_PASSWORD}
+      TZ: ${TZ:-America/Fortaleza}
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [sql]

@@ -1,0 +1,5 @@
+Management 1: journey results, ordered management REST and Socket.IO records identical.
+Management 2: journey results, ordered management REST and Socket.IO records identical.
+Management 3: journey results, ordered management REST and Socket.IO records identical.
+Management visual: browser, names, responsive capture conditions, role visibility, ordered management REST and Socket.IO records identical.
+Dashboard: fixed clock, timezones, states, route guard, request arrivals, Dashboard REST and Socket.IO records identical.

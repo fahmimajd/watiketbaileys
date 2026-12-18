@@ -1,0 +1,20 @@
+{
+  "maintenance": {
+    "matches": [
+      "phase-1-6",
+      "phase-2"
+    ],
+    "omittedFields": [
+      "browser"
+    ]
+  },
+  "inbox": {
+    "reference": "phase-2/after/measurements.json",
+    "rest": 31,
+    "exactRestOrder": true,
+    "exactRestMultiset": true,
+    "exactTicketListsAndMutations": true,
+    "socket": 38,
+    "exactSocketOrderExceptConnection": true
+  }
+}

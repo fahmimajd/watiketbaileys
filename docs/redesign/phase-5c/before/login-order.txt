@@ -1,0 +1,15 @@
+Scope: first four recorded HTTP events after locating /auth/login in each retained journey. Every event shown returned HTTP 200. Order preserved.
+
+Case             Phase 5B supplemental before               Phase 5B supplemental after
+operator         login, whatsapp, whatsapp, users/21       login, whatsapp, whatsapp, users/21
+admin-zoom       login, whatsapp, whatsapp, users/22       login, whatsapp, users/22, whatsapp
+empty            login, whatsapp, whatsapp, users/21       login, whatsapp, whatsapp, users/21
+held-error       login, whatsapp, users/21, whatsapp       login, whatsapp, whatsapp, users/21
+
+Phase 5C frozen Phase 5B build, standard replay: login, whatsapp, users/21, whatsapp.
+
+Sources relative to docs/redesign:
+- phase-5b/attempts/dashboard-v4/{before,after}/dashboard.json (contracts.*.rest)
+- phase-5c/before/parity/browser-parity.json (rest.events)
+
+The current-user fetch in UserModal and the second WhatsApp fetch from its useWhatsApps hook are independent effects. Both orders appear in the retained Phase 5B data; the Phase 5C baseline standard replay records one of those orders, not a new paired reproduction. The Phase 5C standard comparison matches Phase 4 exactly. Auth cases, attempts, and session match Phase 5A and Phase 5B exactly. No product change or comparator relaxation.

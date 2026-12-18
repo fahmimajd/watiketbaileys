@@ -1,0 +1,14 @@
+file:///D:/app/watiket/frontend/parity/browser.mjs:152
+      if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+                                         ^
+
+Error: TypeError: Cannot read properties of null (reading 'click')
+    at <anonymous>:1:69
+    at <anonymous>:1:78
+    at evaluate (file:///D:/app/watiket/frontend/parity/browser.mjs:152:42)
+    at async openProfile (file:///D:/app/watiket/frontend/parity/management-visual.mjs:174:3)
+    at async file:///D:/app/watiket/frontend/parity/management-visual.mjs:210:5
+    at async visit (file:///D:/app/watiket/frontend/parity/management-visual.mjs:161:5)
+    at async file:///D:/app/watiket/frontend/parity/management-visual.mjs:204:3
+
+Node.js v24.13.0

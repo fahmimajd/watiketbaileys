@@ -1,0 +1,77 @@
+{
+  "now": "2025-01-15T13:00:00.000Z",
+  "cutoff": "2025-01-15T12:00:00.000Z",
+  "browser": "Edg/158.0.4370.45",
+  "retainedTicketIds": [
+    102,
+    103,
+    105,
+    106
+  ],
+  "status": "failed",
+  "reason": "TypeError: Cannot read properties of null (reading 'click')\n    at <anonymous>:1:55\n    at <anonymous>:1:64",
+  "ticketCalls": [
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "false",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/101",
+      "query": {},
+      "body": {
+        "status": "closed",
+        "userId": 21
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/104",
+      "query": {},
+      "body": {
+        "status": "closed",
+        "userId": null
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    }
+  ],
+  "unexpected": []
+}

@@ -1,0 +1,1 @@
+Pass: 387 Indonesian leaves match English; interpolation checked in four catalogs; 334 literal and dynamic keys checked in each.

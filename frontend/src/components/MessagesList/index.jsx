@@ -1,25 +1,19 @@
-import React, { useState, useEffect, useReducer, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useReducer, useRef } from "react";
 
 import { isSameDay, parseISO, format } from "date-fns";
 import { subscribe } from "../../services/socket-io";
 import clsx from "clsx";
 
-import { green } from "@material-ui/core/colors";
 import {
   Button,
   CircularProgress,
   Divider,
   IconButton,
   makeStyles,
+  useMediaQuery,
+  useTheme,
 } from "@material-ui/core";
-import {
-  AccessTime,
-  Block,
-  Done,
-  DoneAll,
-  ExpandMore,
-  GetApp,
-} from "@material-ui/icons";
+import { Ban, Check, CheckCheck, ChevronDown, Clock, Download, Eye } from "lucide-react";
 
 import { i18n } from "../../translate/i18n";
 import MarkdownWrapper from "../MarkdownWrapper";
@@ -40,23 +34,33 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     flexDirection: "column",
     flexGrow: 1,
+    minWidth: 0,
   },
 
   messagesList: {
     display: "flex",
     flexDirection: "column",
     flexGrow: 1,
-    padding: "20px 20px 20px 20px",
+    minHeight: 0,
+    padding: "12px clamp(8px, 2vw, 24px)",
     backgroundColor: theme.palette.background.default,
-    overflowY: "scroll",
-    [theme.breakpoints.down("sm")]: {
-      paddingBottom: "90px",
-    },
+    overflowY: "auto",
+    // Resizing the modal inspector can move Chromium's anchor in the inert transcript.
+    "#root[inert] &": { overflowAnchor: "none" },
     ...theme.scrollbarStyles,
   },
 
+  transcriptLane: {
+    display: "flex",
+    flexDirection: "column",
+    flex: "none",
+    width: "100%",
+    maxWidth: 1000,
+    marginInline: "auto",
+  },
+
   circleLoading: {
-    color: green[500],
+    color: theme.palette.primary.main,
     position: "absolute",
     opacity: "70%",
     top: 0,
@@ -64,211 +68,138 @@ const useStyles = makeStyles((theme) => ({
     marginTop: 12,
   },
 
-  messageLeft: {
-    marginRight: 20,
-    marginTop: 2,
-    minWidth: 100,
-    maxWidth: 600,
-    height: "auto",
-    display: "block",
-    position: "relative",
-
-    whiteSpace: "pre-wrap",
-    backgroundColor: "#ffffff",
-    color: "#1e293b",
+  messageBubble: {
+    "--message-muted": theme.palette.text.secondary,
+    boxSizing: "border-box",
     alignSelf: "flex-start",
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 12,
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 12,
-    paddingLeft: 5,
-    paddingRight: 5,
-    paddingTop: 5,
-    paddingBottom: 0,
-    boxShadow: "0 1px 2px rgba(0,0,0,0.06), 0 1px 1px rgba(0,0,0,0.04)",
-  },
-
-  quotedContainerLeft: {
-    gridColumn: "1 / -1",
-    marginBottom: 6,
-    overflowWrap: "anywhere",
-    overflow: "hidden",
-    backgroundColor: "#f1f5f9",
-    borderRadius: "10px",
-    display: "flex",
-    position: "relative",
-  },
-
-  quotedMsg: {
-    padding: 10,
-    maxWidth: 300,
-    height: "auto",
-    display: "block",
+    marginTop: 2,
+    maxWidth: "min(600px, 100%)",
+    padding: "8px 10px",
+    borderRadius: 8,
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+    fontSize: 13,
+    lineHeight: 1.5,
     whiteSpace: "pre-wrap",
-    overflow: "hidden",
-  },
-
-  quotedSideColorLeft: {
-    flex: "none",
-    width: "4px",
-    backgroundColor: "#6366f1",
+    overflowWrap: "anywhere",
   },
 
   messageRight: {
-    marginLeft: 20,
-    marginTop: 2,
-    minWidth: 100,
-    maxWidth: 600,
-    height: "auto",
-    display: "block",
-    position: "relative",
-
-    whiteSpace: "pre-wrap",
-    backgroundColor: "#6366f1",
-    color: "#ffffff",
+    "--message-muted": theme.workspace.outgoingMuted,
     alignSelf: "flex-end",
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 0,
-    paddingLeft: 5,
-    paddingRight: 5,
-    paddingTop: 5,
-    paddingBottom: 0,
-    boxShadow: "0 1px 2px rgba(99,102,241,0.2), 0 1px 1px rgba(99,102,241,0.1)",
+    backgroundColor: theme.workspace.outgoing,
   },
 
-  quotedContainerRight: {
-    overflowY: "hidden",
-    backgroundColor: "rgba(255,255,255,0.15)",
-    borderRadius: "10px",
-    display: "flex",
-    position: "relative",
-  },
-
-  quotedMsgRight: {
-    padding: 10,
+  quotedContainer: {
+    gridColumn: "1 / -1",
+    marginBottom: 4,
+    padding: "8px 10px",
     maxWidth: 300,
-    height: "auto",
-    whiteSpace: "pre-wrap",
-    color: "#ffffff",
+    backgroundColor: theme.palette.action.hover,
+    color: theme.palette.text.secondary,
+    borderRadius: 6,
+    borderInlineStart: `3px solid ${theme.workspace.controlBorder}`,
   },
 
-  quotedSideColorRight: {
-    flex: "none",
-    width: "4px",
-    backgroundColor: "#a5b4fc",
+  quotedOutgoing: {
+    borderInlineStartColor: theme.palette.primary.main,
   },
 
   messageActionsButton: {
     minWidth: 44,
     minHeight: 44,
-    color: "inherit",
+    color: "var(--message-muted)",
+    "&:focus-visible, &.Mui-focusVisible": {
+      outline: `2px solid ${theme.palette.primary.main}`,
+      outlineOffset: -2,
+    },
   },
 
   messageContactName: {
-    display: "flex",
-    color: "#6366f1",
-    fontWeight: 500,
+    display: "block",
+    color: theme.palette.primary.main,
+    fontWeight: 600,
   },
 
   textContentItem: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto",
     alignItems: "end",
-    columnGap: 4,
+    columnGap: 6,
   },
 
   messageBody: {
     alignSelf: "center",
-    overflowWrap: "anywhere",
-    paddingLeft: 6,
+    minWidth: 0,
+    "& a": {
+      color: theme.palette.primary.main,
+      textDecoration: "underline",
+    },
   },
 
   textContentItemDeleted: {
     fontStyle: "italic",
-    color: "rgba(0, 0, 0, 0.36)",
+    color: "var(--message-muted)",
+    "& a": { color: "inherit" },
   },
 
   messageMedia: {
+    display: "block",
     objectFit: "cover",
     width: 250,
-    height: 200,
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    maxWidth: "100%",
+    aspectRatio: "5 / 4",
+    borderRadius: 8,
   },
 
   messageMeta: {
     display: "flex",
     alignItems: "center",
     gap: 4,
-  },
-
-  timestamp: {
-    fontSize: 11,
     whiteSpace: "nowrap",
+    color: "var(--message-muted)",
+    fontSize: 11,
   },
 
   dailyTimestamp: {
-    alignItems: "center",
-    textAlign: "center",
     alignSelf: "center",
-    width: "110px",
-    backgroundColor: "rgba(99,102,241,0.1)",
-    margin: "10px",
-    borderRadius: "10px",
-    boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-  },
-
-  dailyTimestampText: {
-    color: "#6366f1",
-    padding: 8,
-    alignSelf: "center",
-    marginLeft: "0px",
+    backgroundColor: theme.palette.action.hover,
+    color: theme.palette.text.secondary,
+    margin: "10px 0",
+    padding: "4px 8px",
+    fontSize: 11,
     fontWeight: 500,
-  },
-
-  ackIcons: {
-    fontSize: 18,
-    verticalAlign: "middle",
-    marginLeft: 4,
+    borderRadius: 6,
   },
 
   deletedIcon: {
-    fontSize: 18,
     verticalAlign: "middle",
-    marginRight: 4,
+    marginInlineEnd: 4,
   },
 
-  ackDoneAllIcon: {
-    color: green[500],
-    fontSize: 18,
-    verticalAlign: "middle",
-    marginLeft: 4,
+  readAck: {
+    color: theme.palette.primary.main,
   },
 
   downloadMedia: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "inherit",
-    padding: 10,
+    paddingBlock: 2,
   },
 }));
 
 const reducer = (state, action) => {
   if (action.type === "LOAD_MESSAGES") {
-    const messages = action.payload;
+    const { messages, touched } = action;
     const newMessages = [];
 
     messages.forEach((message) => {
       const messageIndex = state.findIndex((m) => m.id === message.id);
       if (messageIndex !== -1) {
-        state[messageIndex] = message;
+        if (!touched.has(message.id)) state[messageIndex] = message;
       } else {
-        newMessages.push(message);
+        newMessages.push(touched.has(message.id) ? { ...message, ...touched.get(message.id) } : message);
       }
     });
 
@@ -304,73 +235,139 @@ const reducer = (state, action) => {
   }
 };
 
+function measureCompactViewport(scroller, viewport, committed = false) {
+  const width = scroller.offsetWidth;
+  const height = scroller.clientHeight;
+  const max = scroller.scrollHeight - height;
+  const top = scroller.scrollTop;
+  // Use the live position against the old range: scroll and resize events can arrive in either order.
+  if (!committed && width === viewport.width && height < viewport.height && top >= viewport.max - 0.5
+    && !scroller.closest("#root[inert]")) {
+    scroller.scrollTop = max;
+    viewport.top = scroller.scrollTop;
+  } else if (committed || (max < viewport.max && top >= max - 0.5)) {
+    viewport.top = top;
+  }
+  Object.assign(viewport, { width, height, max });
+}
+
 const MessagesList = ({ ticketId, isGroup }) => {
   const classes = useStyles();
+  const compact = useMediaQuery(useTheme().workspace.compact);
 
   const [messagesList, dispatch] = useReducer(reducer, []);
-  const [pageNumber, setPageNumber] = useState(1);
-  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(false);
-  const lastMessageRef = useRef();
+  const scrollerRef = useRef(null);
+  const compactViewport = useRef(null);
+  const visitRef = useRef(null);
+  const scrollIntent = useRef(null);
+  const committedMessages = useRef(messagesList);
 
   const [selectedMessage, setSelectedMessage] = useState({});
   const [anchorEl, setAnchorEl] = useState(null);
   const messageOptionsMenuOpen = Boolean(anchorEl);
-  const currentTicketId = useRef(ticketId);
 
-  useEffect(() => {
-    dispatch({ type: "RESET" });
-    setPageNumber(1);
-
-    currentTicketId.current = ticketId;
-  }, [ticketId]);
-
-  useEffect(() => {
+  const loadPage = (visit, pageNumber) => {
+    const touched = new Map();
+    visit.touched = touched;
     setLoading(true);
-    const delayDebounceFn = setTimeout(() => {
-      const fetchMessages = async () => {
-        try {
-          const { data } = await api.get("/messages/" + ticketId, {
-            params: { pageNumber },
-          });
-
-          if (currentTicketId.current === ticketId) {
-            dispatch({ type: "LOAD_MESSAGES", payload: data.messages });
-            setHasMore(data.hasMore);
-            setLoading(false);
+    visit.timer = setTimeout(async () => {
+      try {
+        const { data } = await api.get(`/messages/${ticketId}`, { params: { pageNumber } });
+        if (visitRef.current !== visit) return;
+        const scroller = scrollerRef.current;
+        if (pageNumber === 1) {
+          scrollIntent.current = { bottom: true };
+        } else {
+          const bounds = scroller.getBoundingClientRect();
+          for (const node of scroller.querySelectorAll("[data-message-bubble]")) {
+            const { top, bottom } = node.getBoundingClientRect();
+            if (bottom > bounds.top && top < bounds.bottom) {
+              scrollIntent.current = { node, offset: top - bounds.top };
+              break;
+            }
           }
-
-          if (pageNumber === 1 && data.messages.length > 1) {
-            scrollToBottom();
-          }
-        } catch (err) {
-          setLoading(false);
+        }
+        visit.page = pageNumber;
+        visit.hasMore = data.hasMore;
+        dispatch({ type: "LOAD_MESSAGES", messages: data.messages, touched });
+      } catch (err) {
+        if (visitRef.current === visit) {
+          if (pageNumber === 1) visit.initialPageFailed = true;
           toastError(err);
         }
-      };
-      fetchMessages();
+      } finally {
+        if (visitRef.current === visit) {
+          visit.touched = null;
+          setLoading(false);
+        }
+      }
     }, 500);
+  };
+
+  useLayoutEffect(() => {
+    const visit = { page: 0, hasMore: false };
+    visitRef.current = visit;
+    scrollIntent.current = null;
+    setAnchorEl(null);
+    dispatch({ type: "RESET" });
+    loadPage(visit, 1);
     return () => {
-      clearTimeout(delayDebounceFn);
+      visitRef.current = null;
+      clearTimeout(visit.timer);
     };
-  }, [pageNumber, ticketId]);
+  }, [ticketId]);
+
+  useLayoutEffect(() => {
+    committedMessages.current = messagesList;
+    const intent = scrollIntent.current;
+    scrollIntent.current = null;
+    if (!intent) return;
+    const scroller = scrollerRef.current;
+    if (intent.bottom) {
+      scroller.scrollTop = scroller.scrollHeight;
+    } else if (scroller.contains(intent.node)) {
+      scroller.scrollTop += intent.node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - intent.offset;
+    }
+    if (compactViewport.current) measureCompactViewport(scroller, compactViewport.current, true);
+  }, [messagesList]);
+
+  useLayoutEffect(() => {
+    if (!compact) return;
+    const scroller = scrollerRef.current;
+    const viewport = compactViewport.current = { top: scroller.scrollTop };
+    measureCompactViewport(scroller, viewport);
+    const observer = new ResizeObserver(() => measureCompactViewport(scroller, viewport));
+    observer.observe(scroller);
+    observer.observe(scroller.firstElementChild);
+    return () => {
+      observer.disconnect();
+      compactViewport.current = null;
+    };
+  }, [compact]);
 
   useEffect(() => {
+    const visit = visitRef.current;
     return subscribe({
       appMessage(data) {
-        if (data.action === "create") {
-          dispatch({ type: "ADD_MESSAGE", payload: data.message });
-          scrollToBottom();
+        if (visitRef.current !== visit) return;
+        const { message, action } = data;
+        if (action !== "create" && action !== "update") return;
+        visit.touched?.set(message.id, message);
+        if (action === "create") {
+          const scroller = scrollerRef.current;
+          const isNew = !committedMessages.current.some(row => row.id === message.id);
+          if (isNew && (message.fromMe || scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 50)) {
+            scrollIntent.current = { bottom: true };
+          }
         }
-
-        if (data.action === "update") {
-          dispatch({ type: "UPDATE_MESSAGE", payload: data.message });
-        }
+        dispatch({ type: action === "create" ? "ADD_MESSAGE" : "UPDATE_MESSAGE", payload: message });
       },
     }, ticketId);
   }, [ticketId]);
 
-  // Send read receipts when opening a ticket
+  const visit = visitRef.current;
+  const canRead = Boolean(visit?.page || visit?.initialPageFailed);
   useEffect(() => {
     const sendReadReceipts = async () => {
       try {
@@ -380,35 +377,24 @@ const MessagesList = ({ ticketId, isGroup }) => {
       }
     };
 
-    if (ticketId && messagesList.length > 0) {
+    if (visitRef.current === visit && canRead && messagesList.length > 0) {
       sendReadReceipts();
     }
-  }, [ticketId, messagesList.length]);
+  }, [ticketId, messagesList.length, visit, canRead]);
 
-  const loadMore = () => {
-    setPageNumber((prevPageNumber) => prevPageNumber + 1);
-  };
-
-  const scrollToBottom = () => {
-    if (lastMessageRef.current) {
-      lastMessageRef.current.scrollIntoView({});
+  const handleScroll = (event) => {
+    const scroller = event.currentTarget;
+    const viewport = compactViewport.current;
+    if (viewport) {
+      measureCompactViewport(scroller, viewport);
+      const top = scroller.scrollTop;
+      const towardHistory = top < viewport.top;
+      viewport.top = top;
+      if (!towardHistory) return;
     }
-  };
-
-  const handleScroll = (e) => {
-    if (!hasMore) return;
-    const { scrollTop } = e.currentTarget;
-
-    if (scrollTop === 0) {
-      document.getElementById("messagesList").scrollTop = 1;
-    }
-
-    if (loading) {
-      return;
-    }
-
-    if (scrollTop < 50) {
-      loadMore();
+    const visit = visitRef.current;
+    if (visit?.hasMore && !visit.touched && scroller.scrollTop < 50) {
+      loadPage(visit, visit.page + 1);
     }
   };
 
@@ -488,7 +474,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
         <>
           <div className={classes.downloadMedia}>
             <Button
-              startIcon={<GetApp />}
+              startIcon={<Download size={16} aria-hidden="true" />}
               color="primary"
               variant="outlined"
               onClick={async () => {
@@ -499,7 +485,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
                 }
               }}
             >
-              Download
+              {i18n.t("messagesList.media.download")}
             </Button>
           </div>
           <Divider />
@@ -508,32 +494,51 @@ const MessagesList = ({ ticketId, isGroup }) => {
     }
   };
 
-  const renderMessageAck = (message) => {
-    if (message.ack === 0) {
-      return <AccessTime fontSize="small" className={classes.ackIcons} />;
+  const renderMessageAck = ({ ack }) => {
+    let Icon;
+    let status;
+    switch (ack) {
+      case 0:
+        Icon = Clock;
+        status = "pending";
+        break;
+      case 1:
+        Icon = Check;
+        status = "sent";
+        break;
+      case 2:
+        Icon = CheckCheck;
+        status = "acknowledged";
+        break;
+      case 3:
+      case 4:
+        Icon = Eye;
+        status = "read";
+        break;
+      default:
+        return null;
     }
-    if (message.ack === 1) {
-      return <Done fontSize="small" className={classes.ackIcons} />;
-    }
-    if (message.ack === 2) {
-      return <DoneAll fontSize="small" className={classes.ackIcons} />;
-    }
-    if (message.ack === 3 || message.ack === 4) {
-      return <DoneAll fontSize="small" className={classes.ackDoneAllIcon} />;
-    }
+    return (
+      <Icon
+        size={15}
+        strokeWidth={1.75}
+        role="img"
+        aria-label={i18n.t(`messagesList.ack.${status}`)}
+        className={status === "read" ? classes.readAck : undefined}
+      />
+    );
   };
 
   const renderDailyTimestamps = (message, index) => {
     if (index === 0) {
       return (
-        <span
+        <time
           className={classes.dailyTimestamp}
+          dateTime={format(parseISO(message.createdAt), "yyyy-MM-dd")}
           key={`timestamp-${message.id}`}
         >
-          <div className={classes.dailyTimestampText}>
-            {format(parseISO(messagesList[index].createdAt), "dd/MM/yyyy")}
-          </div>
-        </span>
+          {format(parseISO(message.createdAt), "dd/MM/yyyy")}
+        </time>
       );
     }
     if (index < messagesList.length - 1) {
@@ -542,25 +547,15 @@ const MessagesList = ({ ticketId, isGroup }) => {
 
       if (!isSameDay(messageDay, previousMessageDay)) {
         return (
-          <span
+          <time
             className={classes.dailyTimestamp}
+            dateTime={format(messageDay, "yyyy-MM-dd")}
             key={`timestamp-${message.id}`}
           >
-            <div className={classes.dailyTimestampText}>
-              {format(parseISO(messagesList[index].createdAt), "dd/MM/yyyy")}
-            </div>
-          </span>
+            {format(messageDay, "dd/MM/yyyy")}
+          </time>
         );
       }
-    }
-    if (index === messagesList.length - 1) {
-      return (
-        <div
-          key={`ref-${message.createdAt}`}
-          ref={lastMessageRef}
-          style={{ float: "left", clear: "both" }}
-        />
-      );
     }
   };
 
@@ -571,7 +566,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
 
       if (messageUser !== previousMessageUser) {
         return (
-          <span style={{ marginTop: 16 }} key={`divider-${message.id}`}></span>
+          <span style={{ marginTop: 4 }} key={`divider-${message.id}`}></span>
         );
       }
     }
@@ -580,109 +575,70 @@ const MessagesList = ({ ticketId, isGroup }) => {
   const renderQuotedMessage = (message) => {
     return (
       <div
-        className={clsx(classes.quotedContainerLeft, {
-          [classes.quotedContainerRight]: message.fromMe,
+        className={clsx(classes.quotedContainer, {
+          [classes.quotedOutgoing]: message.quotedMsg?.fromMe,
         })}
       >
-        <span
-          className={clsx(classes.quotedSideColorLeft, {
-            [classes.quotedSideColorRight]: message.quotedMsg?.fromMe,
-          })}
-        ></span>
-        <div className={classes.quotedMsg}>
-          {!message.quotedMsg?.fromMe && (
-            <span className={classes.messageContactName}>
-              {message.quotedMsg?.contact?.name}
-            </span>
-          )}
-          {message.quotedMsg?.body}
-        </div>
+        {!message.quotedMsg?.fromMe && (
+          <span className={classes.messageContactName}>
+            {message.quotedMsg?.contact?.name}
+          </span>
+        )}
+        {message.quotedMsg?.body}
       </div>
     );
   };
 
   const renderMessageMeta = (message) => (
     <div className={classes.messageMeta}>
-      <span className={classes.timestamp}>
+      <time dateTime={message.createdAt}>
         {format(parseISO(message.createdAt), "HH:mm")}
-        {message.fromMe && renderMessageAck(message)}
-      </span>
+      </time>
+      {message.fromMe && renderMessageAck(message)}
       <IconButton
         size="small"
         aria-label={i18n.t("messageOptionsMenu.options")}
+        aria-haspopup="menu"
+        aria-expanded={messageOptionsMenuOpen && selectedMessage.id === message.id}
         disabled={message.isDeleted}
         className={classes.messageActionsButton}
         onClick={(e) => handleOpenMessageOptionsMenu(e, message)}
       >
-        <ExpandMore fontSize="small" />
+        <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
       </IconButton>
     </div>
   );
 
-  const renderMessages = () => {
-    if (messagesList.length > 0) {
-      const viewMessagesList = messagesList.map((message, index) => {
-        if (!message.fromMe) {
-          return (
-            <React.Fragment key={message.id}>
-              {renderDailyTimestamps(message, index)}
-              {renderMessageDivider(message, index)}
-              <div className={classes.messageLeft}>
-                {isGroup && (
-                  <span className={classes.messageContactName}>
-                    {message.contact?.name}
-                  </span>
-                )}
-                {(message.mediaUrl || message.mediaType === "location" || message.mediaType === "vcard"
-                  //|| message.mediaType === "multi_vcard" 
-                ) && checkMessageMedia(message)}
-                <div className={classes.textContentItem}>
-                  {message.quotedMsg && renderQuotedMessage(message)}
-                  <div className={classes.messageBody}>
-                    <MarkdownWrapper>{message.body}</MarkdownWrapper>
-                  </div>
-                  {renderMessageMeta(message)}
-                </div>
-              </div>
-            </React.Fragment>
-          );
-        } else {
-          return (
-            <React.Fragment key={message.id}>
-              {renderDailyTimestamps(message, index)}
-              {renderMessageDivider(message, index)}
-              <div className={classes.messageRight}>
-                {(message.mediaUrl || message.mediaType === "location" || message.mediaType === "vcard"
-                  //|| message.mediaType === "multi_vcard" 
-                ) && checkMessageMedia(message)}
-                <div className={classes.textContentItem}>
-                  {message.quotedMsg && renderQuotedMessage(message)}
-                  <div
-                    className={clsx(classes.messageBody, {
-                      [classes.textContentItemDeleted]: message.isDeleted,
-                    })}
-                  >
-                    {message.isDeleted && (
-                      <Block
-                        color="disabled"
-                        fontSize="small"
-                        className={classes.deletedIcon}
-                      />
-                    )}
-                    <MarkdownWrapper>{message.body}</MarkdownWrapper>
-                  </div>
-                  {renderMessageMeta(message)}
-                </div>
-              </div>
-            </React.Fragment>
-          );
-        }
-      });
-      return viewMessagesList;
-    } else {
-      return <div>Say hello to your new contact!</div>;
-    }
-  };
+  const renderMessages = () => messagesList.map((message, index) => (
+    <React.Fragment key={message.id}>
+      {renderDailyTimestamps(message, index)}
+      {renderMessageDivider(message, index)}
+      <div
+        data-message-bubble
+        className={clsx(classes.messageBubble, { [classes.messageRight]: message.fromMe })}
+      >
+        {!message.fromMe && isGroup && (
+          <span className={classes.messageContactName}>
+            {message.contact?.name}
+          </span>
+        )}
+        {(message.mediaUrl || message.mediaType === "location" || message.mediaType === "vcard") &&
+          checkMessageMedia(message)}
+        <div className={classes.textContentItem}>
+          {message.quotedMsg && renderQuotedMessage(message)}
+          <div className={clsx(classes.messageBody, {
+            [classes.textContentItemDeleted]: message.isDeleted,
+          })}>
+            {message.isDeleted && (
+              <Ban size={16} className={classes.deletedIcon} aria-hidden="true" />
+            )}
+            <MarkdownWrapper>{message.body}</MarkdownWrapper>
+          </div>
+          {renderMessageMeta(message)}
+        </div>
+      </div>
+    </React.Fragment>
+  ));
 
   return (
     <div className={classes.messagesListWrapper}>
@@ -694,10 +650,13 @@ const MessagesList = ({ ticketId, isGroup }) => {
       />
       <div
         id="messagesList"
+        ref={scrollerRef}
         className={classes.messagesList}
         onScroll={handleScroll}
       >
-        {messagesList.length > 0 ? renderMessages() : []}
+        <div data-transcript-lane className={classes.transcriptLane}>
+          {renderMessages()}
+        </div>
       </div>
       {loading && (
         <div>

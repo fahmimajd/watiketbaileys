@@ -3,33 +3,24 @@ import { subscribe } from "../../services/socket-io";
 import { toast } from "react-toastify";
 import { useHistory } from "react-router-dom";
 
-import { makeStyles } from "@material-ui/core/styles";
-import Table from "@material-ui/core/Table";
 import TableBody from "@material-ui/core/TableBody";
 import TableCell from "@material-ui/core/TableCell";
 import TableHead from "@material-ui/core/TableHead";
 import TableRow from "@material-ui/core/TableRow";
-import Paper from "@material-ui/core/Paper";
 import Button from "@material-ui/core/Button";
 import Avatar from "@material-ui/core/Avatar";
-import WhatsAppIcon from "@material-ui/icons/WhatsApp";
-import SearchIcon from "@material-ui/icons/Search";
+import { MessageCircle, Pencil, Search, Trash2 } from "lucide-react";
 import TextField from "@material-ui/core/TextField";
 import InputAdornment from "@material-ui/core/InputAdornment";
 
 import IconButton from "@material-ui/core/IconButton";
-import DeleteOutlineIcon from "@material-ui/icons/DeleteOutline";
-import EditIcon from "@material-ui/icons/Edit";
 
 import api from "../../services/api";
-import TableRowSkeleton from "../../components/TableRowSkeleton";
+import ManagementList, { ManagementListState } from "../../components/ManagementList";
 import ContactModal from "../../components/ContactModal";
 import ConfirmationModal from "../../components/ConfirmationModal/";
 
 import { i18n } from "../../translate/i18n";
-import MainHeader from "../../components/MainHeader";
-import Title from "../../components/Title";
-import MainHeaderButtonsWrapper from "../../components/MainHeaderButtonsWrapper";
 import MainContainer from "../../components/MainContainer";
 import toastError from "../../errors/toastError";
 import { AuthContext } from "../../context/Auth/AuthContext";
@@ -79,22 +70,14 @@ const reducer = (state, action) => {
   }
 };
 
-const useStyles = makeStyles((theme) => ({
-  mainPaper: {
-    flex: 1,
-    padding: theme.spacing(1),
-    overflowY: "scroll",
-    ...theme.scrollbarStyles,
-  },
-}));
 
 const Contacts = () => {
-  const classes = useStyles();
   const history = useHistory();
 
   const { user } = useContext(AuthContext);
 
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [searchParam, setSearchParam] = useState("");
   const [contacts, dispatch] = useReducer(reducer, []);
@@ -111,6 +94,7 @@ const Contacts = () => {
 
   useEffect(() => {
     setLoading(true);
+    setLoadError(false);
     const delayDebounceFn = setTimeout(() => {
       const fetchContacts = async () => {
         try {
@@ -121,6 +105,9 @@ const Contacts = () => {
           setHasMore(data.hasMore);
           setLoading(false);
         } catch (err) {
+          setLoadError(true);
+          setLoading(false);
+          setHasMore(false);
           toastError(err);
         }
       };
@@ -212,11 +199,11 @@ const Contacts = () => {
   };
 
   return (
-    <MainContainer className={classes.mainContainer}>
+    <MainContainer>
       <ContactModal
         open={contactModalOpen}
         onClose={handleCloseContactModal}
-        aria-labelledby="form-dialog-title"
+        management
         contactId={selectedContactId}
       ></ContactModal>
       <ConfirmationModal
@@ -239,25 +226,25 @@ const Contacts = () => {
           ? `${i18n.t("contacts.confirmationModal.deleteMessage")}`
           : `${i18n.t("contacts.confirmationModal.importMessage")}`}
       </ConfirmationModal>
-      <MainHeader>
-        <Title>{i18n.t("contacts.title")}</Title>
-        <MainHeaderButtonsWrapper>
+      <ManagementList title={i18n.t("contacts.title")} loading={loading} onScroll={handleScroll} actions={<>
           <TextField
             placeholder={i18n.t("contacts.searchPlaceholder")}
             type="search"
             value={searchParam}
             onChange={handleSearch}
+            variant="outlined"
+            margin="dense"
+            inputProps={{ "aria-label": i18n.t("management.search") }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchIcon style={{ color: "gray" }} />
+                  <Search size={16} strokeWidth={1.75} aria-hidden="true" />
                 </InputAdornment>
               ),
             }}
           />
           <Button
-            variant="contained"
-            color="primary"
+            variant="outlined"
             onClick={(e) => setConfirmOpen(true)}
           >
             {i18n.t("contacts.buttons.import")}
@@ -269,17 +256,10 @@ const Contacts = () => {
           >
             {i18n.t("contacts.buttons.add")}
           </Button>
-        </MainHeaderButtonsWrapper>
-      </MainHeader>
-      <Paper
-        className={classes.mainPaper}
-        variant="outlined"
-        onScroll={handleScroll}
-      >
-        <Table size="small">
+      </>}>
           <TableHead>
             <TableRow>
-              <TableCell padding="checkbox" />
+              <TableCell aria-label={i18n.t("management.avatar")} />
               <TableCell>{i18n.t("contacts.table.name")}</TableCell>
               <TableCell align="center">
                 {i18n.t("contacts.table.whatsapp")}
@@ -301,19 +281,21 @@ const Contacts = () => {
                   </TableCell>
                   <TableCell>{contact.name}</TableCell>
                   <TableCell align="center">{contact.number}</TableCell>
-                  <TableCell align="center">{contact.email}</TableCell>
+                  <TableCell align="center">{contact.email || "—"}</TableCell>
                   <TableCell align="center">
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.openChat")}: ${contact.name}`}
                       onClick={() => handleSaveTicket(contact.id)}
                     >
-                      <WhatsAppIcon />
+                      <MessageCircle size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.edit")}: ${contact.name}`}
                       onClick={() => hadleEditContact(contact.id)}
                     >
-                      <EditIcon />
+                      <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
                     <Can
                       role={user.profile}
@@ -321,23 +303,23 @@ const Contacts = () => {
                       yes={() => (
                         <IconButton
                           size="small"
+                          aria-label={`${i18n.t("management.delete")}: ${contact.name}`}
                           onClick={(e) => {
                             setConfirmOpen(true);
                             setDeletingContact(contact);
                           }}
                         >
-                          <DeleteOutlineIcon />
+                          <Trash2 size={16} strokeWidth={1.75} aria-hidden="true" />
                         </IconButton>
                       )}
                     />
                   </TableCell>
                 </TableRow>
               ))}
-              {loading && <TableRowSkeleton avatar columns={3} />}
+              <ManagementListState loading={loading} error={loadError} empty={!contacts.length} columns={5} />
             </>
           </TableBody>
-        </Table>
-      </Paper>
+      </ManagementList>
     </MainContainer>
   );
 };

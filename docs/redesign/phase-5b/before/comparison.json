@@ -1,0 +1,35 @@
+{
+  "journeys": 12,
+  "restEvents": 118,
+  "socketEvents": 101,
+  "orderedScenarioTracesMatch": true,
+  "referenceRestEvents": 122,
+  "removedBeforeFirstPageReadsByJourney": {
+    "current and off-thread incoming, outgoing suppression and read cleanup": [
+      102
+    ],
+    "open, pending and resolved tabs; ticket switching and cleanup": [
+      101,
+      102
+    ],
+    "staged attachment, rapid switches and ticket lifecycle": [
+      102
+    ]
+  },
+  "exactScenarioOutcomesMatch": false,
+  "approvedScenarioDelta": {
+    "name": "older transcript and failed then successful send",
+    "field": "failedDraftRetained",
+    "before": false,
+    "after": true
+  },
+  "scenarioBehaviorMatchesExceptScrollPixelsAndApprovedDelta": true,
+  "scrollAssertions": [
+    "same scroll owner",
+    "retained latest bubble",
+    "latest visible after layout",
+    "28 messages and taller surface after paging"
+  ],
+  "focusedChecks": 14,
+  "maintenanceExactExceptBrowser": true
+}

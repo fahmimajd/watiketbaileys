@@ -1,0 +1,7 @@
+services:
+  backend:
+    image: lawet-61-backend:approved-6c2
+  migrate:
+    image: lawet-61-backend:approved-6c2
+  frontend:
+    image: lawet-61-frontend:approved-6c2

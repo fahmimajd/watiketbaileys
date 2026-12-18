@@ -1,0 +1,12 @@
+file:///D:/app/watiket/frontend/parity/browser.mjs:18
+  throw new Error(`Timed out: ${label}`);
+        ^
+
+Error: Timed out: tbody tr:first-child: Fixture Created
+    at until (file:///D:/app/watiket/frontend/parity/browser.mjs:18:9)
+    at async file:///D:/app/watiket/frontend/parity/management.mjs:172:7
+    at async visit (file:///D:/app/watiket/frontend/parity/management.mjs:106:5)
+    at async lists (file:///D:/app/watiket/frontend/parity/management.mjs:120:3)
+    at async file:///D:/app/watiket/frontend/parity/management.mjs:238:3
+
+Node.js v24.13.0

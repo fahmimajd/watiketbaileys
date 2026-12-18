@@ -1,0 +1,55 @@
+{
+  "operator": {
+    "rest": [
+      40,
+      39
+    ],
+    "restMultisetMatchesAfterOmission": true,
+    "omission": {
+      "index": 35,
+      "pageIndex": 36,
+      "event": {
+        "method": "POST",
+        "path": "/messages/104/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      }
+    },
+    "socketExact": true,
+    "payloadsExact": true,
+    "failedSendClearedDraft": [
+      true,
+      false
+    ],
+    "emptyEnterDraft": "\n",
+    "microphoneCalls": [
+      5,
+      3
+    ]
+  },
+  "admin": {
+    "rest": [
+      37,
+      36
+    ],
+    "restMultisetMatchesAfterOmission": true,
+    "omission": {
+      "index": 32,
+      "pageIndex": 33,
+      "event": {
+        "method": "POST",
+        "path": "/messages/104/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      }
+    },
+    "socketExact": true,
+    "payloadsExact": true,
+    "failedSendClearedDraft": [
+      true,
+      false
+    ]
+  }
+}

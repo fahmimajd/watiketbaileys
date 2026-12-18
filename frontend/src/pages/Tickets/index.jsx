@@ -1,105 +1,69 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
-import Grid from "@material-ui/core/Grid";
-import Paper from "@material-ui/core/Paper";
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
 
 import TicketsManager from "../../components/TicketsManager/";
 import Ticket from "../../components/Ticket/";
 
 import { i18n } from "../../translate/i18n";
-import Hidden from "@material-ui/core/Hidden";
 
 const useStyles = makeStyles((theme) => ({
-  chatContainer: {
-    flex: 1,
-    // // backgroundColor: "#eee",
-    // padding: theme.spacing(4),
-    height: `calc(100% - 48px)`,
-    overflowY: "hidden",
-    backgroundColor: theme.palette.background.default,
-  },
-
-  chatPapper: {
-    // backgroundColor: "red",
-    display: "flex",
+  workspace: {
+    display: "grid",
+    gridTemplateRows: "minmax(0, 1fr)",
+    gridTemplateColumns: "324px minmax(0, 1fr)",
     height: "100%",
-    backgroundColor: theme.palette.background.paper,
+    minHeight: 0,
+    [`@media ${theme.workspace.compact}`]: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
-
-  contactsWrapper: {
-    display: "flex",
-    height: "100%",
-    flexDirection: "column",
-    overflowY: "hidden",
+  inbox: {
+    minWidth: 0,
+    minHeight: 0,
+    borderRight: `1px solid ${theme.palette.divider}`,
+    [`@media ${theme.workspace.compact}`]: { borderRight: 0 },
   },
-  contactsWrapperSmall: {
-    display: "flex",
-    height: "100%",
-    flexDirection: "column",
-    overflowY: "hidden",
-    [theme.breakpoints.down("sm")]: {
-      display: "none",
-    },
+  conversation: {
+    minWidth: 0,
+    minHeight: 0,
+    overflow: "hidden",
   },
-  messagessWrapper: {
-    display: "flex",
-    height: "100%",
-    flexDirection: "column",
+  inactive: {
+    [`@media ${theme.workspace.compact}`]: { display: "none" },
   },
-  welcomeMsg: {
-    backgroundColor: theme.palette.background.paper,
-    display: "flex",
-    justifyContent: "space-evenly",
-    alignItems: "center",
+  empty: {
+    display: "grid",
     height: "100%",
+    placeItems: "center",
+    padding: theme.spacing(4),
     textAlign: "center",
-    borderRadius: 0,
-  },
-  ticketsManager: {},
-  ticketsManagerClosed: {
-    [theme.breakpoints.down("sm")]: {
-      display: "none",
-    },
+    color: theme.palette.text.secondary,
   },
 }));
 
 const Chat = () => {
   const classes = useStyles();
+  const theme = useTheme();
   const { ticketId } = useParams();
+  const inbox = useRef(null);
+  const previousTicketId = useRef(ticketId);
+
+  useLayoutEffect(() => {
+    const lastTicketId = previousTicketId.current;
+    previousTicketId.current = ticketId;
+    if (lastTicketId && !ticketId && window.matchMedia(theme.workspace.compact).matches) {
+      const row = inbox.current.querySelector(`[data-ticket-id="${CSS.escape(lastTicketId)}"][tabindex="0"]`);
+      (row?.getClientRects().length ? row : inbox.current).focus();
+    }
+  }, [ticketId, theme.workspace.compact]);
 
   return (
-    <div className={classes.chatContainer}>
-      <div className={classes.chatPapper}>
-        <Grid container spacing={0}>
-          {/* <Grid item xs={4} className={classes.contactsWrapper}> */}
-          <Grid
-            item
-            xs={12}
-            md={4}
-            className={
-              ticketId ? classes.contactsWrapperSmall : classes.contactsWrapper
-            }
-          >
-            <TicketsManager />
-          </Grid>
-          <Grid item xs={12} md={8} className={classes.messagessWrapper}>
-            {/* <Grid item xs={8} className={classes.messagessWrapper}> */}
-            {ticketId ? (
-              <>
-                <Ticket />
-              </>
-            ) : (
-              <Hidden only={["sm", "xs"]}>
-                <Paper className={classes.welcomeMsg}>
-                  {/* <Paper square variant="outlined" className={classes.welcomeMsg}> */}
-                  <span>{i18n.t("chat.noTicketMessage")}</span>
-                </Paper>
-              </Hidden>
-            )}
-          </Grid>
-        </Grid>
-      </div>
+    <div className={classes.workspace}>
+      <section ref={inbox} tabIndex={-1} aria-label={i18n.t("mainDrawer.listItems.tickets")} className={`${classes.inbox} ${ticketId ? classes.inactive : ""}`}>
+        <TicketsManager />
+      </section>
+      <section aria-label={i18n.t("chat.conversation")} className={`${classes.conversation} ${ticketId ? "" : classes.inactive}`}>
+        {ticketId ? <Ticket /> : <div className={classes.empty}>{i18n.t("chat.noTicketMessage")}</div>}
+      </section>
     </div>
   );
 };

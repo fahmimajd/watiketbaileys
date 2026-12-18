@@ -1,14 +1,18 @@
 import { Request, Response } from "express";
-import { getIO } from "../libs/socket";
+import { publishAdminEvent } from "../libs/socket";
 import CreateQueueService from "../services/QueueService/CreateQueueService";
 import DeleteQueueService from "../services/QueueService/DeleteQueueService";
 import ListQueuesService from "../services/QueueService/ListQueuesService";
 import ShowQueueService from "../services/QueueService/ShowQueueService";
 import UpdateQueueService from "../services/QueueService/UpdateQueueService";
+import { loadTicketActor } from "../services/TicketServices/TicketAccess";
 
 export const index = async (req: Request, res: Response): Promise<Response> => {
   const queues = await ListQueuesService();
 
+  if ((await loadTicketActor(req.user.id)).profile !== "admin") {
+    return res.status(200).json(queues.map(({ id, name, color }) => ({ id, name, color })));
+  }
   return res.status(200).json(queues);
 };
 
@@ -17,11 +21,7 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
 
   const queue = await CreateQueueService({ name, color, greetingMessage });
 
-  const io = getIO();
-  io.emit("queue", {
-    action: "update",
-    queue
-  });
+  await publishAdminEvent("queue", { action: "update", queue });
 
   return res.status(200).json(queue);
 };
@@ -42,11 +42,7 @@ export const update = async (
 
   const queue = await UpdateQueueService(queueId, req.body);
 
-  const io = getIO();
-  io.emit("queue", {
-    action: "update",
-    queue
-  });
+  await publishAdminEvent("queue", { action: "update", queue });
 
   return res.status(201).json(queue);
 };
@@ -59,11 +55,7 @@ export const remove = async (
 
   await DeleteQueueService(queueId);
 
-  const io = getIO();
-  io.emit("queue", {
-    action: "delete",
-    queueId: +queueId
-  });
+  await publishAdminEvent("queue", { action: "delete", queueId: +queueId });
 
   return res.status(200).send();
 };

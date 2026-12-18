@@ -1,0 +1,9 @@
+{
+  "journeys": 12,
+  "restEvents": 122,
+  "socketEvents": 101,
+  "focusedChecks": 14,
+  "inboxRequestsAndSocketOrderMatch": true,
+  "independentStartupReadsComparedAsMultiset": true,
+  "maintenanceExactExceptBrowser": true
+}

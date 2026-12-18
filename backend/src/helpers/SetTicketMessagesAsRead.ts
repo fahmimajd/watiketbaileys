@@ -1,14 +1,27 @@
-import { getIO } from "../libs/socket";
+import { Transaction } from "sequelize";
+import { publishTicketEvent } from "../libs/socket";
 import Message from "../models/Message";
 import Ticket from "../models/Ticket";
 import { logger } from "../utils/logger";
 import GetTicketWbot from "./GetTicketWbot";
 import { randomDelay } from "./antiBan";
+import readReceiptKey from "./ReadReceiptKey";
 
-const SetTicketMessagesAsRead = async (ticket: Ticket): Promise<void> => {
+export const waitForReadReceiptDelay = (): Promise<void> => randomDelay(
+  Number(process.env.ANTI_BAN_READ_RECEIPT_MIN_MS ?? 2000),
+  Number(process.env.ANTI_BAN_READ_RECEIPT_MAX_MS ?? 8000)
+);
+
+const SetTicketMessagesAsRead = async (ticket: Ticket, transaction?: Transaction): Promise<void> => {
+  const pending = await Message.findAll({
+    where: { ticketId: ticket.id, read: false, fromMe: false }, order: [["createdAt", "DESC"]],
+    include: ticket.isGroup || ticket.contact?.isGroup ? [{ association: "contact", attributes: ["number", "isGroup"] }] : [],
+    limit: 10, transaction
+  });
   await Message.update(
     { read: true },
     {
+      transaction,
       where: {
         ticketId: ticket.id,
         read: false
@@ -16,23 +29,14 @@ const SetTicketMessagesAsRead = async (ticket: Ticket): Promise<void> => {
     }
   );
 
-  await ticket.update({ unreadMessages: 0 });
+  await ticket.update({ unreadMessages: 0 }, { transaction });
 
-  try {
-    const wbot: any = await GetTicketWbot(ticket);
-    const isGroupChat = ticket.isGroup || ticket.contact?.isGroup;
-    const contactNumber = ticket.contact.number;
-    const jid = contactNumber.includes("@")
-      ? contactNumber
-      : `${contactNumber}@${isGroupChat ? "g.us" : "s.whatsapp.net"}`;
-    const pending = await Message.findAll({ where: { ticketId: ticket.id, read: false, fromMe: false }, order: [["createdAt", "DESC"]], limit: 10 });
-    const ids = pending.map(m => m.id);
-    if (ids.length) {
-      await randomDelay(
-        Number(process.env.ANTI_BAN_READ_RECEIPT_MIN_MS ?? 2000),
-        Number(process.env.ANTI_BAN_READ_RECEIPT_MAX_MS ?? 8000)
-      );
-      await wbot.sendReadReceipt(jid, undefined, ids);
+  if (pending.length && ticket.contact && ticket.whatsappId) try {
+    const keys = pending.map(message => readReceiptKey(ticket, message)).filter((key): key is NonNullable<typeof key> => !!key);
+    if (keys.length) {
+      const wbot = GetTicketWbot(ticket);
+      if (!transaction) await waitForReadReceiptDelay();
+      await wbot.readMessages(keys);
     }
   } catch (err) {
     logger.warn(
@@ -40,12 +44,9 @@ const SetTicketMessagesAsRead = async (ticket: Ticket): Promise<void> => {
     );
   }
 
-  const io = getIO();
-  const rooms = [ticket.status, "notification"];
-  io.to(rooms).emit("ticket", {
-    action: "updateUnread",
-    ticketId: ticket.id
-  }, rooms);
+  const publish = () => publishTicketEvent(ticket.id, "ticket", { action: "updateUnread", ticketId: ticket.id }, [ticket.status, "notification"]);
+  if (transaction) transaction.afterCommit(publish);
+  else await publish();
 };
 
 export default SetTicketMessagesAsRead;

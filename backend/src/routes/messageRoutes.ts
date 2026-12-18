@@ -4,6 +4,8 @@ import isAuth from "../middleware/isAuth";
 import uploadConfig from "../config/upload";
 
 import ShowTicketService from "../services/TicketServices/ShowTicketService";
+import { loadTicketActor } from "../services/TicketServices/TicketAccess";
+import { assertTicketWork } from "../services/TicketServices/WithTicketWork";
 import * as MessageController from "../controllers/MessageController";
 
 const messageRoutes = Router();
@@ -15,13 +17,11 @@ messageRoutes.get("/messages/:ticketId", isAuth, MessageController.index);
 messageRoutes.post(
   "/messages/:ticketId",
   isAuth,
-  async (req, res, next) => {
-    try {
-      res.locals.ticket = await ShowTicketService(req.params.ticketId);
-      next();
-    } catch (err) {
-      next(err);
-    }
+  async (req, _res, next) => {
+    const actor = await loadTicketActor(req.user.id);
+    const ticket = await ShowTicketService(req.params.ticketId, actor);
+    assertTicketWork(actor, ticket);
+    next();
   },
   upload.array("medias"),
   MessageController.store

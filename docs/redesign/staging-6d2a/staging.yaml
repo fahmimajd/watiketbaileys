@@ -1,0 +1,50 @@
+x-staging: &staging
+  platform: linux/amd64
+  pull_policy: never
+  logging:
+    driver: local
+    options:
+      max-size: '20m'
+      max-file: '3'
+
+networks:
+  whaticket:
+    internal: true
+  ingress: {}
+
+services:
+  mysql:
+    <<: *staging
+    cpus: 2.5
+    mem_limit: 5g
+    command: [mariadbd, --character-set-server=utf8mb4, --collation-server=utf8mb4_bin, --innodb-buffer-pool-size=3G, --max-connections=80]
+
+  migrate:
+    <<: *staging
+    image: lawet-61-backend:rc
+    build: !reset null
+    cpus: 1.0
+    mem_limit: 1g
+
+  backend:
+    <<: *staging
+    image: lawet-61-backend:rc
+    build: !reset null
+    cpus: 2.0
+    mem_limit: 3g
+    healthcheck:
+      test: [CMD, node, -e, 'fetch("http://127.0.0.1:3000/settings", {signal: AbortSignal.timeout(3000)}).then(r => { if (r.status !== 401) process.exitCode = 1; }).catch(() => { process.exitCode = 1; });']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    <<: *staging
+    image: lawet-61-frontend:rc
+    build: !reset null
+    cpus: 0.5
+    mem_limit: 512m
+    ports: !override
+      - 127.0.0.1:${FRONTEND_SSL_PORT:-8443}:443
+    networks: !override [whaticket, ingress]

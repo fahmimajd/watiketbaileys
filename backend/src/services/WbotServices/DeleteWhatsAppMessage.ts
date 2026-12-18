@@ -1,26 +1,15 @@
+import { Transaction } from "sequelize";
 import AppError from "../../errors/AppError";
 import Message from "../../models/Message";
 import Ticket from "../../models/Ticket";
 import GetTicketWbot from "../../helpers/GetTicketWbot";
 
-const DeleteWhatsAppMessage = async (messageId: string): Promise<Message> => {
-  const message = await Message.findByPk(messageId, {
-    include: [
-      {
-        model: Ticket,
-        as: "ticket",
-        include: ["contact"]
-      }
-    ]
-  });
+const DeleteWhatsAppMessage = async (messageId: string, ticket: Ticket, transaction: Transaction): Promise<Message> => {
+  const message = await Message.findOne({ where: { id: messageId, ticketId: ticket.id }, transaction });
+  if (!message) throw new AppError("ERR_NO_MESSAGE_FOUND", 404);
+  if (!message.fromMe) throw new AppError("ERR_NO_PERMISSION", 403);
 
-  if (!message) {
-    throw new AppError("No message found with this ID.");
-  }
-
-  const { ticket } = message;
-
-  const wbot: any = await GetTicketWbot(ticket);
+  const wbot = GetTicketWbot(ticket);
   const isGroupChat = ticket.isGroup || ticket.contact?.isGroup;
   const contactNumber = ticket.contact.number;
   const jid = contactNumber.includes("@")
@@ -32,7 +21,7 @@ const DeleteWhatsAppMessage = async (messageId: string): Promise<Message> => {
     throw new AppError("ERR_DELETE_WAPP_MSG");
   }
 
-  await message.update({ isDeleted: true });
+  await message.update({ isDeleted: true }, { transaction });
 
   return message;
 };

@@ -1,0 +1,425 @@
+{
+  "autoCloseHours": 0,
+  "screenshots": {
+    "login-light": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 0,
+      "conversation": 0,
+      "transcript": 0,
+      "header": null,
+      "rows": 0
+    },
+    "laptop-light-expanded": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 850,
+      "transcript": 844,
+      "header": 90,
+      "rows": 11
+    },
+    "laptop-light-rail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 60,
+      "inbox": 324,
+      "conversation": 982,
+      "transcript": 976,
+      "header": 90,
+      "rows": 11
+    },
+    "laptop-dark-expanded": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 850,
+      "transcript": 844,
+      "header": 90,
+      "rows": 11
+    },
+    "laptop-dark-rail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 60,
+      "inbox": 324,
+      "conversation": 982,
+      "transcript": 976,
+      "header": 90,
+      "rows": 11
+    },
+    "desktop-light-expanded": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 1404,
+      "transcript": 1398,
+      "header": 90,
+      "rows": 15
+    },
+    "desktop-light-rail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 60,
+      "inbox": 324,
+      "conversation": 1536,
+      "transcript": 1530,
+      "header": 90,
+      "rows": 15
+    },
+    "desktop-dark-expanded": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 1404,
+      "transcript": 1398,
+      "header": 90,
+      "rows": 15
+    },
+    "desktop-dark-rail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 60,
+      "inbox": 324,
+      "conversation": 1536,
+      "transcript": 1530,
+      "header": 90,
+      "rows": 15
+    },
+    "desktop-dark-inspector": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 1404,
+      "transcript": 1098,
+      "header": 90,
+      "rows": 15
+    },
+    "tablet-768-expanded": {
+      "viewport": [
+        768,
+        900
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 192,
+      "inbox": 324,
+      "conversation": 252,
+      "transcript": 246,
+      "header": 90,
+      "rows": 13
+    },
+    "tablet-768": {
+      "viewport": [
+        768,
+        900
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 60,
+      "inbox": 324,
+      "conversation": 384,
+      "transcript": 378,
+      "header": 90,
+      "rows": 13
+    },
+    "phone-390-dark-thread": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 0,
+      "conversation": 390,
+      "transcript": 384,
+      "header": null,
+      "rows": 0
+    },
+    "phone-390-dark-inbox": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 390,
+      "conversation": 0,
+      "transcript": 0,
+      "header": 142,
+      "rows": 10
+    },
+    "phone-390-dark-menu": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 390,
+      "conversation": 0,
+      "transcript": 0,
+      "header": 142,
+      "rows": 10
+    },
+    "phone-320-light-inbox": {
+      "viewport": [
+        320,
+        640
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 320,
+      "conversation": 0,
+      "transcript": 0,
+      "header": 142,
+      "rows": 7
+    },
+    "phone-320-light-menu": {
+      "viewport": [
+        320,
+        640
+      ],
+      "overflow": 0,
+      "offscreen": [],
+      "brand": true,
+      "rail": 0,
+      "inbox": 320,
+      "conversation": 0,
+      "transcript": 0,
+      "header": 142,
+      "rows": 7
+    }
+  },
+  "navigation": {
+    "admin": [
+      {
+        "path": "/",
+        "name": "Dashboard",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/connections",
+        "name": "Connections",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/tickets",
+        "name": "Tickets",
+        "current": "page",
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/contacts",
+        "name": "Contacts",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/quickAnswers",
+        "name": "Quick Answers",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/users",
+        "name": "Users",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/queues",
+        "name": "Queues",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/settings",
+        "name": "Settings",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      }
+    ],
+    "adminLayoutOnly": {
+      "rest": [],
+      "socket": []
+    },
+    "admin390ThemeTarget": {
+      "size": [
+        44,
+        44
+      ],
+      "pointer": true,
+      "keyboard": true
+    },
+    "admin320ThemeTarget": {
+      "size": [
+        44,
+        44
+      ],
+      "pointer": true,
+      "keyboard": true
+    },
+    "operator": [
+      {
+        "path": "/",
+        "name": "Dashboard",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/connections",
+        "name": "Connections",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/tickets",
+        "name": "Tickets",
+        "current": "page",
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/contacts",
+        "name": "Contacts",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      },
+      {
+        "path": "/quickAnswers",
+        "name": "Quick Answers",
+        "current": null,
+        "icon": "true",
+        "size": 18,
+        "stroke": 1.75,
+        "labelVisible": true
+      }
+    ],
+    "operatorLayoutOnly": {
+      "rest": [],
+      "socket": []
+    },
+    "operator390ThemeTarget": {
+      "size": [
+        44,
+        44
+      ],
+      "pointer": true,
+      "keyboard": true
+    },
+    "operator320ThemeTarget": {
+      "size": [
+        44,
+        44
+      ],
+      "pointer": true,
+      "keyboard": true
+    }
+  },
+  "browser": "Edg/158.0.4370.45",
+  "status": "pass"
+}

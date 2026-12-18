@@ -60,9 +60,8 @@ cp .env.example .env
 Isi `.env` sesuai kebutuhan:
 ```
 NODE_ENV=development
-BACKEND_URL=http://localhost
+BACKEND_URL=http://localhost:8080
 FRONTEND_URL=http://localhost:3000
-PROXY_PORT=8080
 PORT=8080
 
 DB_DIALECT=mysql
@@ -75,15 +74,15 @@ DB_PORT=3306
 JWT_SECRET=ubah_ini
 JWT_REFRESH_SECRET=ubah_ini_juga
 MEDIA_RECOVERY_KEY=isi_dengan_32_byte_acak_dalam_base64
-# Opsional: override folder penyimpanan kredensial Baileys
-BAILEYS_AUTH_DIR=.baileys
+# Hanya untuk folder lama yang pemiliknya sudah diverifikasi:
+# BAILEYS_AUTH_DIR=.baileys
+# BAILEYS_AUTH_LEGACY_CONNECTION_ID=<ID koneksi pemilik>
 ```
 Instal dependensi dari lockfile dan siapkan database **lokal terisolasi** (kompilasi diperlukan agar migration/seed tersedia di `dist/`):
 ```
 npm ci
 npm run build
 npx sequelize db:migrate
-npx sequelize db:seed:all
 ```
 
 Instalasi backend otomatis menerapkan patch Baileys untuk antrean pesan offline di atas 100 pesan. Jika memakai `npm ci --ignore-scripts`, jalankan `npm run postinstall` sesudahnya.
@@ -116,57 +115,67 @@ Aplikasi akan tersedia di http://localhost:3000.
 Jalankan `npm test` untuk tes frontend atau `npm run build` untuk menghasilkan aset produksi di `frontend/build/`. Docker tetap membaca `REACT_APP_*` saat container dimulai, tanpa build ulang.
 
 ### 5. Langkah pertama di aplikasi
-1. Buka `http://localhost:3000/signup`, buat akun admin pertama.
+1. Dari `backend/`, masukkan email dan kata sandi admin melalui environment proses, lalu jalankan `npm run db:admin`. Di Bash:
+   ```bash
+   read -r -p 'Email admin: ' BOOTSTRAP_ADMIN_EMAIL
+   read -r -s -p 'Kata sandi admin: ' BOOTSTRAP_ADMIN_PASSWORD; printf '\n'
+   export BOOTSTRAP_ADMIN_EMAIL BOOTSTRAP_ADMIN_PASSWORD
+   npm run db:admin
+   unset BOOTSTRAP_ADMIN_EMAIL BOOTSTRAP_ADMIN_PASSWORD
+   ```
+   Gunakan kata sandi unik, minimal 16 karakter dan maksimal 72 byte. Pendaftaran publik nonaktif secara default dan hanya membuat akun operator jika diaktifkan. Pada instalasi lama, audit akun admin dan rotasi atau hapus akun bawaan sebelum membuka akses publik; migrasi tidak mengubah akun yang sudah ada.
 2. Masuk, buka menu **Connections**, tambah koneksi WhatsApp baru.
 3. Tekan tombol QR Code, pindai menggunakan aplikasi WhatsApp.
 4. Setelah status **CONNECTED**, pesan masuk akan otomatis membuat tiket.
 
 ## Menjalankan dengan Docker Compose
-Project ini menyediakan `docker-compose.yaml` untuk eksplorasi cepat.
+Compose ini menyiapkan **instalasi baru**. Jangan jalankan pada volume database lama sebelum akun dan hak aksesnya ditinjau. Database, media, dan auth Baileys memakai volume terpisah milik proyek; Compose tidak membuka port database atau backend ke host.
 
-```
-# Jalankan semua layanan (backend, frontend, mysql)
-docker compose up -d
-```
+Gunakan dua hostname di situs yang sama, misalnya `lawet.example.com` dan `api.example.com`. Letakkan sertifikat tepercaya beserta kuncinya di `frontend/{fullchain,privkey}.pem` dan `backend/{fullchain,privkey}.pem` di bawah `LAWET_TLS_DIR`. Buat file `.env` lokal dengan izin terbatas:
 
-Sebelum menjalankan, Anda dapat menyiapkan file `.env` di root untuk menimpa nilai default berikut:
-```
-BACKEND_PORT=8080
-FRONTEND_PORT=3000
-FRONTEND_SSL_PORT=3001
-MYSQL_PORT=3306
+```dotenv
+FRONTEND_SERVER_NAME=lawet.example.com
+BACKEND_SERVER_NAME=api.example.com
+FRONTEND_BIND=127.0.0.1
+FRONTEND_SSL_PORT=443
+LAWET_TLS_DIR=/path/privat/ssl
 MYSQL_DATABASE=waticket
-MYSQL_ROOT_PASSWORD=strongpassword
-BACKEND_URL=http://localhost
-FRONTEND_URL=http://localhost:3000
-PROXY_PORT=8080
-MEDIA_RECOVERY_KEY=isi_dengan_32_byte_acak_dalam_base64
-BAILEYS_AUTH_DIR=/usr/src/app/.baileys
+MYSQL_ROOT_PASSWORD=<kata sandi unik>
+LAWET_DB_RUNTIME_PASSWORD=<openssl rand -hex 32>
+LAWET_DB_MIGRATE_PASSWORD=<openssl rand -hex 32 yang berbeda>
+JWT_SECRET=<nilai acak unik, minimal 32 karakter>
+JWT_REFRESH_SECRET=<nilai acak lain, minimal 32 karakter>
+MEDIA_RECOVERY_KEY=<openssl rand -base64 32>
 ```
-Simpan kredensial Baileys pada volume persisten agar sesi tidak hilang saat kontainer di-restart:
-```
-mkdir -p backend/.baileys
-```
-Lalu tambahkan volume tersebut ke service backend pada `docker-compose.yaml` jika diperlukan.
+
+Untuk setiap kata sandi role, gunakan hasil terpisah dari `openssl rand -hex 32 | tr -d '\r\n'`. Skrip awal memeriksa format dan perbedaan kata sandi sebelum MariaDB membuka volume. Proxy tidak terhubung ke jaringan SQL.
+
+Jalankan `docker compose up -d --build`. Backend baru mulai setelah layanan `migrate` selesai. Migrasi mengisi Settings yang kosong tanpa mengubah nilai lama. Untuk membuat admin, buka `docker compose exec backend bash`, masukkan variabel admin seperti di atas, lalu jalankan `./node_modules/.bin/sequelize db:seed --seed 20200904070004-create-default-users.js`.
+
+Token integrasi tidak dibuat otomatis. Jika integrasi disetujui, admin dapat mengatur `userApiToken` melalui `PUT /settings/userApiToken` dengan JSON `{"value":"<token unik>"}` lewat HTTPS. Simpan token di penyimpanan rahasia, bukan di baris perintah, log, atau tangkapan layar. Rotasi dengan nilai acak baru melalui endpoint yang sama; token lama tidak berlaku setelah perubahan tersimpan.
+
+Setelah membuat koneksi, isi `BAILEYS_AUTH_CONNECTION_IDS` dengan ID yang sudah diverifikasi dan buat ulang kontainer backend sebelum memindai QR. Backend mengunci volume auth; jangan skala backend atau berbagi volume antardeployment. Jangan salin folder Baileys lama ke volume ini tanpa verifikasi kepemilikan dan rencana pemulihan.
+
+Untuk pemulihan, hentikan backend sebelum menyalin auth atau mengganti database. Simpan cadangan database, media, dan auth secara privat dan terenkripsi; pulihkan dulu ke deployment terisolasi. Pertahankan pemilik UID 1000 dan izin direktori `0700` untuk auth dan media. Simpan versi image sebelumnya. Mengganti image frontend tidak membatalkan perubahan tiket atau pesan yang sudah terkirim; jangan jadikan penghapusan tabel sesi atau Settings sebagai langkah rollback rutin.
 
 ## Variabel Lingkungan Penting
-- `BACKEND_URL` – URL publik backend untuk keperluan CORS.
-- `FRONTEND_URL` – URL publik frontend.
-- `PROXY_PORT` – port yang digunakan reverse proxy atau frontend untuk mengakses backend.
+- `BACKEND_URL` – origin publik API untuk tautan media, termasuk port jika bukan port standar. Compose membentuknya dari hostname API dan port HTTPS yang dipublikasikan.
+- `FRONTEND_URL` – origin publik frontend yang boleh mengirim permintaan lintas origin dan membuka Socket.IO.
 - `PORT` – port dengar backend (default 8080).
-- `JWT_SECRET` & `JWT_REFRESH_SECRET` – ganti dengan nilai acak dan aman.
+- `JWT_SECRET` & `JWT_REFRESH_SECRET` – wajib, berbeda, dan minimal 32 karakter masing-masing dalam mode produksi. Cookie sesi produksi membutuhkan HTTPS; tempatkan frontend dan API pada situs yang sama agar `SameSite=Lax` mengizinkan refresh.
 - `MEDIA_RECOVERY_KEY` – 32 byte acak dalam base64 (contoh perintah pembangkit ada di `backend/.env.example`); simpan tetap sama agar metadata gagal unduh bisa didekripsi. Migrasi database harus dijalankan sebelum backend dimulai.
-- `BAILEYS_AUTH_DIR` – folder kredensial sesi WhatsApp (default `.baileys-{id}` di root backend).
+- Tanpa override, Baileys memakai `.baileys-{id}` di root backend. ID yang dipetakan selalu memakai folder privatnya sendiri. Jika `BAILEYS_AUTH_DIR` diisi, dari koneksi yang tidak dipetakan hanya pemilik lama yang diverifikasi lewat `BAILEYS_AUTH_LEGACY_CONNECTION_ID` boleh membuka dan memperbarui kredensial di folder itu. Koneksi lain ditolak; folder lama tidak boleh dipindah, direset, atau dipakai oleh koneksi pengganti.
+- `BAILEYS_AUTH_CONNECTION_IDS` berisi daftar ID yang dipisahkan koma. Koneksi tersebut memakai subfolder `<BAILEYS_AUTH_ROOT>/<id>` di direktori privat absolut yang sudah ada. Reset QR hanya boleh menghapus subfolder yang dipetakan ini; folder lama tidak dipindah atau dihapus.
 - `REACT_APP_BACKEND_URL` – base URL API untuk frontend.
 - `REACT_APP_HOURS_CLOSE_TICKETS_AUTO` – durasi auto-close tiket (jam).
 
 ## Tips & Troubleshooting
-- **Sesi logout** – pastikan `BAILEYS_AUTH_DIR` berada pada volume/direktori persisten.
+- **Sesi hilang setelah restart**: periksa bahwa direktori auth koneksi berada pada volume persisten dan tetap memakai ID yang sama.
 - **Foto gagal diunduh** – backend mencoba tiga kali. Jika tetap gagal, pesan tetap terlihat. Admin dapat mencoba unduh ulang dari menu pesan selama tujuh hari bila metadata media tersimpan dan `MEDIA_RECOVERY_KEY` tersedia. Percobaan ini memperbarui pesan lama, bukan membuat tiket atau pesan baru. Foto lama tanpa metadata tidak dapat dipulihkan melalui menu; minta pengirim mengirim ulang.
 - **Nama kontak otomatis** – pesan keluar tidak memakai nama akun sebagai nama penerima; kontak baru sementara memakai nomor dan memakai nama pengirim saat pesan masuk. Nama yang sudah disimpan manual tetap.
 - **Kontak WhatsApp tampil sebagai angka LID** – bila Baileys sudah menyimpan pemetaan LID ke nomor telepon, pesan berikutnya memakai kontak nomor telepon yang sama. LID yang belum memiliki pemetaan tetap memakai identitas LID sampai WhatsApp menyediakan pemetaannya.
 - **Database migration gagal** – cek kredensial DB dan pastikan karakter set `utf8mb4` diaktifkan.
-- **Port bentrok** – ubah `PORT`, `BACKEND_PORT`, atau `FRONTEND_PORT` pada `.env` root.
+- **Port bentrok** – ubah `FRONTEND_SSL_PORT` untuk Compose, atau `PORT` dan `BACKEND_URL` untuk backend pengembangan.
 - **Node versi lama** – gunakan Node.js 24 sesuai `.nvmrc`; build frontend lama masih membutuhkan `--openssl-legacy-provider` (sudah ada di skrip npm).
 
 ## Catatan Penting

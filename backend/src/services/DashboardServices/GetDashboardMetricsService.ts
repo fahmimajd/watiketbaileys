@@ -16,7 +16,7 @@ interface OperatorMetric {
   lastMessageAt: Date | null;
 }
 
-const GetDashboardMetricsService = async (): Promise<{
+const GetDashboardMetricsService = async (userId?: number): Promise<{
   operators: OperatorMetric[];
 }> => {
   const startOfToday = new Date();
@@ -29,6 +29,7 @@ const GetDashboardMetricsService = async (): Promise<{
   const endTs = +endOfToday;
 
   const users = await User.findAll({
+    where: userId === undefined ? undefined : { id: userId },
     attributes: ["id", "name", "email", "profile"],
     order: [["name", "ASC"]]
   });

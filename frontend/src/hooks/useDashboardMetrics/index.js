@@ -4,6 +4,7 @@ import toastError from "../../errors/toastError";
 
 const useDashboardMetrics = () => {
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [operators, setOperators] = useState([]);
 
   useEffect(() => {
@@ -14,6 +15,7 @@ const useDashboardMetrics = () => {
         setOperators(data.operators);
         setLoading(false);
       } catch (err) {
+        setFailed(true);
         setLoading(false);
         toastError(err);
       }
@@ -22,7 +24,7 @@ const useDashboardMetrics = () => {
     fetchMetrics();
   }, []);
 
-  return { operators, loading };
+  return { operators, loading, failed };
 };
 
 export default useDashboardMetrics;

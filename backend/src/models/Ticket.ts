@@ -68,8 +68,8 @@ class Ticket extends Model<Ticket, Pick<Ticket, "contactId" | "whatsappId" | "un
   whatsapp: Whatsapp;
 
   @ForeignKey(() => Queue)
-  @Column
-  queueId: number;
+  @Column(DataType.INTEGER)
+  queueId: number | null;
 
   @BelongsTo(() => Queue)
   queue: Queue;

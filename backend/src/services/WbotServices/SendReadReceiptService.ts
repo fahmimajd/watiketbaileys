@@ -1,19 +1,14 @@
+import { Transaction } from "sequelize";
 import { getWbot } from "../../libs/wbot";
 import Message from "../../models/Message";
 import Ticket from "../../models/Ticket";
 import { logger } from "../../utils/logger";
+import readReceiptKey from "../../helpers/ReadReceiptKey";
 
-export const SendReadReceiptService = async (ticketId: number): Promise<void> => {
+export const SendReadReceiptService = async (ticket: Ticket, transaction: Transaction): Promise<void> => {
+  const ticketId = ticket.id;
   try {
-    const ticket = await Ticket.findByPk(ticketId, {
-      include: ["whatsapp", "contact"]
-    });
-    
-    if (!ticket || !ticket.whatsapp || !ticket.contact) {
-      return;
-    }
-
-    // Get unread messages from this contact
+    if (!ticket.whatsappId || !ticket.contact) return;
     const unreadMessages = await Message.findAll({
       where: {
         ticketId,
@@ -21,6 +16,8 @@ export const SendReadReceiptService = async (ticketId: number): Promise<void> =>
         read: false
       },
       order: [["createdAt", "DESC"]],
+      include: ticket.isGroup || ticket.contact.isGroup ? [{ association: "contact", attributes: ["number", "isGroup"] }] : [],
+      transaction,
       limit: 50
     });
 
@@ -28,27 +25,17 @@ export const SendReadReceiptService = async (ticketId: number): Promise<void> =>
       return;
     }
 
-    const wbot = getWbot(ticket.whatsapp.id);
-    const jid = `${ticket.contact.number}@${ticket.isGroup ? "g.us" : "s.whatsapp.net"}`;
+    const wbot = getWbot(ticket.whatsappId);
 
-    // Send read receipts for unread messages
     for (const message of unreadMessages) {
+      const key = readReceiptKey(ticket, message);
       try {
-        await wbot.readMessages([{ 
-          remoteJid: jid, 
-          id: message.id,
-          fromMe: false,
-          participant: ticket.isGroup ? `${ticket.contact.number}@s.whatsapp.net` : undefined
-        }]);
-        
-        // Mark as read in database
-        await message.update({ read: true });
+        if (key) await wbot.readMessages([key]);
+        await message.update({ read: true }, { transaction });
       } catch (err) {
         logger.error(`Failed to send read receipt for message ${message.id}: ${err}`);
       }
     }
-
-    logger.info(`Sent read receipts for ${unreadMessages.length} messages in ticket ${ticketId}`);
   } catch (err) {
     logger.error(`SendReadReceiptService error: ${err}`);
     throw err;

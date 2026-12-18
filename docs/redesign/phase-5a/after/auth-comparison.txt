@@ -1,0 +1,5 @@
+PASS: before and after match exactly for cases, session, attempts.
+28 viewport measurements and 12 redacted submit calls per build.
+Both roles reach /tickets after login and / after authenticated /signup.
+Dark login pending label contrast: 15.29:1.
+Canceled interceptions: before 0, after 0.

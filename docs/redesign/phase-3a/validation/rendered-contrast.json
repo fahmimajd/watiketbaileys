@@ -1,0 +1,238 @@
+{
+  "before": {
+    "light": {
+      "incoming": {
+        "background": "rgb(255, 255, 255)",
+        "body": {
+          "foreground": "rgb(30, 41, 59)",
+          "ratio": 14.63
+        },
+        "timestamp": {
+          "foreground": "rgb(30, 41, 59)",
+          "ratio": 14.63
+        }
+      },
+      "outgoing": {
+        "background": "rgb(99, 102, 241)",
+        "body": {
+          "foreground": "rgb(255, 255, 255)",
+          "ratio": 4.47
+        },
+        "timestamp": {
+          "foreground": "rgb(255, 255, 255)",
+          "ratio": 4.47
+        }
+      },
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 4.59
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 15.78
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 15.78
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)",
+          "ratio": 6.45
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 4.59
+        }
+      ]
+    },
+    "dark": {
+      "incoming": {
+        "background": "rgb(255, 255, 255)",
+        "body": {
+          "foreground": "rgb(30, 41, 59)",
+          "ratio": 14.63
+        },
+        "timestamp": {
+          "foreground": "rgb(30, 41, 59)",
+          "ratio": 14.63
+        }
+      },
+      "outgoing": {
+        "background": "rgb(99, 102, 241)",
+        "body": {
+          "foreground": "rgb(255, 255, 255)",
+          "ratio": 4.47
+        },
+        "timestamp": {
+          "foreground": "rgb(255, 255, 255)",
+          "ratio": 4.47
+        }
+      },
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 17.75
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 15.29
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 15.29
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(27, 117, 93)",
+          "ratio": 3.37
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 17.75
+        }
+      ]
+    }
+  },
+  "after": {
+    "light": {
+      "incoming": {
+        "background": "rgb(255, 255, 255)",
+        "body": {
+          "foreground": "rgb(32, 35, 39)",
+          "ratio": 15.78
+        },
+        "timestamp": {
+          "foreground": "rgb(92, 98, 106)",
+          "ratio": 6.16
+        }
+      },
+      "outgoing": {
+        "background": "rgb(225, 240, 233)",
+        "body": {
+          "foreground": "rgb(32, 35, 39)",
+          "ratio": 13.4
+        },
+        "timestamp": {
+          "foreground": "rgb(92, 98, 106)",
+          "ratio": 5.23
+        },
+        "ack": {
+          "foreground": "rgb(20, 107, 83)",
+          "ratio": 5.48
+        }
+      },
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 4.59
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 15.78
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 15.78
+        },
+        {
+          "label": "Transfer",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 15.78
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)",
+          "ratio": 6.45
+        }
+      ]
+    },
+    "dark": {
+      "incoming": {
+        "background": "rgb(23, 24, 27)",
+        "body": {
+          "foreground": "rgb(237, 238, 240)",
+          "ratio": 15.29
+        },
+        "timestamp": {
+          "foreground": "rgb(150, 154, 163)",
+          "ratio": 6.3
+        }
+      },
+      "outgoing": {
+        "background": "rgb(32, 58, 50)",
+        "body": {
+          "foreground": "rgb(237, 238, 240)",
+          "ratio": 10.56
+        },
+        "timestamp": {
+          "foreground": "rgb(164, 168, 176)",
+          "ratio": 5.14
+        },
+        "ack": {
+          "foreground": "rgb(75, 185, 154)",
+          "ratio": 5.08
+        }
+      },
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 17.75
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 15.29
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 15.29
+        },
+        {
+          "label": "Transfer",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)",
+          "ratio": 15.29
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(23, 111, 87)",
+          "ratio": 3.1
+        }
+      ]
+    }
+  }
+}

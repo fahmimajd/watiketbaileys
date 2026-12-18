@@ -1,0 +1,14 @@
+#202327 on #FFFFFF
+{"foreground": "#202327", "background": "#FFFFFF", "ratio": 15.78, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#5C626A on #FFFFFF
+{"foreground": "#5C626A", "background": "#FFFFFF", "ratio": 6.16, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#146B53 on #FFFFFF
+{"foreground": "#146B53", "background": "#FFFFFF", "ratio": 6.45, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#EDEEF0 on #17181B
+{"foreground": "#EDEEF0", "background": "#17181B", "ratio": 15.29, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#969AA3 on #17181B
+{"foreground": "#969AA3", "background": "#17181B", "ratio": 6.3, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#4BB99A on #17181B
+{"foreground": "#4BB99A", "background": "#17181B", "ratio": 7.36, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}
+#101113 on #4BB99A
+{"foreground": "#101113", "background": "#4BB99A", "ratio": 7.83, "normal_text": {"threshold": 4.5, "pass": true}, "large_text": {"threshold": 3.0, "pass": true}}

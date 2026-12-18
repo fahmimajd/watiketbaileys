@@ -1,0 +1,16 @@
+# Phase 1 visual review
+
+The screenshots use the same synthetic operator, selected ticket, quote and unsent draft. Both builds ran in headless Edge with 1× CSS-pixel emulation. The baseline phone captures are a desktop session resized in place, not a fresh mobile login. The redesigned phone inbox was also reached in a separate phone-width journey.
+
+| Width | Before: light / dark | After: light / dark | Redesigned layout |
+|---:|---|---|---|
+| 1920 | [Light](phase-1/baseline/light-1920.png) · [Dark](phase-1/baseline/dark-1920.png) | [Light](phase-1/redesigned/light-1920.png) · [Dark](phase-1/redesigned/dark-1920.png) | 64px rail, 320px inbox, flexible thread. [Open inspector](phase-1/redesigned/light-1920-inspector.png) takes 300px alongside the thread. |
+| 1440 | [Light](phase-1/baseline/light-1440.png) · [Dark](phase-1/baseline/dark-1440.png) | [Light](phase-1/redesigned/light-1440.png) · [Dark](phase-1/redesigned/dark-1440.png) | First width with the inspector inline; open geometry is recorded in the [browser report](phase-1/redesigned/browser-parity.json). |
+| 1366 | [Light](phase-1/baseline/light-1366.png) · [Dark](phase-1/baseline/dark-1366.png) | [Light](phase-1/redesigned/light-1366.png) · [Dark](phase-1/redesigned/dark-1366.png) | [Inspector opens over the thread](phase-1/redesigned/light-1366-inspector.png), not the inbox. |
+| 1024 | [Light](phase-1/baseline/light-1024.png) · [Dark](phase-1/baseline/dark-1024.png) | [Light](phase-1/redesigned/light-1024.png) · [Dark](phase-1/redesigned/dark-1024.png) | The rail and inbox stay visible; inspector on demand. |
+| 768 | [Light](phase-1/baseline/light-768.png) · [Dark](phase-1/baseline/dark-768.png) | [Light](phase-1/redesigned/light-768.png) · [Dark](phase-1/redesigned/dark-768.png) | Compact rail and wrapped conversation header. [Open inspector overlays the thread](phase-1/redesigned/light-768-inspector.png). |
+| 390 | [Light](phase-1/baseline/light-390.png) · [Dark](phase-1/baseline/dark-390.png) | [Light](phase-1/redesigned/light-390.png) · [Dark](phase-1/redesigned/dark-390.png) | Horizontal icon navigation above one visible pane: [inbox](phase-1/redesigned/light-390-inbox.png), thread, or [contact details](phase-1/redesigned/light-390-inspector.png). |
+
+The baseline had 44px of document overflow and four offscreen controls at 390px in both themes, and one offscreen control at 768px and 1024px. The redesigned matrix had zero document, main and transcript horizontal overflow and zero offscreen controls in the measured selector set. The inbox and transcript scroll separately; the composer is in the conversation layout rather than fixed to the viewport. A scrolled transcript can show partial bubbles at its own edges. At tablet widths, content behind the inspector is intentionally obscured, not clipped in the closed view.
+
+The browser checks exercise active labels, the inspector's keyboard open/close paths and the phone return to the inbox. They are not a full assistive-technology or keyboard audit of every legacy control. Message bubble colors and layout, including high-contrast light bubbles in dark mode, remain Phase 2 scope. Missing evidence: no separate baseline open-inspector PNGs; no separate dark inspector or dark phone inbox PNG. The main light/dark matrix is complete.

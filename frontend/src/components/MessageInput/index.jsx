@@ -1,32 +1,13 @@
-import React, { useState, useEffect, useContext, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useContext, useRef } from "react";
 import "emoji-mart/css/emoji-mart.css";
 import { useParams } from "react-router-dom";
 import { Picker } from "emoji-mart";
 import MicRecorder from "mic-recorder-to-mp3";
-import clsx from "clsx";
+import { toast } from "react-toastify";
 
-import { makeStyles } from "@material-ui/core/styles";
-import Paper from "@material-ui/core/Paper";
-import InputBase from "@material-ui/core/InputBase";
-import CircularProgress from "@material-ui/core/CircularProgress";
-import AttachFileIcon from "@material-ui/icons/AttachFile";
-import IconButton from "@material-ui/core/IconButton";
-import MoreVert from "@material-ui/icons/MoreVert";
-import MoodIcon from "@material-ui/icons/Mood";
-import SendIcon from "@material-ui/icons/Send";
-import CancelIcon from "@material-ui/icons/Cancel";
-import ClearIcon from "@material-ui/icons/Clear";
-import MicIcon from "@material-ui/icons/Mic";
-import CheckCircleOutlineIcon from "@material-ui/icons/CheckCircleOutline";
-import HighlightOffIcon from "@material-ui/icons/HighlightOff";
-import {
-  FormControlLabel,
-  Hidden,
-  Menu,
-  MenuItem,
-  Switch,
-} from "@material-ui/core";
-import ClickAwayListener from "@material-ui/core/ClickAwayListener";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
+import { Button, ClickAwayListener, CircularProgress, IconButton, InputBase, Menu, MenuItem, Paper } from "@material-ui/core";
+import { Ellipsis, MessageSquareText, Mic, Paperclip, PenLine, Reply, SendHorizontal, Smile, X } from "lucide-react";
 
 import { i18n } from "../../translate/i18n";
 import api from "../../services/api";
@@ -34,176 +15,110 @@ import RecordingTimer from "./RecordingTimer";
 import { ReplyMessageContext } from "../../context/ReplyingMessage/ReplyingMessageContext";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
+import useNoticePopover from "../../hooks/useNoticePopover";
 import toastError from "../../errors/toastError";
 
-const Mp3Recorder = new MicRecorder({ bitRate: 128 });
-
 const useStyles = makeStyles((theme) => ({
-  mainWrapper: {
-    background: theme.palette.background.paper,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    borderTop: `1px solid ${theme.palette.divider}`,
-    [theme.breakpoints.down("sm")]: {
-      position: "fixed",
-      bottom: 0,
-      width: "100%",
-    },
-  },
-
-  newMessageBox: {
-    background: theme.palette.background.paper,
-    width: "100%",
-    display: "flex",
-    padding: "7px",
-    alignItems: "center",
-  },
-
-  messageInputWrapper: {
-    padding: 6,
-    marginRight: 7,
-    background: theme.palette.mode === "dark" ? "#334155" : "#f8fafc",
-    display: "flex",
-    borderRadius: 20,
-    flex: 1,
+  strip: {
+    flex: "none",
     position: "relative",
+    padding: "4px clamp(8px, 2vw, 24px) 6px",
+    paddingInlineEnd: "calc(clamp(8px, 2vw, 24px) + 6px)",
+    borderTop: `1px solid ${theme.palette.divider}`,
+    containerType: "inline-size",
   },
-
-  messageInput: {
-    paddingLeft: 10,
-    flex: 1,
-    border: "none",
+  frame: {
+    position: "relative",
+    width: "100%",
+    maxWidth: 1000,
+    marginInline: "auto",
+    padding: 3,
+    border: `1px solid ${theme.workspace.controlBorder}`,
+    borderRadius: theme.shape.borderRadius,
+    "&:focus-within": { borderColor: theme.palette.primary.main },
   },
-
-  sendMessageIcons: {
+  editor: {
+    display: "flex",
+    padding: "0 5px",
+    lineHeight: 1.5,
+    "& textarea": { ...theme.scrollbarStyles, overflowWrap: "anywhere", outlineOffset: 0 },
+    "& textarea::placeholder": { opacity: 1, color: theme.palette.text.secondary },
+  },
+  toolbar: { display: "flex", alignItems: "center", gap: 2 },
+  wideTools: { display: "flex", alignItems: "center", gap: 2 },
+  control: {
+    flexShrink: 0,
+    width: 36,
+    height: 36,
+    borderRadius: theme.shape.borderRadius,
     color: theme.palette.text.secondary,
   },
-
-  uploadInput: {
-    display: "none",
+  overflow: { display: "none" },
+  sign: {
+    color: theme.palette.text.secondary,
+    minWidth: 0,
+    paddingInline: 8,
+    whiteSpace: "nowrap",
+    transitionProperty: "box-shadow, border-color",
+    "&[aria-pressed=true]": { color: theme.palette.primary.main, backgroundColor: theme.palette.action.hover },
   },
-
-  viewMediaInputWrapper: {
-    display: "flex",
-    padding: "10px 13px",
-    position: "relative",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: theme.palette.background.paper,
-    borderTop: `1px solid ${theme.palette.divider}`,
-  },
-
-  emojiBox: {
-    position: "absolute",
-    bottom: 63,
-    width: 40,
-    borderTop: `1px solid ${theme.palette.divider}`,
-  },
-
-  circleLoading: {
-    color: theme.palette.primary.main,
-    opacity: "70%",
-    position: "absolute",
-    top: "20%",
-    left: "50%",
-    marginLeft: -12,
-  },
-
-  audioLoading: {
-    color: theme.palette.primary.main,
-    opacity: "70%",
-  },
-
-  recorderWrapper: {
+  primary: { marginInlineStart: "auto", minWidth: 36, whiteSpace: "nowrap" },
+  preview: {
     display: "flex",
     alignItems: "center",
-    alignContent: "middle",
+    gap: 4,
+    paddingInlineStart: 7,
+    borderRadius: theme.shape.borderRadius,
+    backgroundColor: theme.palette.action.hover,
+    "& > svg": { flexShrink: 0, color: theme.palette.text.secondary },
   },
-
-  cancelAudioIcon: {
-    color: "#ef4444",
-  },
-
-  sendAudioIcon: {
-    color: "#22c55e",
-  },
-
-  replyginMsgWrapper: {
-    display: "flex",
-    width: "100%",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: 8,
-    paddingLeft: 73,
-    paddingRight: 7,
-  },
-
-  replyginMsgContainer: {
-    flex: 1,
-    marginRight: 5,
-    overflowY: "hidden",
-    backgroundColor: "rgba(99,102,241,0.08)",
-    borderRadius: "10px",
-    display: "flex",
-    position: "relative",
-  },
-
-  replyginMsgBody: {
-    padding: 10,
-    height: "auto",
-    display: "block",
-    whiteSpace: "pre-wrap",
-    overflow: "hidden",
-  },
-
-  replyginContactMsgSideColor: {
-    flex: "none",
-    width: "4px",
-    backgroundColor: "#22c55e",
-  },
-
-  replyginSelfMsgSideColor: {
-    flex: "none",
-    width: "4px",
-    backgroundColor: "#6366f1",
-  },
-
-  messageContactName: {
-    display: "flex",
-    color: "#6366f1",
-    fontWeight: 500,
-  },
-  messageQuickAnswersWrapper: {
-    margin: 0,
-    position: "absolute",
-    bottom: "50px",
-    background: theme.palette.background.paper,
-    padding: "2px",
-    border: `1px solid ${theme.palette.divider}`,
-    left: 0,
-    width: "100%",
-    borderRadius: "8px",
-    boxShadow: "0 4px 6px rgba(0,0,0,0.05)",
-    "& li": {
-      listStyle: "none",
-      "& a": {
-        display: "block",
-        padding: "8px",
-        textOverflow: "ellipsis",
-        overflow: "hidden",
-        maxHeight: "32px",
-        "&:hover": {
-          background: theme.palette.mode === "dark" ? "#334155" : "#f1f5f9",
-          cursor: "pointer",
-        },
-      },
+  quote: { borderInlineStart: `3px solid ${theme.palette.primary.main}`, marginBottom: 2 },
+  previewText: { flex: 1, minWidth: 0, fontSize: 13 },
+  line: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  sender: { fontWeight: 600 },
+  recorder: { display: "flex", gap: 2, alignItems: "center", marginInlineStart: "auto", fontVariantNumeric: "tabular-nums" },
+  cancelRecording: { color: theme.workspace.error },
+  popup: { position: "absolute", zIndex: 2, bottom: "calc(100% + 4px)", insetInlineStart: 0, maxWidth: "100%" },
+  emoji: {
+    "& .emoji-mart": {
+      maxWidth: "100%",
+      fontFamily: "inherit",
+      background: theme.palette.background.paper,
+      color: theme.palette.text.primary,
+      borderColor: theme.workspace.controlBorder,
     },
+    "& .emoji-mart-scroll": { height: "clamp(64px, 27vh, 220px)", ...theme.scrollbarStyles },
+    "& .emoji-mart-category-label span": { background: theme.palette.background.paper, color: theme.palette.text.primary },
+    "& .emoji-mart-search input": { background: theme.palette.background.paper, color: theme.palette.text.primary, borderColor: theme.workspace.controlBorder },
+    "& .emoji-mart-anchor, & .emoji-mart-search-icon": { color: theme.palette.text.secondary },
+    "& button:focus-visible, & input:focus-visible": { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
+  },
+  answers: {
+    margin: 0,
+    width: "100%",
+    maxHeight: "min(180px, 30vh)",
+    overflowY: "auto",
+    padding: 3,
+    listStyle: "none",
+    background: theme.palette.background.paper,
+    border: `1px solid ${theme.workspace.controlBorder}`,
+    borderRadius: theme.shape.borderRadius,
+    "& .MuiButton-root": { width: "100%", justifyContent: "flex-start", textAlign: "start" },
+  },
+  menuItem: { gap: 8 },
+  "@container (max-width: 380px)": {
+    wideTools: { display: "none" },
+    overflow: { display: "inline-flex" },
+    control: { width: 44, height: 44 },
+    primary: { minWidth: 44, minHeight: 44 },
   },
 }));
 
+const label = (key) => i18n.t(`messagesInput.${key}`);
+
 const MessageInput = ({ ticketStatus, contact }) => {
   const classes = useStyles();
+  const theme = useTheme();
   const { ticketId } = useParams();
 
   const [medias, setMedias] = useState([]);
@@ -211,27 +126,81 @@ const MessageInput = ({ ticketStatus, contact }) => {
   const [showEmoji, setShowEmoji] = useState(false);
   const [loading, setLoading] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [voice, setVoice] = useState(null);
+  const recorder = useRef(null);
+  const pending = useRef(null);
   const [quickAnswers, setQuickAnswer] = useState([]);
   const [typeBar, setTypeBar] = useState(false);
   const inputRef = useRef();
+  const fileRef = useRef(null);
+  const stripRef = useRef(null);
+  const emojiButton = useRef(null);
+  const overflowButton = useRef(null);
+  const emojiPanel = useRef(null);
+  const signButton = useRef(null);
+  const focusWideToolbar = useRef(false);
+  const focusedTicket = useRef(null);
+  const quickRequest = useRef(0);
+  const restoreEditor = useRef(false);
   const [anchorEl, setAnchorEl] = useState(null);
+  const noticeMenu = useNoticePopover();
   const { setReplyingMessage, replyingMessage } =
     useContext(ReplyMessageContext);
   const { user } = useContext(AuthContext);
 
   const [signMessage, setSignMessage] = useLocalStorage("signOption", true);
 
+  const staged = medias.length > 0;
+  const canSend = ticketStatus === "open";
+  const canSendRef = useRef(canSend);
+  useLayoutEffect(() => { canSendRef.current = canSend; }, [canSend]);
+  const disabled = loading || recording || Boolean(voice) || !canSend;
+  const focusEditor = () => inputRef.current?.focus({ preventScroll: true });
+
   useEffect(() => {
-    inputRef.current.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, [replyingMessage]);
 
   useEffect(() => {
-    inputRef.current.focus();
+    if (!staged && !disabled && (restoreEditor.current || focusedTicket.current !== ticketId)) {
+      restoreEditor.current = false;
+      focusedTicket.current = ticketId;
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, [staged, disabled, ticketId]);
+
+  useEffect(() => {
+    if (showEmoji && !anchorEl) emojiPanel.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [showEmoji, anchorEl]);
+
+  useEffect(() => {
+    if (!anchorEl) return;
+    const observer = new ResizeObserver(() => {
+      if (anchorEl.offsetWidth) return;
+      focusWideToolbar.current = true;
+      setAnchorEl(null);
+    });
+    observer.observe(stripRef.current);
+    return () => observer.disconnect();
+  }, [anchorEl]);
+
+  useLayoutEffect(() => {
+    setInputMessage("");
+    setShowEmoji(false);
+    setMedias([]);
+    setVoice(null);
+    setLoading(false);
+    setRecording(false);
+    setTypeBar(false);
+    setAnchorEl(null);
+    setReplyingMessage(null);
     return () => {
-      setInputMessage("");
-      setShowEmoji(false);
-      setMedias([]);
-      setReplyingMessage(null);
+      pending.current = null;
+      recorder.current?.stop();
+      recorder.current = null;
+      quickRequest.current++;
+      focusWideToolbar.current = false;
+      restoreEditor.current = false;
     };
   }, [ticketId, setReplyingMessage]);
 
@@ -242,54 +211,76 @@ const MessageInput = ({ ticketStatus, contact }) => {
 
   const handleQuickAnswersClick = (value) => {
     setInputMessage(value.replace(/{name}/g, contact?.name || ""));
-    setTypeBar(false);
+    closeQuickAnswers();
+    focusEditor();
   };
 
   const handleAddEmoji = (e) => {
     let emoji = e.native;
     setInputMessage((prevState) => prevState + emoji);
+    focusEditor();
   };
 
   const handleChangeMedias = (e) => {
-    if (!e.target.files) {
-      return;
-    }
+    if (disabled || pending.current || !e.target.files?.length) return;
 
     const selectedMedias = Array.from(e.target.files);
     setMedias(selectedMedias);
+    restoreEditor.current = true;
   };
 
   const handleInputPaste = (e) => {
-    if (e.clipboardData.files[0]) {
+    if (!disabled && !pending.current && e.clipboardData.files[0]) {
       setMedias([e.clipboardData.files[0]]);
+      restoreEditor.current = true;
     }
   };
 
-  const handleUploadMedia = async (e) => {
+  const beginAction = () => {
+    if (!canSend || pending.current) return;
+    const action = {};
+    pending.current = action;
+    restoreEditor.current = true;
     setLoading(true);
-    e.preventDefault();
+    return action;
+  };
 
+  const submit = async (payload, onSuccess, action = beginAction()) => {
+    if (!action) return;
+    try {
+      await api.post(`/messages/${ticketId}`, payload);
+      if (pending.current === action) onSuccess();
+    } catch (err) {
+      if (pending.current !== action) return;
+      const sendError = err.response?.data?.error === "ERR_SENDING_WAPP_MSG";
+      if (sendError) {
+        toast.error(`${i18n.t("backendErrors.ERR_SENDING_WAPP_MSG")} ${label("deliveryUnknown")}`);
+      } else if (!err.response || err.response.status === 408 || err.response.status >= 500) {
+        toast.error(label("deliveryUnknown"));
+      } else {
+        toastError(err);
+      }
+    } finally {
+      if (pending.current === action) {
+        pending.current = null;
+        setLoading(false);
+      }
+    }
+  };
+
+  const handleUploadMedia = () => {
     const formData = new FormData();
     formData.append("fromMe", true);
     medias.forEach((media) => {
       formData.append("medias", media);
       formData.append("body", media.name);
     });
-
-    try {
-      await api.post(`/messages/${ticketId}`, formData);
-    } catch (err) {
-      toastError(err);
-    }
-
-    setLoading(false);
-    setMedias([]);
+    submit(formData, () => setMedias([]));
   };
 
-  const handleSendMessage = async () => {
-    if (inputMessage.trim() === "") return;
-    setLoading(true);
-
+  const handleSendMessage = () => {
+    if (!inputMessage.trim() || disabled || staged) return;
+    closeQuickAnswers();
     const message = {
       read: 1,
       fromMe: true,
@@ -299,377 +290,236 @@ const MessageInput = ({ ticketStatus, contact }) => {
         : inputMessage.trim(),
       quotedMsg: replyingMessage,
     };
-    try {
-      await api.post(`/messages/${ticketId}`, message);
-    } catch (err) {
-      toastError(err);
-    }
-
-    setInputMessage("");
-    setShowEmoji(false);
-    setLoading(false);
-    setReplyingMessage(null);
+    submit(message, () => {
+      setInputMessage(draft => draft === inputMessage ? "" : draft);
+      setReplyingMessage(quote => quote === replyingMessage ? null : quote);
+      setShowEmoji(false);
+    });
   };
 
   const handleStartRecording = async () => {
-    setLoading(true);
+    const action = beginAction();
+    if (!action) return;
+    const mic = new MicRecorder({ bitRate: 128 });
     try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-      await Mp3Recorder.start();
+      await mic.start();
+      if (pending.current !== action || !canSendRef.current) {
+        mic.stop();
+        return;
+      }
+      recorder.current = mic;
       setRecording(true);
-      setLoading(false);
     } catch (err) {
-      toastError(err);
-      setLoading(false);
+      mic.activeStream?.getAudioTracks().forEach(track => track.stop());
+      if (mic.context?.state !== "closed") void mic.context?.close();
+      if (pending.current === action) toastError(err);
+    } finally {
+      if (pending.current === action) {
+        pending.current = null;
+        setLoading(false);
+      }
     }
   };
 
-  const handleLoadQuickAnswer = async (value) => {
-    if (value && value.indexOf("/") === 0) {
-      try {
-        const { data } = await api.get("/quickAnswers/", {
-          params: { searchParam: inputMessage.substring(1) },
-        });
-        setQuickAnswer(data.quickAnswers);
-        if (data.quickAnswers.length > 0) {
-          setTypeBar(true);
-        } else {
-          setTypeBar(false);
-        }
-      } catch (err) {
-        setTypeBar(false);
-      }
-    } else {
-      setTypeBar(false);
+  const closeQuickAnswers = () => {
+    quickRequest.current++;
+    setTypeBar(false);
+  };
+
+  const handleLoadQuickAnswer = async (value, searchParam = inputMessage.substring(1)) => {
+    if (!value.startsWith("/")) {
+      closeQuickAnswers();
+      return;
+    }
+    const request = ++quickRequest.current;
+    try {
+      const { data } = await api.get("/quickAnswers/", { params: { searchParam } });
+      if (request !== quickRequest.current) return;
+      setQuickAnswer(data.quickAnswers);
+      setTypeBar(data.quickAnswers.length > 0);
+      if (data.quickAnswers.length) setShowEmoji(false);
+    } catch (err) {
+      if (request === quickRequest.current) setTypeBar(false);
     }
   };
 
   const handleUploadAudio = async () => {
-    setLoading(true);
-    try {
-      const [, blob] = await Mp3Recorder.stop().getMp3();
-      if (blob.size < 10000) {
+    const action = beginAction();
+    if (!action) return;
+    let draft = voice;
+    if (!draft) {
+      const mic = recorder.current;
+      recorder.current = null;
+      try {
+        const [, blob] = await mic.stop().getMp3();
+        if (blob.size >= 10000) draft = new File([blob], `${new Date().getTime()}.mp3`, { type: blob.type });
+        else if (pending.current === action) toast.error(label("recordingTooShort"));
+      } catch (err) {
+        if (pending.current === action) toastError(err);
+      }
+      if (pending.current !== action) return;
+      setRecording(false);
+      if (draft) setVoice(draft);
+      if (!draft || !canSendRef.current) {
+        pending.current = null;
         setLoading(false);
-        setRecording(false);
         return;
       }
-
-      const formData = new FormData();
-      const filename = `${new Date().getTime()}.mp3`;
-      formData.append("medias", blob, filename);
-      formData.append("body", filename);
-      formData.append("fromMe", true);
-
-      await api.post(`/messages/${ticketId}`, formData);
-    } catch (err) {
-      toastError(err);
     }
+    const formData = new FormData();
+    formData.append("medias", draft);
+    formData.append("body", draft.name);
+    formData.append("fromMe", true);
+    submit(formData, () => setVoice(null), action);
+  };
 
+  const handleCancelAudio = () => {
+    recorder.current?.stop();
+    recorder.current = null;
     setRecording(false);
-    setLoading(false);
+    setVoice(null);
   };
 
-  const handleCancelAudio = async () => {
-    try {
-      await Mp3Recorder.stop().getMp3();
-      setRecording(false);
-    } catch (err) {
-      toastError(err);
+  const signText = label(signMessage ? "signOn" : "signOff");
+  const chooseEmoji = () => { closeQuickAnswers(); setShowEmoji(open => !open); };
+  const chooseFile = () => fileRef.current.click();
+  const chooseAnswer = () => {
+    setShowEmoji(false);
+    if (typeBar) closeQuickAnswers();
+    else handleLoadQuickAnswer("/", inputMessage.startsWith("/") ? inputMessage.substring(1) : "");
+  };
+  const closeMenu = () => setAnchorEl(null);
+  const afterMenuClose = () => {
+    if (focusWideToolbar.current) {
+      focusWideToolbar.current = false;
+      const trigger = overflowButton.current?.offsetWidth ? overflowButton.current : disabled ? signButton.current : emojiButton.current;
+      trigger?.focus({ preventScroll: true });
+    } else if (showEmoji) {
+      emojiPanel.current?.querySelector("input")?.focus({ preventScroll: true });
     }
   };
-
-  const handleOpenMenuClick = (event) => {
-    setAnchorEl(event.currentTarget);
+  const menuAction = (action) => () => { closeMenu(); action(); };
+  const onEscape = (event) => {
+    if (event.key !== "Escape" || (!showEmoji && !typeBar)) return;
+    event.stopPropagation();
+    if (showEmoji) {
+      setShowEmoji(false);
+      const trigger = emojiButton.current;
+      (trigger?.offsetWidth ? trigger : overflowButton.current)?.focus();
+    } else {
+      closeQuickAnswers();
+      focusEditor();
+    }
   };
+  const iconButton = (key, Icon, onClick, options = {}) => (
+    <IconButton type="button" className={classes.control} aria-label={label(key)} title={label(key)} onClick={onClick} {...options}>
+      <Icon size={18} aria-hidden="true" />
+    </IconButton>
+  );
+  const sendButton = (key, onClick) => (
+    <Button type="button" variant="contained" color="primary" size="small" className={classes.primary}
+      aria-label={label(key)} title={label(key)} onClick={onClick} disabled={loading || !canSend}>
+      {loading ? <CircularProgress size={16} color="inherit" aria-label={label("sending")} />
+        : <SendHorizontal size={18} aria-hidden="true" />}
+    </Button>
+  );
 
-  const handleMenuItemClick = (event) => {
-    setAnchorEl(null);
-  };
-
-  const renderReplyingMessage = (message) => {
-    return (
-      <div className={classes.replyginMsgWrapper}>
-        <div className={classes.replyginMsgContainer}>
-          <span
-            className={clsx(classes.replyginContactMsgSideColor, {
-              [classes.replyginSelfMsgSideColor]: !message.fromMe,
-            })}
-          ></span>
-          <div className={classes.replyginMsgBody}>
-            {!message.fromMe && (
-              <span className={classes.messageContactName}>
-                {message.contact?.name}
-              </span>
-            )}
-            {message.body}
-          </div>
-        </div>
-        <IconButton
-          aria-label="showRecorder"
-          component="span"
-          disabled={loading || ticketStatus !== "open"}
-          onClick={() => setReplyingMessage(null)}
-        >
-          <ClearIcon className={classes.sendMessageIcons} />
-        </IconButton>
-      </div>
-    );
-  };
-
-  if (medias.length > 0)
-    return (
-      <Paper elevation={0} square className={classes.viewMediaInputWrapper}>
-        <IconButton
-          aria-label="cancel-upload"
-          component="span"
-          onClick={(e) => setMedias([])}
-        >
-          <CancelIcon className={classes.sendMessageIcons} />
-        </IconButton>
-
-        {loading ? (
-          <div>
-            <CircularProgress className={classes.circleLoading} />
-          </div>
-        ) : (
-          <span>
-            {medias[0]?.name}
-            {/* <img src={media.preview} alt=""></img> */}
-          </span>
-        )}
-        <IconButton
-          aria-label="send-upload"
-          component="span"
-          onClick={handleUploadMedia}
-          disabled={loading}
-        >
-          <SendIcon className={classes.sendMessageIcons} />
-        </IconButton>
-      </Paper>
-    );
-  else {
-    return (
-      <Paper square elevation={0} className={classes.mainWrapper}>
-        {replyingMessage && renderReplyingMessage(replyingMessage)}
-        <div className={classes.newMessageBox}>
-          <Hidden only={["sm", "xs"]}>
-            <IconButton
-              aria-label="emojiPicker"
-              component="span"
-              disabled={loading || recording || ticketStatus !== "open"}
-              onClick={(e) => setShowEmoji((prevState) => !prevState)}
-            >
-              <MoodIcon className={classes.sendMessageIcons} />
-            </IconButton>
-            {showEmoji ? (
-              <div className={classes.emojiBox}>
-                <ClickAwayListener onClickAway={(e) => setShowEmoji(false)}>
-                  <Picker
-                    perLine={16}
-                    showPreview={false}
-                    showSkinTones={false}
-                    onSelect={handleAddEmoji}
-                  />
-                </ClickAwayListener>
+  return (
+    <Paper ref={stripRef} square elevation={0} className={classes.strip}>
+      <ClickAwayListener onClickAway={() => setShowEmoji(false)}>
+        <div className={classes.frame} data-composer-frame onKeyDown={onEscape}>
+          <input hidden multiple type="file" ref={fileRef} disabled={disabled || staged}
+            onChange={(event) => { handleChangeMedias(event); event.target.value = ""; }} />
+          {staged && (
+            <div className={classes.preview}>
+              <Paperclip size={16} aria-hidden="true" />
+              <span className={`${classes.previewText} ${classes.line}`} title={medias[0]?.name}>{medias[0]?.name}</span>
+              {iconButton("cancelAttachment", X, () => setMedias([]), { disabled: loading })}
+              {sendButton("sendAttachment", handleUploadMedia)}
+            </div>
+          )}
+          <div hidden={staged}>
+            {replyingMessage && (
+              <div className={`${classes.preview} ${classes.quote}`}>
+                <Reply size={16} aria-hidden="true" />
+                <div className={classes.previewText}>
+                  {!replyingMessage.fromMe && replyingMessage.contact?.name && (
+                    <div className={`${classes.line} ${classes.sender}`}>{replyingMessage.contact.name}</div>
+                  )}
+                  <div className={classes.line} title={replyingMessage.body}>{replyingMessage.body}</div>
+                </div>
+                {iconButton("cancelReply", X, () => setReplyingMessage(null), { disabled: loading || ticketStatus !== "open" })}
               </div>
-            ) : null}
-
-            <input
-              multiple
-              type="file"
-              id="upload-button"
-              disabled={loading || recording || ticketStatus !== "open"}
-              className={classes.uploadInput}
-              onChange={handleChangeMedias}
-            />
-            <label htmlFor="upload-button">
-              <IconButton
-                aria-label="upload"
-                component="span"
-                disabled={loading || recording || ticketStatus !== "open"}
-              >
-                <AttachFileIcon className={classes.sendMessageIcons} />
-              </IconButton>
-            </label>
-            <FormControlLabel
-              style={{ marginRight: 7, color: "gray" }}
-              label={i18n.t("messagesInput.signMessage")}
-              labelPlacement="start"
-              control={
-                <Switch
-                  size="small"
-                  checked={signMessage}
-                  onChange={(e) => {
-                    setSignMessage(e.target.checked);
-                  }}
-                  name="showAllTickets"
-                  color="primary"
-                />
-              }
-            />
-          </Hidden>
-          <Hidden only={["md", "lg", "xl"]}>
-            <IconButton
-              aria-controls="simple-menu"
-              aria-haspopup="true"
-              onClick={handleOpenMenuClick}
-            >
-              <MoreVert></MoreVert>
-            </IconButton>
-            <Menu
-              id="simple-menu"
-              keepMounted
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleMenuItemClick}
-            >
-              <MenuItem onClick={handleMenuItemClick}>
-                <IconButton
-                  aria-label="emojiPicker"
-                  component="span"
-                  disabled={loading || recording || ticketStatus !== "open"}
-                  onClick={(e) => setShowEmoji((prevState) => !prevState)}
-                >
-                  <MoodIcon className={classes.sendMessageIcons} />
-                </IconButton>
-              </MenuItem>
-              <MenuItem onClick={handleMenuItemClick}>
-                <input
-                  multiple
-                  type="file"
-                  id="upload-button"
-                  disabled={loading || recording || ticketStatus !== "open"}
-                  className={classes.uploadInput}
-                  onChange={handleChangeMedias}
-                />
-                <label htmlFor="upload-button">
-                  <IconButton
-                    aria-label="upload"
-                    component="span"
-                    disabled={loading || recording || ticketStatus !== "open"}
-                  >
-                    <AttachFileIcon className={classes.sendMessageIcons} />
-                  </IconButton>
-                </label>
-              </MenuItem>
-              <MenuItem onClick={handleMenuItemClick}>
-                <FormControlLabel
-                  style={{ marginRight: 7, color: "gray" }}
-                  label={i18n.t("messagesInput.signMessage")}
-                  labelPlacement="start"
-                  control={
-                    <Switch
-                      size="small"
-                      checked={signMessage}
-                      onChange={(e) => {
-                        setSignMessage(e.target.checked);
-                      }}
-                      name="showAllTickets"
-                      color="primary"
-                    />
-                  }
-                />
-              </MenuItem>
-            </Menu>
-          </Hidden>
-          <div className={classes.messageInputWrapper}>
+            )}
             <InputBase
-              inputRef={(input) => {
-                input && input.focus();
-                input && (inputRef.current = input);
-              }}
-              className={classes.messageInput}
-              placeholder={
-                ticketStatus === "open"
-                  ? i18n.t("messagesInput.placeholderOpen")
-                  : i18n.t("messagesInput.placeholderClosed")
-              }
+              inputRef={inputRef}
+              className={classes.editor}
+              placeholder={label(ticketStatus === "open" ? "placeholderOpen" : "placeholderClosed")}
+              inputProps={{ "aria-label": label("editor"), "aria-controls": typeBar && !disabled ? "composer-answers" : undefined }}
               multiline
               maxRows={5}
               value={inputMessage}
               onChange={handleChangeInput}
-              disabled={recording || loading || ticketStatus !== "open"}
-              onPaste={(e) => {
-                ticketStatus === "open" && handleInputPaste(e);
-              }}
-              onKeyPress={(e) => {
-                if (loading || e.shiftKey) return;
-                else if (e.key === "Enter") {
+              disabled={disabled}
+              onPaste={(event) => { if (ticketStatus === "open") handleInputPaste(event); }}
+              onKeyPress={(event) => {
+                if (!event.shiftKey && event.key === "Enter" && inputMessage.trim()) {
+                  event.preventDefault();
                   handleSendMessage();
                 }
               }}
             />
-            {typeBar ? (
-              <ul className={classes.messageQuickAnswersWrapper}>
-                {quickAnswers.map((value, index) => {
-                  return (
-                    <li
-                      className={classes.messageQuickAnswersWrapperItem}
-                      key={index}
-                    >
-                      {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-                      <a onClick={() => handleQuickAnswersClick(value.message)}>
-                        {`${value.shortcut} - ${value.message.replace(/{name}/g, contact?.name || "")}`}
-                      </a>
-                    </li>
-                  );
-                })}
+            {typeBar && !disabled && (
+              <ul id="composer-answers" className={`${classes.popup} ${classes.answers}`} aria-label={label("quickAnswers")}>
+                {quickAnswers.map((value, index) => (
+                  <li key={index}>
+                    <Button onClick={() => handleQuickAnswersClick(value.message)}>{`${value.shortcut} - ${value.message.replace(/{name}/g, contact?.name || "")}`}</Button>
+                  </li>
+                ))}
               </ul>
-            ) : (
-              <div></div>
+            )}
+            <div className={classes.toolbar}>
+              <div className={classes.wideTools}>
+                {iconButton("emoji", Smile, chooseEmoji, { disabled, ref: emojiButton, "aria-expanded": showEmoji, "aria-controls": showEmoji ? "composer-emoji" : undefined })}
+                {iconButton("attach", Paperclip, chooseFile, { disabled })}
+                {iconButton("quickAnswers", MessageSquareText, chooseAnswer, { disabled, "aria-expanded": typeBar && !disabled, "aria-controls": typeBar && !disabled ? "composer-answers" : undefined })}
+                <Button ref={signButton} className={classes.sign} startIcon={<PenLine size={16} aria-hidden="true" />}
+                  aria-label={label("signMessage")} aria-pressed={signMessage} onClick={() => setSignMessage(!signMessage)}>{signText}</Button>
+              </div>
+              {iconButton("actions", Ellipsis, (event) => setAnchorEl(event.currentTarget), {
+                id: "composer-actions-trigger", ref: overflowButton, className: `${classes.control} ${classes.overflow}`,
+                "aria-haspopup": "menu", "aria-expanded": Boolean(anchorEl), "aria-controls": anchorEl ? "composer-actions" : undefined,
+              })}
+              <Menu {...noticeMenu} anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu} getContentAnchorEl={null} transitionDuration={0}
+                anchorOrigin={{ vertical: "top", horizontal: "left" }} transformOrigin={{ vertical: "bottom", horizontal: "left" }}
+                TransitionProps={{ onExited: afterMenuClose }}
+                MenuListProps={{ id: "composer-actions", "aria-labelledby": "composer-actions-trigger" }}>
+                <MenuItem className={classes.menuItem} disabled={disabled} onClick={menuAction(chooseEmoji)}><Smile size={18} aria-hidden="true" />{label("emoji")}</MenuItem>
+                <MenuItem className={classes.menuItem} disabled={disabled} onClick={menuAction(chooseFile)}><Paperclip size={18} aria-hidden="true" />{label("attach")}</MenuItem>
+                <MenuItem className={classes.menuItem} disabled={disabled} onClick={menuAction(chooseAnswer)}><MessageSquareText size={18} aria-hidden="true" />{label("quickAnswers")}</MenuItem>
+                <MenuItem className={classes.menuItem} role="menuitemcheckbox" aria-checked={signMessage} onClick={menuAction(() => setSignMessage(!signMessage))}><PenLine size={18} aria-hidden="true" />{signText}</MenuItem>
+              </Menu>
+              {inputMessage ? sendButton("send", handleSendMessage)
+                : recording || voice ? (
+                  <div className={classes.recorder}>
+                    {iconButton("cancelRecording", X, handleCancelAudio, { disabled: loading, className: `${classes.control} ${classes.cancelRecording}` })}
+                    {!loading && (voice ? label("recordingReady") : <RecordingTimer />)}
+                    {sendButton("sendRecording", handleUploadAudio)}
+                  </div>
+                ) : iconButton("record", Mic, handleStartRecording, { disabled, className: `${classes.control} ${classes.primary}` })}
+            </div>
+            {showEmoji && !disabled && (
+              <div id="composer-emoji" ref={emojiPanel} className={`${classes.popup} ${classes.emoji}`}>
+                <Picker native perLine={8} showPreview={false} showSkinTones={false}
+                  title={i18n.t("emojiPicker.title")} i18n={i18n.t("emojiPicker", { returnObjects: true })}
+                  theme={theme.palette.type} color={theme.palette.primary.main} onSelect={handleAddEmoji} />
+              </div>
             )}
           </div>
-          {inputMessage ? (
-            <IconButton
-              aria-label="sendMessage"
-              component="span"
-              onClick={handleSendMessage}
-              disabled={loading}
-            >
-              <SendIcon className={classes.sendMessageIcons} />
-            </IconButton>
-          ) : recording ? (
-            <div className={classes.recorderWrapper}>
-              <IconButton
-                aria-label="cancelRecording"
-                component="span"
-                fontSize="large"
-                disabled={loading}
-                onClick={handleCancelAudio}
-              >
-                <HighlightOffIcon className={classes.cancelAudioIcon} />
-              </IconButton>
-              {loading ? (
-                <div>
-                  <CircularProgress className={classes.audioLoading} />
-                </div>
-              ) : (
-                <RecordingTimer />
-              )}
-
-              <IconButton
-                aria-label="sendRecordedAudio"
-                component="span"
-                onClick={handleUploadAudio}
-                disabled={loading}
-              >
-                <CheckCircleOutlineIcon className={classes.sendAudioIcon} />
-              </IconButton>
-            </div>
-          ) : (
-            <IconButton
-              aria-label="showRecorder"
-              component="span"
-              disabled={loading || ticketStatus !== "open"}
-              onClick={handleStartRecording}
-            >
-              <MicIcon className={classes.sendMessageIcons} />
-            </IconButton>
-          )}
         </div>
-      </Paper>
-    );
-  }
+      </ClickAwayListener>
+    </Paper>
+  );
 };
 
 export default MessageInput;

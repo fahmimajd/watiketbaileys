@@ -1,0 +1,32 @@
+
+> frontend@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 D:/app/watiket/frontend
+
+ ✓ src/services/socket-io.test.js > keeps one idle socket and retains a room until its last listener leaves 6ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads an old cross-origin spreadsheet with its original filename 7ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads a captioned legacy spreadsheet with an Excel extension 1ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  07:55:26
+   Duration  2.66s (environment 90%, import 9%, transform 1%, tests 1%)
+
+
+> frontend@0.1.0 build
+> vite build --outDir C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build --bypass-lock
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 9952 modules transformed.
+rendering chunks...
+computing gzip size...
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build/index.html                     0.78 kB │ gzip:   0.42 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build/static/sound-B8Ozh01y.mp3     52.24 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build/static/index-K4Ut7HWN.css     14.82 kB │ gzip:   3.09 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build/static/howler-DrQ6QqLV.js     35.91 kB │ gzip:   9.59 kB
+C:/Users/DUKCAPIL/AppData/Local/Temp/lawet-5c-resume-4sITuW/final-cCCZ7T/build/static/index-C7h9zYhd.js   2,278.00 kB │ gzip: 580.98 kB
+
+✓ built in 1.66s

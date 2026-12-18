@@ -4,9 +4,6 @@ import { subscribe } from "../../services/socket-io";
 import {
   Button,
   IconButton,
-  makeStyles,
-  Paper,
-  Table,
   TableBody,
   TableCell,
   TableHead,
@@ -14,17 +11,12 @@ import {
   InputAdornment,
   TextField,
 } from "@material-ui/core";
-import { Edit, DeleteOutline } from "@material-ui/icons";
-import SearchIcon from "@material-ui/icons/Search";
-
-import MainContainer from "../../components/MainContainer";
-import MainHeader from "../../components/MainHeader";
-import MainHeaderButtonsWrapper from "../../components/MainHeaderButtonsWrapper";
-import Title from "../../components/Title";
+import { Pencil, Search, Trash2 } from "lucide-react";
 
 import api from "../../services/api";
 import { i18n } from "../../translate/i18n";
-import TableRowSkeleton from "../../components/TableRowSkeleton";
+import MainContainer from "../../components/MainContainer";
+import ManagementList, { ManagementListState } from "../../components/ManagementList";
 import QuickAnswersModal from "../../components/QuickAnswersModal";
 import ConfirmationModal from "../../components/ConfirmationModal";
 import { toast } from "react-toastify";
@@ -74,19 +66,9 @@ const reducer = (state, action) => {
   }
 };
 
-const useStyles = makeStyles((theme) => ({
-  mainPaper: {
-    flex: 1,
-    padding: theme.spacing(1),
-    overflowY: "scroll",
-    ...theme.scrollbarStyles,
-  },
-}));
-
 const QuickAnswers = () => {
-  const classes = useStyles();
-
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [searchParam, setSearchParam] = useState("");
   const [quickAnswers, dispatch] = useReducer(reducer, []);
@@ -102,23 +84,33 @@ const QuickAnswers = () => {
   }, [searchParam]);
 
   useEffect(() => {
+    let current = true;
     setLoading(true);
+    setLoadError(false);
     const delayDebounceFn = setTimeout(() => {
       const fetchQuickAnswers = async () => {
         try {
           const { data } = await api.get("/quickAnswers/", {
             params: { searchParam, pageNumber },
           });
+          if (!current) return;
           dispatch({ type: "LOAD_QUICK_ANSWERS", payload: data.quickAnswers });
           setHasMore(data.hasMore);
-          setLoading(false);
         } catch (err) {
+          if (!current) return;
+          setLoadError(true);
+          setHasMore(false);
           toastError(err);
+        } finally {
+          if (current) setLoading(false);
         }
       };
       fetchQuickAnswers();
     }, 500);
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      current = false;
+      clearTimeout(delayDebounceFn);
+    };
   }, [searchParam, pageNumber]);
 
   useEffect(() => {
@@ -199,21 +191,23 @@ const QuickAnswers = () => {
       <QuickAnswersModal
         open={quickAnswersModalOpen}
         onClose={handleCloseQuickAnswersModal}
-        aria-labelledby="form-dialog-title"
         quickAnswerId={selectedQuickAnswers && selectedQuickAnswers.id}
       ></QuickAnswersModal>
-      <MainHeader>
-        <Title>{i18n.t("quickAnswers.title")}</Title>
-        <MainHeaderButtonsWrapper>
+      <ManagementList
+        title={i18n.t("quickAnswers.title")}
+        loading={loading}
+        onScroll={handleScroll}
+        actions={<>
           <TextField
             placeholder={i18n.t("quickAnswers.searchPlaceholder")}
             type="search"
             value={searchParam}
             onChange={handleSearch}
+            inputProps={{ "aria-label": i18n.t("management.search") }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchIcon style={{ color: "gray" }} />
+                  <Search size={16} strokeWidth={1.75} aria-hidden="true" />
                 </InputAdornment>
               ),
             }}
@@ -225,14 +219,8 @@ const QuickAnswers = () => {
           >
             {i18n.t("quickAnswers.buttons.add")}
           </Button>
-        </MainHeaderButtonsWrapper>
-      </MainHeader>
-      <Paper
-        className={classes.mainPaper}
-        variant="outlined"
-        onScroll={handleScroll}
+        </>}
       >
-        <Table size="small">
           <TableHead>
             <TableRow>
               <TableCell align="center">
@@ -255,28 +243,29 @@ const QuickAnswers = () => {
                   <TableCell align="center">
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.edit")} ${quickAnswer.shortcut}`}
                       onClick={() => handleEditQuickAnswers(quickAnswer)}
                     >
-                      <Edit />
+                      <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
 
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.delete")} ${quickAnswer.shortcut}`}
                       onClick={(e) => {
                         setConfirmModalOpen(true);
                         setDeletingQuickAnswers(quickAnswer);
                       }}
                     >
-                      <DeleteOutline />
+                      <Trash2 size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
                   </TableCell>
                 </TableRow>
               ))}
-              {loading && <TableRowSkeleton columns={3} />}
+              <ManagementListState loading={loading} error={loadError} empty={!quickAnswers.length} columns={3} />
             </>
           </TableBody>
-        </Table>
-      </Paper>
+      </ManagementList>
     </MainContainer>
   );
 };

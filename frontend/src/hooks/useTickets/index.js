@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
+import { AuthContext } from "../../context/Auth/AuthContext";
+import { readSession } from "../useAuth.js";
 import { getHoursCloseTicketsAuto } from "../../config";
 import toastError from "../../errors/toastError";
 
@@ -12,18 +14,36 @@ const useTickets = ({
     showAll,
     queueIds,
     withUnreadMessages,
+    errorClassName,
+    onSnapshot,
 }) => {
+    const { sessionId } = useContext(AuthContext);
     const [loading, setLoading] = useState(true);
+    const [failed, setFailed] = useState(false);
     const [hasMore, setHasMore] = useState(false);
     const [tickets, setTickets] = useState([]);
     const [count, setCount] = useState(0);
+    const pendingChanges = useRef(null);
+    const recordTicketChange = useCallback((id, patch) => {
+        const changes = pendingChanges.current;
+        const previous = changes?.get(id);
+        // Scope loss is final for this snapshot; a routing update can undo a queue miss.
+        if (changes && previous !== null && (previous !== false || !patch || "queueId" in patch)) {
+            changes.set(id, patch ? { ...previous, ...patch } : patch);
+        }
+    }, []);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
+        let active = true;
+        const isCurrent = () => active && readSession().id === sessionId;
         setLoading(true);
         const delayDebounceFn = setTimeout(() => {
             const fetchTickets = async() => {
+                const changes = onSnapshot ? new Map() : null;
+                pendingChanges.current = changes;
                 try {
                     const { data } = await api.get("/tickets", {
+                        authSession: { id: sessionId },
                         params: {
                             searchParam,
                             pageNumber,
@@ -34,7 +54,14 @@ const useTickets = ({
                             withUnreadMessages,
                         },
                     })
-                    setTickets(data.tickets)
+                    if (!isCurrent()) return;
+                    pendingChanges.current = null;
+                    const snapshot = changes?.size ? data.tickets.flatMap(ticket => {
+                        const patch = changes.get(ticket.id);
+                        return patch === null || patch === false ? [] : patch ? [{ ...ticket, ...patch }] : [ticket];
+                    }) : data.tickets;
+                    if (onSnapshot) onSnapshot(snapshot, changes);
+                    else setTickets(snapshot);
 
                     let horasFecharAutomaticamente = getHoursCloseTicketsAuto(); 
 
@@ -44,7 +71,7 @@ const useTickets = ({
                         let dataLimite = new Date()
                         dataLimite.setHours(dataLimite.getHours() - Number(horasFecharAutomaticamente))
 
-                        data.tickets.forEach(ticket => {
+                        snapshot.forEach(ticket => {
                             if (ticket.status !== "closed") {
                                 let dataUltimaInteracaoChamado = new Date(ticket.updatedAt)
                                 if (dataUltimaInteracaoChamado < dataLimite)
@@ -55,23 +82,33 @@ const useTickets = ({
 
                     setHasMore(data.hasMore)
                     setCount(data.count)
+                    setFailed(false)
                     setLoading(false)
                 } catch (err) {
+                    if (!isCurrent()) return;
+                    pendingChanges.current = null;
+                    setFailed(true)
                     setLoading(false)
-                    toastError(err)
+                    toastError(err, errorClassName)
                 }
             }
 
-            const closeTicket = async(ticket) => {
-                await api.put(`/tickets/${ticket.id}`, {
+            const closeTicket = ticket => {
+                api.put(`/tickets/${ticket.id}`, {
                     status: "closed",
                     userId: ticket.userId || null,
-                })
+                }, { authSession: { id: sessionId } }).catch(error => {
+                    if (isCurrent()) toastError(error, errorClassName);
+                });
             }
 
             fetchTickets()
         }, 500)
-        return () => clearTimeout(delayDebounceFn)
+        return () => {
+            active = false;
+            pendingChanges.current = null;
+            clearTimeout(delayDebounceFn);
+        };
     }, [
         searchParam,
         pageNumber,
@@ -80,9 +117,12 @@ const useTickets = ({
         showAll,
         queueIds,
         withUnreadMessages,
+        onSnapshot,
+        sessionId,
+        errorClassName,
     ])
 
-    return { tickets, loading, hasMore, count };
+    return { tickets, loading, hasMore, count, failed, recordTicketChange };
 };
 
 export default useTickets;

@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useParams, useHistory } from "react-router-dom";
 
 import { toast } from "react-toastify";
 import { subscribe } from "../../services/socket-io";
-import clsx from "clsx";
 
 import { Paper, makeStyles } from "@material-ui/core";
 
@@ -16,60 +15,22 @@ import MessagesList from "../MessagesList";
 import api from "../../services/api";
 import { ReplyMessageProvider } from "../../context/ReplyingMessage/ReplyingMessageContext";
 import toastError from "../../errors/toastError";
+import { i18n } from "../../translate/i18n";
 
-const drawerWidth = 320;
-
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
   root: {
     display: "flex",
     height: "100%",
     position: "relative",
     overflow: "hidden",
+    isolation: "isolate",
   },
-
-  ticketInfo: {
-    maxWidth: "50%",
-    flexBasis: "50%",
-    [theme.breakpoints.down("sm")]: {
-      maxWidth: "80%",
-      flexBasis: "80%",
-    },
-  },
-  ticketActionButtons: {
-    maxWidth: "50%",
-    flexBasis: "50%",
-    display: "flex",
-    [theme.breakpoints.down("sm")]: {
-      maxWidth: "100%",
-      flexBasis: "100%",
-      marginBottom: "5px",
-    },
-  },
-
   mainWrapper: {
     flex: 1,
-    height: "100%",
+    minWidth: 0,
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    borderTopLeftRadius: 0,
-    borderBottomLeftRadius: 0,
-    borderLeft: "0",
-    marginRight: -drawerWidth,
-    transition: theme.transitions.create("margin", {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen,
-    }),
-  },
-
-  mainWrapperShift: {
-    borderTopRightRadius: 0,
-    borderBottomRightRadius: 0,
-    transition: theme.transitions.create("margin", {
-      easing: theme.transitions.easing.easeOut,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-    marginRight: 0,
   },
 }));
 
@@ -82,41 +43,68 @@ const Ticket = () => {
   const [loading, setLoading] = useState(true);
   const [contact, setContact] = useState({});
   const [ticket, setTicket] = useState({});
+  const inspectorTrigger = useRef(null);
+  const inspectorTriggerAction = useRef(null);
+  const restoreInspectorFocus = useRef(null);
+  const visitRef = useRef(null);
 
   useEffect(() => {
+    if (drawerOpen || restoreInspectorFocus.current === null) return;
+    const frame = requestAnimationFrame(() => {
+      if (restoreInspectorFocus.current) inspectorTriggerAction.current?.focusVisible();
+      else inspectorTrigger.current?.focus();
+      restoreInspectorFocus.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [drawerOpen]);
+
+  useLayoutEffect(() => {
+    const visit = { loaded: false };
+    visitRef.current = visit;
     setLoading(true);
     const delayDebounceFn = setTimeout(() => {
       const fetchTicket = async () => {
         try {
           const { data } = await api.get("/tickets/" + ticketId);
+          if (visitRef.current !== visit) return;
+          const current = visit.update ?? data;
+          delete visit.update;
+          visit.loaded = true;
 
-          setContact(data.contact);
-          setTicket(data);
+          setContact(current.contact);
+          setTicket(current);
           setLoading(false);
         } catch (err) {
+          if (visitRef.current !== visit) return;
           setLoading(false);
           toastError(err);
         }
       };
       fetchTicket();
     }, 500);
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      visitRef.current = null;
+      clearTimeout(delayDebounceFn);
+    };
   }, [ticketId, history]);
 
   useEffect(() => {
+    const visit = visitRef.current;
     return subscribe({
       ticket(data) {
-        if (data.action === "update") {
-          setTicket(data.ticket);
+        if (visitRef.current !== visit) return;
+        if (data.action === "update" && String(data.ticket.id) === ticketId) {
+          if (visit.loaded) setTicket(data.ticket);
+          else visit.update = data.ticket;
         }
 
-        if (data.action === "delete") {
-          toast.success("Ticket deleted sucessfully.");
+        if (data.action === "delete" || (data.action === "remove" && String(data.ticketId) === ticketId)) {
+          if (data.action === "delete") toast.success(i18n.t("tickets.toasts.deleteSuccess"));
           history.push("/tickets");
         }
       },
       contact(data) {
-        if (data.action === "update") {
+        if (visitRef.current === visit && data.action === "update" && visit.loaded) {
           setContact((prevState) => {
             if (prevState.id === data.contact?.id) {
               return { ...prevState, ...data.contact };
@@ -132,43 +120,38 @@ const Ticket = () => {
     setDrawerOpen(true);
   };
 
-  const handleDrawerClose = () => {
+  const handleDrawerClose = event => {
+    restoreInspectorFocus.current = event.type === "keydown" || event.detail === 0;
     setDrawerOpen(false);
   };
 
   return (
-    <div className={classes.root} id="drawer-container">
-      <Paper
-        variant="outlined"
-        elevation={0}
-        className={clsx(classes.mainWrapper, {
-          [classes.mainWrapperShift]: drawerOpen,
-        })}
-      >
+    <div className={classes.root}>
+      <Paper square elevation={0} className={classes.mainWrapper}>
         <TicketHeader loading={loading}>
-          <div className={classes.ticketInfo}>
-            <TicketInfo
-              contact={contact}
-              ticket={ticket}
-              onClick={handleDrawerOpen}
-            />
-          </div>
-          <div className={classes.ticketActionButtons}>
-            <TicketActionButtons ticket={ticket} />
-          </div>
+          <TicketInfo
+            contact={contact}
+            ticket={ticket}
+            onClick={handleDrawerOpen}
+            triggerRef={inspectorTrigger}
+            triggerAction={inspectorTriggerAction}
+            expanded={drawerOpen}
+          />
+          <TicketActionButtons ticket={ticket} />
         </TicketHeader>
         <ReplyMessageProvider>
           <MessagesList
             ticketId={ticketId}
             isGroup={ticket.isGroup}
           ></MessagesList>
-          <MessageInput ticketStatus={ticket.status} contact={contact} />
+          <MessageInput ticketStatus={!loading && visitRef.current?.loaded && String(ticket.id) === ticketId ? ticket.status : undefined} contact={contact} />
         </ReplyMessageProvider>
       </Paper>
       <ContactDrawer
         open={drawerOpen}
         handleDrawerClose={handleDrawerClose}
         contact={contact}
+        ticket={ticket}
         loading={loading}
       />
     </div>

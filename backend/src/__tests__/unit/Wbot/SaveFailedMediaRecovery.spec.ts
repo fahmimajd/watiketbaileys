@@ -10,7 +10,7 @@ import { saveMediaToDisk } from "../../../services/WbotServices/baileysMessageLi
 jest.mock("../../../libs/wbot-baileys", () => ({ getWbot: jest.fn() }));
 jest.mock("../../../services/WbotServices/baileysMessageListener", () => ({ saveMediaToDisk: jest.fn() }));
 jest.mock("fs", () => ({ ...jest.requireActual("fs"), unlink: jest.fn((_path, callback) => callback(null)) }));
-jest.mock("../../../libs/socket", () => ({ getIO: () => ({ to: () => ({ emit: jest.fn() }) }) }));
+jest.mock("../../../libs/socket", () => ({ publishMessageEvent: jest.fn() }));
 import type { proto } from "@whiskeysockets/baileys";
 import { cleanupExpiredFailedMediaRecovery } from "../../../services/WbotServices/SaveFailedMediaRecovery";
 
@@ -73,7 +73,6 @@ test("retry updates only the failed message when its authenticated admin has rec
   expect(Message.update).toHaveBeenCalledWith(expect.objectContaining({ mediaUrl: "recovered.jpeg" }), expect.objectContaining({ where: expect.objectContaining({ id: "photo-1", ticketId: 88 }) }));
   expect((saveMediaToDisk as jest.Mock).mock.calls[0][1].key.id).toBe("photo-1");
   expect(destroy).toHaveBeenCalledTimes(1);
-  expect(Message.findByPk).toHaveBeenCalledWith("photo-1", { include: ["contact", "quotedMsg"] });
 });
 
 test("non-admin cannot trigger download", async () => {

@@ -9,11 +9,12 @@
     "watch": "tsc -w",
     "start": "nodemon dist/server.js",
     "dev": "CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=1000 ts-node-dev --respawn --transpile-only --ignore-watch node_modules,.baileys-*,public src/server.ts",
-    "pretest": "NODE_ENV=test sequelize db:migrate && NODE_ENV=test sequelize db:seed:all",
+    "pretest": "NODE_ENV=test sequelize db:migrate && NODE_ENV=test sequelize db:seed --seed 20200904070004-create-default-settings.js",
     "test": "NODE_ENV=test jest",
     "posttest": "NODE_ENV=test sequelize db:migrate:undo:all",
     "db:migrate": "sequelize db:migrate",
-    "db:seed": "sequelize db:seed:all"
+    "db:seed": "sequelize db:seed --seed 20200904070004-create-default-settings.js",
+    "db:admin": "sequelize db:seed --seed 20200904070004-create-default-users.js"
   },
   "author": "",
   "license": "MIT",

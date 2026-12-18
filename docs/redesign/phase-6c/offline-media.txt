@@ -1,0 +1,5 @@
+PASS src/__tests__/unit/Wbot/SaveFailedMediaRecovery.spec.ts (17.487 s)
+PASS src/__tests__/unit/Wbot/baileysMessageListener.spec.ts (6.376 s)
+Test Suites: 2 passed, 2 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total

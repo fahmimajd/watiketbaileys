@@ -7,15 +7,23 @@ import { getBaileysModule } from "../../../libs/baileysLoader";
 import SaveFailedMediaRecovery from "../../../services/WbotServices/SaveFailedMediaRecovery";
 import Message from "../../../models/Message";
 import Ticket from "../../../models/Ticket";
+import Queue from "../../../models/Queue";
 import { saveMediaToDisk } from "../../../services/WbotServices/baileysMessageListener";
 import type { WASocket, proto } from "@whiskeysockets/baileys";
 import Whatsapp from "../../../models/Whatsapp";
+import Setting from "../../../models/Setting";
+import ShowWhatsAppService from "../../../services/WhatsappService/ShowWhatsAppService";
+import ShowTicketService from "../../../services/TicketServices/ShowTicketService";
+import { publishTicketUpdate } from "../../../libs/socket";
 
 jest.mock("../../../services/ContactServices/CreateOrUpdateContactService");
 jest.mock("../../../services/TicketServices/FindOrCreateTicketService");
 jest.mock("../../../services/MessageServices/CreateMessageService");
 jest.mock("../../../services/WbotServices/SaveFailedMediaRecovery");
 jest.mock("../../../libs/baileysLoader");
+jest.mock("../../../services/WhatsappService/ShowWhatsAppService");
+jest.mock("../../../services/TicketServices/ShowTicketService");
+jest.mock("../../../libs/socket", () => ({ publishTicketUpdate: jest.fn() }));
 jest.mock("../../../utils/logger", () => ({ logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() } }));
 jest.mock("@sentry/node", () => ({ captureException: jest.fn() }));
 jest.mock("fs", () => ({
@@ -28,6 +36,7 @@ const contact = { id: 7, number: "6281234", profilePicUrl: "avatar" };
 const ticket = { id: 88, status: "pending", contactId: 7, isGroup: false, update: jest.fn() };
 const download = jest.fn();
 let onMessages: (event: { messages: proto.IWebMessageInfo[] }) => Promise<void>;
+const sendMessage = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -42,6 +51,7 @@ beforeEach(() => {
   });
   const sock = {
     user: { id: "6289999@s.whatsapp.net" },
+    sendMessage,
     ev: { on: (name: string, listener: any) => {
       if (name === "messages.upsert") onMessages = listener;
     } }
@@ -51,6 +61,43 @@ beforeEach(() => {
 });
 
 afterEach(() => jest.restoreAllMocks());
+
+test.each([
+  ["pending", null, null, true],
+  ["pending", null, 42, false],
+  ["open", 21, null, false]
+])("delayed intake checks current status %s, owner %s and queue %s", async (status, userId, queueId, routed) => {
+  jest.spyOn(Message, "count").mockResolvedValue(1);
+  jest.spyOn(Setting, "findAll").mockResolvedValue([]);
+  (ShowWhatsAppService as jest.Mock).mockResolvedValue({ queues: [{ id: 11, greetingMessage: "Welcome" }] });
+  (ShowTicketService as jest.Mock).mockResolvedValue({ id: ticket.id, queueId: 11 });
+  const intake = { ...ticket, status, userId, queueId, whatsappId: 3 };
+  const find = jest.spyOn(Ticket, "findByPk").mockResolvedValue(intake as unknown as Ticket);
+  jest.spyOn(Queue, "findByPk").mockResolvedValue({ id: 11 } as Queue);
+  const transaction = { LOCK: { UPDATE: "UPDATE", SHARE: "SHARE" } };
+  const original = Object.getOwnPropertyDescriptor(Ticket, "sequelize");
+  Object.defineProperty(Ticket, "sequelize", { configurable: true, value: { transaction: (work: Function) => work(transaction) } });
+  let deferred!: () => Promise<void>;
+  jest.spyOn(global, "setTimeout").mockImplementation(callback => { deferred = callback as typeof deferred; return 1; });
+  sendMessage.mockResolvedValue(undefined);
+  try {
+    await onMessages({ messages: [photo({ conversation: "Hello" })] });
+    await deferred();
+    expect(find).toHaveBeenCalledWith(ticket.id, { transaction, lock: "UPDATE" });
+    if (routed) {
+      expect(intake.update).toHaveBeenCalledWith({ queueId: 11 }, { transaction });
+      expect(sendMessage).toHaveBeenCalledWith("6281234@s.whatsapp.net", { text: "\u200eWelcome" });
+      expect(publishTicketUpdate).toHaveBeenCalledWith({ id: ticket.id, queueId: 11 }, { status: "pending", userId: null, queueId: null });
+    } else {
+      expect(intake.update).not.toHaveBeenCalledWith(expect.objectContaining({ queueId: expect.any(Number) }), expect.anything());
+      expect(sendMessage).not.toHaveBeenCalled();
+      expect(publishTicketUpdate).not.toHaveBeenCalled();
+    }
+  } finally {
+    if (original) Object.defineProperty(Ticket, "sequelize", original);
+    else delete (Ticket as any).sequelize;
+  }
+});
 
 const photo = (message: proto.IMessage): proto.IWebMessageInfo => ({
   key: { id: "photo-1", remoteJid: "6281234@s.whatsapp.net", fromMe: false },

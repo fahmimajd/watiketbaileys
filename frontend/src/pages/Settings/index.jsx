@@ -1,224 +1,129 @@
 import React, { useState, useEffect } from "react";
-import { subscribe } from "../../services/socket-io";
-
 import { makeStyles } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
 import Typography from "@material-ui/core/Typography";
-import Container from "@material-ui/core/Container";
-import Select from "@material-ui/core/Select";
 import TextField from "@material-ui/core/TextField";
 import { toast } from "react-toastify";
-
+import { subscribe } from "../../services/socket-io";
 import api from "../../services/api";
-import { i18n } from "../../translate/i18n.js";
+import { i18n } from "../../translate/i18n";
 import toastError from "../../errors/toastError";
 
 const useStyles = makeStyles(theme => ({
-	root: {
-		display: "flex",
-		alignItems: "center",
-		padding: theme.spacing(8, 8, 3),
-	},
-
-	paper: {
-		padding: theme.spacing(2),
-		display: "flex",
-		alignItems: "center",
-		marginBottom: 12,
-
-	},
-
-	settingOption: {
-		marginLeft: "auto",
-	},
-	margin: {
-		margin: theme.spacing(1),
-	},
-
+  root: theme.workspace.managementPadding,
+  title: { marginBottom: theme.spacing(3), lineHeight: 1.3 },
+  section: {
+    padding: theme.spacing(4),
+    maxWidth: 704,
+    margin: `0 auto ${theme.spacing(3)}px`,
+    "& h2": { fontWeight: 600, marginBottom: theme.spacing(2) },
+    "& .MuiFormHelperText-root": { overflowWrap: "anywhere" },
+  },
+  hours: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: theme.spacing(0, 3),
+    [`@media ${theme.workspace.compact}`]: { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+  error: { color: theme.workspace.error },
 }));
 
 const Settings = () => {
-	const classes = useStyles();
+  const classes = useStyles();
+  const [settings, setSettings] = useState(null);
+  const [loadError, setLoadError] = useState(null);
 
-	const [settings, setSettings] = useState([]);
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const { data } = await api.get("/settings");
+        setSettings(data);
+      } catch (err) {
+        setLoadError(err.response?.status === 403 ? "settings.denied" : "settings.loadError");
+        toastError(err);
+      }
+    };
+    fetchSettings();
+  }, []);
 
-	useEffect(() => {
-		const fetchSession = async () => {
-			try {
-				const { data } = await api.get("/settings");
-				setSettings(data);
-			} catch (err) {
-				toastError(err);
-			}
-		};
-		fetchSession();
-	}, []);
+  useEffect(() => subscribe({
+    settings(data) {
+      if (data.action === "update") {
+        setSettings(previous => {
+          const index = previous?.findIndex(setting => setting.key === data.setting.key);
+          if (index == null || index < 0) return previous;
+          const next = previous.slice();
+          next[index] = { ...next[index], value: data.setting.value };
+          return next;
+        });
+      }
+    },
+  }), []);
 
-	useEffect(() => {
-		const onSettings = data => {
-			if (data.action === "update") {
-				setSettings(prevState => {
-					const aux = [...prevState];
-					const settingIndex = aux.findIndex(s => s.key === data.setting.key);
-					aux[settingIndex].value = data.setting.value;
-					return aux;
-				});
-			}
-		};
-
-		return subscribe({ settings: onSettings });
-	}, []);
-
-	const handleChangeSetting = async e => {
-		const selectedValue = e.target.value;
-		const settingKey = e.target.name;
-
-		try {
-			await api.put(`/settings/${settingKey}`, {
-				value: selectedValue,
-			});
-			toast.success(i18n.t("settings.success"));
-		} catch (err) {
-			toastError(err);
-		}
-	};
-
-	const getSettingValue = key => {
-    const setting = settings.find(s => s.key === key);
-    return setting ? setting.value : "";
+  const handleChangeSetting = async e => {
+    const { name, value } = e.target;
+    try {
+      await api.put(`/settings/${name}`, { value });
+      toast.success(i18n.t("settings.success"));
+    } catch (err) {
+      toastError(err);
+    }
   };
 
-	return (
-		<div className={classes.root}>
-			<Container className={classes.container} maxWidth="sm">
-				<Typography variant="body2" gutterBottom>
-					{i18n.t("settings.title")}
-				</Typography>
-				<Paper className={classes.paper}>
-					<Typography variant="body1">
-						{i18n.t("settings.settings.userCreation.name")}
-					</Typography>
-					<Select
-						margin="dense"
-						variant="outlined"
-						native
-						id="userCreation-setting"
-						name="userCreation"
-						value={
-							settings && settings.length > 0 && getSettingValue("userCreation")
-						}
-						className={classes.settingOption}
-						onChange={handleChangeSetting}
-					>
-						<option value="enabled">
-							{i18n.t("settings.settings.userCreation.options.enabled")}
-						</option>
-						<option value="disabled">
-							{i18n.t("settings.settings.userCreation.options.disabled")}
-						</option>
-					</Select>
+  const field = (id, name, label, props) => (
+    <TextField
+      id={id}
+      name={name}
+      label={i18n.t(label)}
+      value={settings.find(setting => setting.key === name)?.value ?? ""}
+      onChange={handleChangeSetting}
+      margin="dense"
+      variant="outlined"
+      fullWidth
+      {...props}
+    />
+  );
+  const toggle = (id, name, label) => field(id, name, label, {
+    select: true,
+    SelectProps: { native: true },
+    children: ["enabled", "disabled"].map(value => (
+      <option key={value} value={value}>{i18n.t(`settings.settings.userCreation.options.${value}`)}</option>
+    )),
+  });
+  const section = (name, children) => (
+    <Paper component="section" variant="outlined" aria-labelledby={`settings-${name}`} className={classes.section}>
+      <Typography component="h2" id={`settings-${name}`}>{i18n.t(`settings.sections.${name}`)}</Typography>
+      {children}
+    </Paper>
+  );
 
-				</Paper>
-
-				<Paper className={classes.paper}>
-					<TextField
-						id="api-token-setting"
-						readonly
-						label="Token Api"
-						margin="dense"
-						variant="outlined"
-						fullWidth
-						value={settings && settings.length > 0 && getSettingValue("userApiToken")}
-					/>
-				</Paper>
-
-				{/* Out-of-hours auto-reply settings */}
-				<Paper className={classes.paper}>
-					<Typography variant="body1">Out-of-hours Auto Reply</Typography>
-					<Select
-						margin="dense"
-						variant="outlined"
-						native
-						id="outofhours-setting"
-						name="outOfHours"
-						value={settings && settings.length > 0 && getSettingValue("outOfHours")}
-						className={classes.settingOption}
-						onChange={handleChangeSetting}
-					>
-						<option value="enabled">Enabled</option>
-						<option value="disabled">Disabled</option>
-					</Select>
-				</Paper>
-
-				<Paper className={classes.paper}>
-					<TextField
-						id="outofhours-message"
-						label="Out-of-hours Message"
-						name="outOfHoursMessage"
-						margin="dense"
-						variant="outlined"
-						fullWidth
-						multiline
-						rows={3}
-						value={settings && settings.length > 0 && getSettingValue("outOfHoursMessage")}
-						onChange={handleChangeSetting}
-					/>
-				</Paper>
-
-				<Paper className={classes.paper}>
-					<TextField
-						id="business-start"
-						label="Business Hours Start (HH:mm)"
-						name="businessHoursStart"
-						margin="dense"
-						variant="outlined"
-						className={classes.margin}
-						value={settings && settings.length > 0 && getSettingValue("businessHoursStart")}
-						onChange={handleChangeSetting}
-					/>
-					<TextField
-						id="business-end"
-						label="Business Hours End (HH:mm)"
-						name="businessHoursEnd"
-						margin="dense"
-						variant="outlined"
-						className={classes.margin}
-						value={settings && settings.length > 0 && getSettingValue("businessHoursEnd")}
-						onChange={handleChangeSetting}
-					/>
-				</Paper>
-
-				<Paper className={classes.paper}>
-					<TextField
-						id="business-days"
-						label="Business Days (0=Sun,..,6=Sat)"
-						name="businessDays"
-						margin="dense"
-						variant="outlined"
-						fullWidth
-						helperText="Comma-separated, e.g. 1,2,3,4,5 for Mon–Fri"
-						value={settings && settings.length > 0 && getSettingValue("businessDays")}
-						onChange={handleChangeSetting}
-					/>
-				</Paper>
-
-				<Paper className={classes.paper}>
-					<TextField
-						id="business-tz"
-						label="Business TZ Offset (minutes)"
-						name="businessTzOffsetMin"
-						margin="dense"
-						variant="outlined"
-						fullWidth
-						helperText="e.g., 420 for UTC+7; -60 for UTC-1"
-						value={settings && settings.length > 0 && getSettingValue("businessTzOffsetMin")}
-						onChange={handleChangeSetting}
-					/>
-				</Paper>
-
-			</Container>
-		</div>
-	);
+  return (
+    <div className={classes.root}>
+      <Typography component="h1" variant="h6" className={classes.title}>{i18n.t("settings.title")}</Typography>
+      {settings ? <>
+        {section("account", toggle("userCreation-setting", "userCreation", "settings.settings.userCreation.name"))}
+        {section("integration", field("api-token-setting", "userApiToken", "settings.fields.token", {
+          InputProps: { readOnly: true }, onChange: undefined,
+        }))}
+        {section("reply", <>
+          {toggle("outofhours-setting", "outOfHours", "settings.fields.autoReply")}
+          {field("outofhours-message", "outOfHoursMessage", "settings.fields.replyMessage", { multiline: true, rows: 3 })}
+        </>)}
+        {section("hours", <>
+          <div className={classes.hours}>
+            {field("business-start", "businessHoursStart", "settings.fields.start")}
+            {field("business-end", "businessHoursEnd", "settings.fields.end")}
+          </div>
+          {field("business-days", "businessDays", "settings.fields.days", { helperText: i18n.t("settings.fields.daysHelp") })}
+          {field("business-tz", "businessTzOffsetMin", "settings.fields.offset", { helperText: i18n.t("settings.fields.offsetHelp") })}
+        </>)}
+      </> : loadError ? (
+        <Typography role="alert" className={classes.error}>{i18n.t(loadError)}</Typography>
+      ) : (
+        <Typography role="status" color="textSecondary">{i18n.t("settings.loading")}</Typography>
+      )}
+    </div>
+  );
 };
 
 export default Settings;

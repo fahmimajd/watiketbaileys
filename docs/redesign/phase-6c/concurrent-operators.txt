@@ -1,0 +1,1 @@
+PASS: one inbound message row persisted; two same-queue operators each received one event despite overlapping subscriptions

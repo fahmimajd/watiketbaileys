@@ -1,0 +1,74 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - generic [ref=e28]:
+      - button [ref=e30] [cursor=pointer]
+      - separator [ref=e34]
+      - list [ref=e35]:
+        - generic [ref=e36]:
+          - listitem [ref=e37]:
+            - button "Dashboard" [ref=e38] [cursor=pointer]
+          - listitem [ref=e44]:
+            - button "0 Connections" [ref=e45] [cursor=pointer]:
+              - generic [ref=e46]: "0"
+              - generic [ref=e50]: Connections
+          - listitem [ref=e52]:
+            - button "Tickets" [ref=e53] [cursor=pointer]
+          - listitem [ref=e59]:
+            - button "Contacts" [ref=e60] [cursor=pointer]
+          - listitem [ref=e66]:
+            - button "Quick Answers" [ref=e67] [cursor=pointer]
+          - separator [ref=e73]
+          - listitem [ref=e74]: Administration
+          - listitem [ref=e75]:
+            - button "Users" [ref=e76] [cursor=pointer]
+          - listitem [ref=e82]:
+            - button "Queues" [ref=e83] [cursor=pointer]
+          - listitem [ref=e89]:
+            - button "Settings" [ref=e90] [cursor=pointer]
+      - separator [ref=e96]
+    - banner [ref=e97]:
+      - generic [ref=e98]:
+        - heading "WhaTicket" [level=1] [ref=e99]
+        - checkbox [ref=e106] [cursor=pointer]
+        - button "Open Notifications" [ref=e109] [cursor=pointer]:
+          - generic [ref=e110]: "0"
+        - button "account of current user" [ref=e115] [cursor=pointer]
+    - main [ref=e119]:
+      - generic [ref=e125]:
+        - tablist "icon label tabs example" [ref=e129]:
+          - tab "Inbox" [selected] [ref=e130] [cursor=pointer]
+          - tab "Resolved" [ref=e134] [cursor=pointer]
+          - tab "Search" [ref=e138] [cursor=pointer]
+        - generic [ref=e143]:
+          - button "New" [ref=e144] [cursor=pointer]
+          - generic [ref=e146] [cursor=pointer]:
+            - checkbox "All" [checked] [ref=e150]
+            - generic [ref=e153]: All
+          - generic [ref=e156]:
+            - button "Queues" [ref=e157] [cursor=pointer]
+            - textbox [aria-hidden]
+            - group [aria-hidden]
+        - tabpanel [ref=e158]:
+          - tablist [ref=e161]:
+            - tab [selected] [ref=e162] [cursor=pointer]:
+              - generic [ref=e164]:
+                - text: Working on
+                - generic: "0"
+            - tab [ref=e165] [cursor=pointer]:
+              - generic [ref=e167]:
+                - text: Queue
+                - generic: "0"
+          - generic [ref=e169]:
+            - list [ref=e172]:
+              - generic [ref=e173]:
+                - generic [ref=e174]: Nothing here!
+                - paragraph [ref=e175]: No tickets found with this status or search term.
+            - generic:
+              - generic:
+                - list:
+                  - generic:
+                    - generic [ref=e176]: Nothing here!
+                    - paragraph [ref=e177]: No tickets found with this status or search term.
+  - generic [ref=e180] [cursor=pointer]:
+    - alert [ref=e181]: Login successfully!
+    - button "close" [ref=e182]

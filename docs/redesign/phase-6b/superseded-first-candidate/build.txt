@@ -1,0 +1,51 @@
+
+> frontend@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <repo>/frontend
+
+ ✓ src/services/socket-io.test.js > keeps one idle socket and retains a room until its last listener leaves 6ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads an old cross-origin spreadsheet with its original filename 8ms
+ ✓ src/components/MessagesList/downloadDocument.test.js > downloads a captioned legacy spreadsheet with an Excel extension 1ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  15:18:01
+   Duration  1.51s (environment 89%, import 8%, tests 1%, transform 1%, worker 1%)
+
+
+> frontend@0.1.0 build
+> vite build --outDir <local> --bypass-lock
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 4391 modules transformed.
+
+(!) outDir <local> is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+<local>                             0.78 kB │ gzip:   0.43 kB
+<local>             52.24 kB
+<local>             14.82 kB │ gzip:   3.09 kB
+<local>       1.15 kB │ gzip:   0.58 kB
+<local>            2.93 kB │ gzip:   1.30 kB
+<local>               3.81 kB │ gzip:   1.52 kB
+<local>            4.36 kB │ gzip:   1.65 kB
+<local>            4.78 kB │ gzip:   1.89 kB
+<local>      5.26 kB │ gzip:   2.11 kB
+<local>        6.21 kB │ gzip:   2.31 kB
+<local>        30.49 kB │ gzip:  10.53 kB
+<local>             35.91 kB │ gzip:   9.58 kB
+<local>            121.04 kB │ gzip:  32.00 kB
+<local>         374.01 kB │ gzip:  98.89 kB
+<local>           1,749.57 kB │ gzip: 440.37 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 910ms

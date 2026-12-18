@@ -1,0 +1,89 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    after: {
+      draft: true,
++     height: 1384,
+-     height: 1404,
+      quote: true,
++     top: 698,
++     viewport: 686
+-     top: 699,
+-     viewport: 693
+    },
++   anchor: {
++     latestVisible: true,
++     messages: 20,
++     sameLatest: true,
++     sameOwner: true,
++     scrolling: true
++   },
+    before: {
+      draft: true,
++     height: 1384,
+-     height: 1404,
+      quote: true,
++     top: 678,
++     viewport: 686
+-     top: 699,
+-     viewport: 693
+    },
+    inspector: {
+      bodyBackground: 'rgb(246, 247, 248)',
+      bodyWidth: 1440,
+      documentWidth: 1440,
+
+    at file:///D:/app/watiket/frontend/parity/compare-phase2.mjs:33:15 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    before: { top: 678, height: 1384, viewport: 686, draft: true, quote: true },
+    after: { top: 698, height: 1384, viewport: 686, draft: true, quote: true },
+    inspector: {
+      viewport: 1440,
+      documentWidth: 1440,
+      bodyWidth: 1440,
+      mainWidth: 1248,
+      mainScrollWidth: 1248,
+      transcriptWidth: 618,
+      transcriptScrollWidth: 618,
+      bodyBackground: 'rgb(246, 247, 248)',
+      offscreenControls: []
+    },
+    rest: [],
+    socket: [],
+    anchor: {
+      sameOwner: true,
+      sameLatest: true,
+      latestVisible: true,
+      messages: 20,
+      scrolling: true
+    }
+  },
+  expected: {
+    before: { top: 699, height: 1404, viewport: 693, draft: true, quote: true },
+    after: { top: 699, height: 1404, viewport: 693, draft: true, quote: true },
+    inspector: {
+      viewport: 1440,
+      documentWidth: 1440,
+      bodyWidth: 1440,
+      mainWidth: 1248,
+      mainScrollWidth: 1248,
+      transcriptWidth: 618,
+      transcriptScrollWidth: 618,
+      bodyBackground: 'rgb(246, 247, 248)',
+      offscreenControls: []
+    },
+    rest: [],
+    socket: []
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

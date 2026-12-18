@@ -1,0 +1,395 @@
+{
+  "checkpoint": "2",
+  "mode": "after",
+  "journeys": [
+    "connection dates and session transitions",
+    "connection CRUD, validation and queue selection",
+    "queue color, wrapping, picker, CRUD and silent cancel",
+    "operator Connections visible and Queues absent from navigation"
+  ],
+  "rest": [
+    {
+      "role": "admin",
+      "management": [
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/whatsappsession/32",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/whatsappsession/32",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp/32",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/whatsappsession/32",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/whatsapp",
+          "query": {},
+          "fields": [
+            "name",
+            "greetingMessage",
+            "farewellMessage",
+            "isDefault",
+            "queueIds"
+          ],
+          "exactBodyMatch": true,
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp/34",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/whatsapp/34",
+          "query": {},
+          "fields": [
+            "id",
+            "name",
+            "status",
+            "isDefault",
+            "updatedAt",
+            "queues",
+            "greetingMessage",
+            "farewellMessage",
+            "queueIds"
+          ],
+          "exactBodyMatch": true,
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp/34",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/whatsapp/34",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/queue",
+          "query": {},
+          "fields": [
+            "name",
+            "color",
+            "greetingMessage"
+          ],
+          "exactBodyMatch": true,
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue/14",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "PUT",
+          "path": "/queue/14",
+          "query": {},
+          "fields": [
+            "name",
+            "color",
+            "greetingMessage",
+            "id"
+          ],
+          "exactBodyMatch": true,
+          "status": 201,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue/14",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue/14",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/queue/14",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "DELETE",
+          "path": "/queue/14",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "surrounding": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/22",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "role": "operator",
+      "management": [
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "surrounding": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "socket": [
+    {
+      "role": "admin",
+      "events": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsappSession",
+          "action": "update"
+        },
+        {
+          "event": "whatsapp",
+          "action": "update"
+        },
+        {
+          "event": "whatsapp",
+          "action": "update"
+        },
+        {
+          "event": "whatsapp",
+          "action": "delete"
+        },
+        {
+          "event": "queue",
+          "action": "update"
+        },
+        {
+          "event": "queue",
+          "action": "update"
+        },
+        {
+          "event": "queue",
+          "action": "delete"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    },
+    {
+      "role": "operator",
+      "events": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    }
+  ]
+}

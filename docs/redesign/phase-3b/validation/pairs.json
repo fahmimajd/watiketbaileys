@@ -1,0 +1,971 @@
+{
+  "pairs": [
+    {
+      "name": "laptop-light-empty",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-media",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "desktop-light-empty",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        914,
+        902.5
+      ],
+      "completeMessages": [
+        8,
+        8
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "desktop-dark-empty",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        914,
+        902.5
+      ],
+      "completeMessages": [
+        8,
+        8
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-dark-empty",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-multiline",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        125,
+        160.5
+      ],
+      "frame": [
+        125,
+        149.5
+      ],
+      "editor": [
+        85,
+        105
+      ],
+      "transcript": [
+        534,
+        506.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-sign-on",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-sign-off",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-emoji",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-quick-replies",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-quote",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        553.984375,
+        552.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-1920-quote-draft",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        865.984375,
+        864.5
+      ],
+      "completeMessages": [
+        8,
+        8
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-1440-quote-draft",
+      "viewport": [
+        1440,
+        900
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        685.984375,
+        684.5
+      ],
+      "completeMessages": [
+        6,
+        7
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-1366-quote-draft",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        553.984375,
+        552.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-1024-quote-draft",
+      "viewport": [
+        1024,
+        768
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        505.984375,
+        506.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-768-quote-draft",
+      "viewport": [
+        768,
+        900
+      ],
+      "composer": [
+        145.046875,
+        130
+      ],
+      "frame": [
+        145.046875,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        597.953125,
+        623
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-390-quote-draft",
+      "viewport": [
+        390,
+        844
+      ],
+      "composer": [
+        105.015625,
+        130
+      ],
+      "frame": [
+        105.015625,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        541.984375,
+        527
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "width-320-quote-draft",
+      "viewport": [
+        320,
+        720
+      ],
+      "composer": [
+        125.03125,
+        130
+      ],
+      "frame": [
+        125.03125,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        397.96875,
+        403
+      ],
+      "completeMessages": [
+        4,
+        4
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "phone-320-composer-actions",
+      "viewport": [
+        320,
+        720
+      ],
+      "composer": [
+        125.03125,
+        130
+      ],
+      "frame": [
+        125.03125,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        397.96875,
+        403
+      ],
+      "completeMessages": [
+        4,
+        4
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "phone-320-ticket-actions",
+      "viewport": [
+        320,
+        720
+      ],
+      "composer": [
+        125.03125,
+        130
+      ],
+      "frame": [
+        125.03125,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        397.96875,
+        403
+      ],
+      "completeMessages": [
+        4,
+        4
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "phone-320-ticket-actions-loading",
+      "viewport": [
+        320,
+        720
+      ],
+      "composer": [
+        125.03125,
+        130
+      ],
+      "frame": [
+        125.03125,
+        119
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        397.96875,
+        403
+      ],
+      "completeMessages": [
+        4,
+        4
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-attachment",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        55
+      ],
+      "frame": [
+        57,
+        44
+      ],
+      "editor": [
+        null,
+        0
+      ],
+      "transcript": [
+        602,
+        612
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-sending",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        105.015625,
+        114.5
+      ],
+      "frame": [
+        105.015625,
+        103.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        553.984375,
+        552.5
+      ],
+      "completeMessages": [
+        5,
+        5
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-recording",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        7,
+        7
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "phone-320-recording",
+      "viewport": [
+        320,
+        720
+      ],
+      "composer": [
+        57,
+        84
+      ],
+      "frame": [
+        57,
+        73
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        466,
+        449
+      ],
+      "completeMessages": [
+        6,
+        6
+      ],
+      "laneOffset": [
+        0,
+        0
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    },
+    {
+      "name": "laptop-light-disabled",
+      "viewport": [
+        1366,
+        768
+      ],
+      "composer": [
+        57,
+        76.5
+      ],
+      "frame": [
+        57,
+        65.5
+      ],
+      "editor": [
+        17,
+        21
+      ],
+      "transcript": [
+        602,
+        590.5
+      ],
+      "completeMessages": [
+        2,
+        2
+      ],
+      "laneOffset": [
+        0,
+        -6
+      ],
+      "overflow": [
+        0,
+        0,
+        0
+      ],
+      "clipped": []
+    }
+  ],
+  "candidateOnly": [
+    "phone-320-emoji",
+    "tablet-768-emoji",
+    "tablet-768-quick-replies"
+  ]
+}

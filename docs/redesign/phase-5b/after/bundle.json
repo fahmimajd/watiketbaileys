@@ -1,0 +1,19 @@
+{
+  "files": {
+    "index.html": {
+      "bytes": 781,
+      "gzip": 426,
+      "sha256": "b06aca688e6d36dc434fb051a4b9da49830b2cd78b213bc1b6189277a9d3f5df"
+    },
+    "static/index-DEsmetin.js": {
+      "bytes": 2275926,
+      "gzip": 578380,
+      "sha256": "8f8bcf28c6a2bff513fe0e22d140294f91bbe6cbe58eacb84619bccaf530623a"
+    },
+    "static/index-K4Ut7HWN.css": {
+      "bytes": 14821,
+      "gzip": 3089,
+      "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+    }
+  }
+}

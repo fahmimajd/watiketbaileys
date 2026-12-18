@@ -1,11 +1,10 @@
-import { Op, fn, where, col, Filterable, Includeable } from "sequelize";
+import { Op, fn, where, col, Filterable, literal } from "sequelize";
 import { startOfDay, endOfDay, parseISO } from "date-fns";
 
 import Ticket from "../../models/Ticket";
 import Contact from "../../models/Contact";
-import Message from "../../models/Message";
 import Queue from "../../models/Queue";
-import ShowUserService from "../UserServices/ShowUserService";
+import { loadTicketActor, ticketVisibility } from "./TicketAccess";
 import Whatsapp from "../../models/Whatsapp";
 
 interface Request {
@@ -35,27 +34,16 @@ const ListTicketsService = async ({
   userId,
   withUnreadMessages
 }: Request): Promise<Response> => {
-  const hasQueueFilter = Array.isArray(queueIds) && queueIds.length > 0;
-  const queueCondition = hasQueueFilter
-    ? { [Op.or]: [queueIds, null] }
-    : undefined;
-
-  let whereCondition: Filterable["where"] =
-    showAll === "true"
-      ? {}
-      : {
-          [Op.or]: [{ userId }, { status: "pending" }]
-        };
-
-  if (queueCondition) {
-    whereCondition = {
-      ...whereCondition,
-      queueId: queueCondition
-    };
+  const actor = await loadTicketActor(userId);
+  const filters: NonNullable<Filterable["where"]>[] = [ticketVisibility(actor)];
+  if (actor.profile === "admin" && showAll !== "true" && withUnreadMessages !== "true") {
+    filters.push({ [Op.or]: [{ userId: actor.id }, { status: "pending" }] });
   }
-  let includeCondition: Includeable[];
+  if (queueIds.length) {
+    filters.push({ queueId: { [Op.or]: [{ [Op.in]: queueIds }, null] } });
+  }
 
-  includeCondition = [
+  const include = [
     {
       model: Contact,
       as: "contact",
@@ -73,52 +61,20 @@ const ListTicketsService = async ({
     }
   ];
 
-  if (status) {
-    whereCondition = {
-      ...whereCondition,
-      status
-    };
-  }
+  if (status) filters.push({ status });
 
   if (searchParam) {
     const trimmedSearch = searchParam.trim();
     const sanitizedLower = trimmedSearch.toLocaleLowerCase();
     const numericSearch = trimmedSearch.replace(/[^0-9]/g, "");
 
-    const messageFilter = sanitizedLower
-      ? where(fn("LOWER", col("messages.body")), "LIKE", `%${sanitizedLower}%`)
-      : undefined;
-
-    includeCondition = [
-      ...includeCondition,
-      {
-        model: Message,
-        as: "messages",
-        attributes: ["id", "body"],
-        ...(messageFilter ? { where: { body: messageFilter } } : {}),
-        required: false,
-        duplicating: false
-      }
-    ];
-
-    const searchConditions: any[] = [];
-
+    const searchConditions: NonNullable<Filterable["where"]>[] = [];
     if (sanitizedLower) {
-      searchConditions.push({
-        "$contact.name$": where(
-          fn("LOWER", col("contact.name")),
-          "LIKE",
-          `%${sanitizedLower}%`
-        )
-      });
-
-      searchConditions.push({
-        "$messages.body$": where(
-          fn("LOWER", col("messages.body")),
-          "LIKE",
-          `%${sanitizedLower}%`
-        )
-      });
+      const pattern = `%${sanitizedLower}%`;
+      searchConditions.push(
+        where(fn("LOWER", col("contact.name")), Op.like, pattern),
+        literal(`EXISTS (SELECT 1 FROM Messages AS matching WHERE matching.ticketId = Ticket.id AND LOWER(matching.body) LIKE ${Ticket.sequelize!.escape(pattern)})`)
+      );
     }
 
     if (numericSearch) {
@@ -128,55 +84,27 @@ const ListTicketsService = async ({
     }
 
     if (searchConditions.length) {
-      const baseWhere = whereCondition;
-      const hasBaseWhere =
-        baseWhere &&
-        (Object.keys(baseWhere).length > 0 ||
-          Object.getOwnPropertySymbols(baseWhere).length > 0);
-
-      const combinedSearch = { [Op.or]: searchConditions };
-
-      whereCondition = hasBaseWhere
-        ? { [Op.and]: [baseWhere, combinedSearch] }
-        : combinedSearch;
+      filters.push({ [Op.or]: searchConditions });
     }
   }
 
   if (date) {
-    whereCondition = {
-      createdAt: {
-        [Op.between]: [+startOfDay(parseISO(date)), +endOfDay(parseISO(date))]
-      }
-    };
+    filters.push({ createdAt: { [Op.between]: [+startOfDay(parseISO(date)), +endOfDay(parseISO(date))] } });
   }
 
   if (withUnreadMessages === "true") {
-    const user = await ShowUserService(userId);
-    const userQueueIds = user.queues.map(queue => queue.id);
-    const userQueueCondition = userQueueIds.length
-      ? { [Op.or]: [userQueueIds, null] }
-      : undefined;
-
-    whereCondition = {
-      [Op.or]: [{ userId }, { status: "pending" }],
-      unreadMessages: { [Op.gt]: 0 }
-    };
-
-    if (userQueueCondition) {
-      whereCondition.queueId = userQueueCondition;
-    }
+    filters.push({ unreadMessages: { [Op.gt]: 0 }, status: { [Op.in]: ["open", "pending"] } });
   }
 
   const limit = 40;
   const offset = limit * (+pageNumber - 1);
 
   const { count, rows: tickets } = await Ticket.findAndCountAll({
-    where: whereCondition,
-    include: includeCondition,
-    distinct: true,
+    where: { [Op.and]: filters },
+    include,
     limit,
     offset,
-    order: [["updatedAt", "DESC"]]
+    order: [["updatedAt", "DESC"], ["id", "DESC"]]
   });
 
   const hasMore = count > offset + tickets.length;

@@ -1,0 +1,96 @@
+{
+  "light": {
+    "resolveHover": {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(14, 74, 58)",
+      "ratio": 10.2
+    },
+    "assignment": {
+      "foreground": "rgb(92, 98, 106)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.16
+    },
+    "readIcon": {
+      "foreground": "rgb(20, 107, 83)",
+      "background": "rgb(225, 240, 233)",
+      "ratio": 5.48
+    },
+    "acknowledgedIcon": {
+      "foreground": "rgb(92, 98, 106)",
+      "background": "rgb(225, 240, 233)",
+      "ratio": 5.23
+    },
+    "quote": {
+      "foreground": "rgb(92, 98, 106)",
+      "background": "rgb(238, 240, 242)",
+      "ratio": 5.39
+    },
+    "actionIcon": {
+      "foreground": "rgb(92, 98, 106)",
+      "background": "rgb(225, 240, 233)",
+      "ratio": 5.23
+    },
+    "incomingLink": {
+      "foreground": "rgb(20, 107, 83)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.45
+    },
+    "outgoingLink": {
+      "foreground": "rgb(20, 107, 83)",
+      "background": "rgb(225, 240, 233)",
+      "ratio": 5.48
+    },
+    "resolve": {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(20, 107, 83)",
+      "ratio": 6.45
+    }
+  },
+  "dark": {
+    "resolveHover": {
+      "foreground": "rgb(16, 17, 19)",
+      "background": "rgb(111, 199, 174)",
+      "ratio": 9.41
+    },
+    "assignment": {
+      "foreground": "rgb(150, 154, 163)",
+      "background": "rgb(23, 24, 27)",
+      "ratio": 6.3
+    },
+    "readIcon": {
+      "foreground": "rgb(75, 185, 154)",
+      "background": "rgb(32, 58, 50)",
+      "ratio": 5.08
+    },
+    "acknowledgedIcon": {
+      "foreground": "rgb(164, 168, 176)",
+      "background": "rgb(32, 58, 50)",
+      "ratio": 5.14
+    },
+    "quote": {
+      "foreground": "rgb(150, 154, 163)",
+      "background": "rgb(35, 37, 41)",
+      "ratio": 5.44
+    },
+    "actionIcon": {
+      "foreground": "rgb(164, 168, 176)",
+      "background": "rgb(32, 58, 50)",
+      "ratio": 5.14
+    },
+    "incomingLink": {
+      "foreground": "rgb(75, 185, 154)",
+      "background": "rgb(23, 24, 27)",
+      "ratio": 7.36
+    },
+    "outgoingLink": {
+      "foreground": "rgb(75, 185, 154)",
+      "background": "rgb(32, 58, 50)",
+      "ratio": 5.08
+    },
+    "resolve": {
+      "foreground": "rgb(16, 17, 19)",
+      "background": "rgb(75, 185, 154)",
+      "ratio": 7.83
+    }
+  }
+}

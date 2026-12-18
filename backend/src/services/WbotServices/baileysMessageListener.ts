@@ -2,9 +2,10 @@ import { extname, join } from "path";
 import { promisify } from "util";
 import { writeFile, unlink } from "fs";
 import * as Sentry from "@sentry/node";
-import type { WASocket, WAMessage, proto } from "@whiskeysockets/baileys";
+import type { BaileysEventMap, WASocket, WAMessage, proto } from "@whiskeysockets/baileys";
 import { Op } from "sequelize";
 
+import Queue from "../../models/Queue";
 import Ticket from "../../models/Ticket";
 import Message from "../../models/Message";
 import Whatsapp from "../../models/Whatsapp";
@@ -15,9 +16,9 @@ import CreateMessageService from "../MessageServices/CreateMessageService";
 import { logger } from "../../utils/logger";
 import ShowWhatsAppService from "../WhatsappService/ShowWhatsAppService";
 import Setting from "../../models/Setting";
-import UpdateTicketService from "../TicketServices/UpdateTicketService";
+import ShowTicketService from "../TicketServices/ShowTicketService";
 import formatBody from "../../helpers/Mustache";
-import { getIO } from "../../libs/socket";
+import { publishMessageEvent, publishTicketUpdate } from "../../libs/socket";
 import { getBaileysModule } from "../../libs/baileysLoader";
 import SaveFailedMediaRecovery from "./SaveFailedMediaRecovery";
 import { getJidUser } from "../../helpers/Jid";
@@ -112,10 +113,15 @@ const sanitizePushName = (value?: string): string | undefined => {
   return trimmed;
 };
 
+const intakeStopped = new Error("WhatsApp intake stopped");
+
+type TransportWork = <T>(work: () => Promise<T>) => Promise<T>;
+
 export const saveMediaToDisk = async (
   sock: WASocket,
   m: proto.IWebMessageInfo,
-  signal?: { aborted: boolean; onAbort?: () => void }
+  signal?: { aborted: boolean; onAbort?: () => void },
+  withTransport?: TransportWork
 ): Promise<{ filename: string; mimetype: string; mediaType: string; displayName?: string; failed?: boolean } | null> => {
   const { downloadMediaMessage, assertMediaContent, encryptMediaRetryRequest, decryptMediaRetryData, getUrlFromDirectPath, proto: baileysProto } = await getBaileysModule();
   const msg = m.message as proto.IMessage | undefined;
@@ -173,22 +179,25 @@ export const saveMediaToDisk = async (
     signal.onAbort = onAbort;
     sock.ev.on("messages.media-update", onUpdate);
     sock.sendNode(encryptMediaRetryRequest(key, mediaKey, meId)).catch(finish);
-  }) : sock.updateMediaMessage?.bind(sock);
+  }) : (message: WAMessage) => withTransport
+    ? withTransport(() => sock.updateMediaMessage(message))
+    : sock.updateMediaMessage(message);
 
   try {
     let buffer: Buffer | undefined;
     if (signal?.aborted) throw new Error("Media retry timed out");
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        buffer = await downloadMediaMessage(
-          m as any,
+        const download = () => downloadMediaMessage(
+          m as WAMessage,
           "buffer",
-          undefined as any,
+          {},
           { logger, reuploadRequest }
-        ) as Buffer;
+        );
+        buffer = (withTransport ? await withTransport(download) : await download()) as Buffer;
         break;
       } catch (err) {
-        if (signal?.aborted || attempt === 2) throw err;
+        if (signal?.aborted || err === intakeStopped || attempt === 2) throw err;
         await new Promise<void>(resolve => setTimeout(resolve, 250 * (attempt + 1)));
       }
     }
@@ -212,8 +221,37 @@ export const saveMediaToDisk = async (
 };
 
 
-export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp): void => {
-  sock.ev.on("messages.upsert", async ({ messages, type }) => {
+export const wireBaileysMessageListeners = (
+  sock: WASocket,
+  whatsapp: Whatsapp,
+  track?: (work: Promise<void>) => void
+): (() => void) => {
+  let accepting = true;
+  const delayed = new Set<NodeJS.Timeout>();
+  const transportWaits = new Set<() => void>();
+  const admit = <T>(handle: (event: T) => Promise<void>) => (event: T): Promise<void> | undefined => {
+    if (!accepting) return;
+    const work = Promise.resolve().then(() => handle(event)).catch(err => logger.error(err));
+    track?.(work);
+    return work;
+  };
+  const on = <T extends keyof BaileysEventMap>(event: T, handle: (update: BaileysEventMap[T]) => Promise<void>) =>
+    sock.ev.on(event, admit(handle));
+  const withTransport: TransportWork = async work => {
+    let interrupt: (() => void) | undefined;
+    try {
+      return await new Promise((resolve, reject) => {
+        interrupt = () => reject(intakeStopped);
+        if (!accepting) return interrupt();
+        transportWaits.add(interrupt);
+        work().then(resolve, reject);
+      });
+    } finally {
+      if (interrupt) transportWaits.delete(interrupt);
+    }
+  };
+
+  on("messages.upsert", async ({ messages }) => {
     for (const m of messages) {
       try {
         const remoteJid = m.key.remoteJid as string;
@@ -254,7 +292,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         let chatDisplayName = sanitizedPushName || remoteNumber;
         if (isGroup) {
           try {
-            const subject = await getGroupSubject(sock, remoteJid);
+            const subject = await withTransport(() => getGroupSubject(sock, remoteJid));
             if (subject) {
               chatDisplayName = subject;
             }
@@ -273,7 +311,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
 
         if (!chatContact.profilePicUrl) {
           try {
-            const fetchedChatProfilePicUrl = await (sock as any).profilePictureUrl(remoteJid, "image");
+            const fetchedChatProfilePicUrl = await withTransport(() => sock.profilePictureUrl(remoteJid, "image"));
             if (fetchedChatProfilePicUrl) {
               chatContact = await CreateOrUpdateContactService({
                 name: chatDisplayName,
@@ -286,7 +324,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           } catch (err) {
             logger.warn({ err }, `Failed to load profile picture for ${remoteJid}`);
             // Use default avatar when profile picture cannot be fetched
-            const defaultAvatarUrl = `${process.env.BACKEND_URL}:${process.env.PROXY_PORT}/public/default-avatar.png`;
+            const defaultAvatarUrl = `${process.env.BACKEND_URL?.replace(/\/$/, "")}/public/default-avatar.png`;
             chatContact = await CreateOrUpdateContactService({
               name: chatDisplayName,
               number: remoteNumber,
@@ -318,7 +356,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
 
           if (!participantContact.profilePicUrl) {
             try {
-              const fetchedParticipantProfilePicUrl = await (sock as any).profilePictureUrl(participant, "image");
+              const fetchedParticipantProfilePicUrl = await withTransport(() => sock.profilePictureUrl(participant, "image"));
               if (fetchedParticipantProfilePicUrl) {
                 participantContact = await CreateOrUpdateContactService({
                   name: participantName,
@@ -331,7 +369,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
             } catch (err) {
               logger.warn({ err }, `Failed to load participant profile picture for ${participant}`);
               // Use default avatar when profile picture cannot be fetched
-              const defaultAvatarUrl = `${process.env.BACKEND_URL}:${process.env.PROXY_PORT}/public/default-avatar.png`;
+              const defaultAvatarUrl = `${process.env.BACKEND_URL?.replace(/\/$/, "")}/public/default-avatar.png`;
               participantContact = await CreateOrUpdateContactService({
                 name: participantName,
                 number: participantNumber,
@@ -350,7 +388,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           : m;
         const text = getMsgText(incoming) || "";
         const hasText = text.trim().length > 0;
-        const mediaInfo = await saveMediaToDisk(sock, incoming);
+        const mediaInfo = await saveMediaToDisk(sock, incoming, undefined, withTransport);
         if (!mediaInfo && !hasText) {
           continue;
         }
@@ -433,7 +471,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           await SaveFailedMediaRecovery(incoming);
         }
         const normalizedText = text.trim().toLowerCase();
-        if (!fromMe && normalizedText === "#cek_antrian") {
+        if (accepting && !fromMe && normalizedText === "#cek_antrian") {
           try {
             const pendingCount = await Ticket.count({
               where: {
@@ -442,12 +480,13 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
               }
             });
             const queueReply = `Saat ini terdapat ${pendingCount} antrian yang belum diproses.`;
-            await (sock as any).sendMessage(remoteJid, { text: queueReply });
+            await withTransport(() => sock.sendMessage(remoteJid, { text: queueReply }));
           } catch (countErr) {
             logger.error(`Baileys queue check error: ${countErr}`);
           }
         }
 
+        if (!accepting) continue;
         // Auto-greeting/OOH only on first inbound message of a ticket (new), delayed by 10s
         try {
           const totalMsgs = await Message.count({ where: { ticketId } });
@@ -455,9 +494,9 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
           if (!isFirstInbound) {
             logger.info(`OOH: skip precheck (fromMe=${fromMe} isGroup=${isGroup} totalMsgs=${totalMsgs}) for ticket ${ticketId}`);
           }
-          if (isFirstInbound) {
+          if (accepting && isFirstInbound) {
             const delay = Number(process.env.GREETING_DELAY_MS) || 10000;
-            setTimeout(async () => {
+            const intake = admit(async () => {
               try {
                 const detailedWhats = await ShowWhatsAppService(whatsapp.id);
                 // Out-of-hours auto reply check
@@ -491,50 +530,36 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
 
                 logger.info(`OOH check: enabled=${enabled} tzOffsetMin=${tzOffsetMin} start=${start} end=${end} days=${days.join(',')} nowLocal=${now.toISOString()} inBusiness=${inBusiness}`);
 
-                const hasQueues = detailedWhats.queues && detailedWhats.queues.length >= 1;
+                const queues = detailedWhats.queues || [];
+                const singleQueue = queues.length === 1 ? queues[0] : undefined;
+                const greeting = singleQueue ? singleQueue.greetingMessage :
+                  queues.length ? `${detailedWhats.greetingMessage || ""}\n${queues.map((q, i) => `*${i + 1}* - ${q.name}\n`).join("")}` :
+                    detailedWhats.greetingMessage;
+                const reply = enabled && message && !inBusiness ? message :
+                  greeting && formatBody(`\u200e${greeting}`, chatContact);
+                if (!singleQueue && !reply) return;
 
-                let assignedQueue = undefined;
-
-                if (hasQueues && detailedWhats.queues.length === 1) {
-                  const singleQueue = detailedWhats.queues[0];
-                  await UpdateTicketService({ ticketData: { queueId: singleQueue.id }, ticketId });
-                  assignedQueue = singleQueue;
-                }
-
-                if (enabled && message && !inBusiness) {
-                  logger.info(`OOH triggered on ticket ${ticketId} for ${remoteJid}`);
-                  await (sock as any).sendMessage(remoteJid, { text: message });
-                  return; // do not send queue greeting if OOH triggered
-                }
-                if (enabled && !message && !inBusiness) {
-                  logger.warn(`OOH enabled but message empty; skipping auto-reply for ${remoteJid}`);
-                }
-
-                if (hasQueues) {
-                  if (detailedWhats.queues.length === 1) {
-                    const greetingSource = assignedQueue || detailedWhats.queues[0];
-                    if (greetingSource.greetingMessage) {
-                      const bodyText = formatBody(`\u200e${greetingSource.greetingMessage}`, chatContact as any);
-                      await (sock as any).sendMessage(remoteJid, { text: bodyText });
-                    }
-                  } else {
-                    let options = "";
-                    detailedWhats.queues.forEach((q, idx) => {
-                      options += `*${idx + 1}* - ${q.name}\n`;
-                    });
-                    const gm = detailedWhats.greetingMessage || "";
-                    const bodyText = formatBody(`\u200e${gm}\n${options}`, chatContact as any);
-                    await (sock as any).sendMessage(remoteJid, { text: bodyText });
+                const routedTicket = await Ticket.sequelize!.transaction(async transaction => {
+                  if (singleQueue && !await Queue.findByPk(singleQueue.id, { transaction, lock: transaction.LOCK.SHARE })) return;
+                  const intake = await Ticket.findByPk(ticketId, { transaction, lock: transaction.LOCK.UPDATE });
+                  if (!intake || intake.status !== "pending" || intake.userId !== null ||
+                      intake.queueId !== null || intake.whatsappId !== whatsapp.id) return;
+                  if (singleQueue) await intake.update({ queueId: singleQueue.id }, { transaction });
+                  if (reply) {
+                    await withTransport(() => sock.sendMessage(remoteJid, { text: reply })).catch(err => logger.error({ err, ticketId }, "Intake reply failed"));
                   }
-                } else if (detailedWhats.greetingMessage) {
-                  // Fallback: send WhatsApp-level greeting when no queues configured
-                  const bodyText = formatBody(`\u200e${detailedWhats.greetingMessage}`, chatContact as any);
-                  await (sock as any).sendMessage(remoteJid, { text: bodyText });
-                }
+                  if (singleQueue) return ShowTicketService(intake.id, undefined, transaction);
+                });
+                if (routedTicket) await publishTicketUpdate(routedTicket, { status: "pending", userId: null, queueId: null });
               } catch (e) {
                 logger.error(`Baileys greeting error: ${e}`);
               }
-            }, 10000);
+            });
+            const timer = setTimeout(() => {
+              delayed.delete(timer);
+              return intake(undefined);
+            }, delay);
+            delayed.add(timer);
           }
         } catch (e) {
           logger.error(`Baileys greeting schedule error: ${e}`);
@@ -545,7 +570,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
       }
     }
   });
-  sock.ev.on("groups.update", async (updates: any[]) => {
+  on("groups.update", async updates => {
     const now = Date.now();
     for (const update of updates) {
       const id = update?.id as string | undefined;
@@ -566,11 +591,10 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
     }
   });
 
-  sock.ev.on("message-receipt.update", async (updates: any[]) => {
-    const io = getIO();
+  on("message-receipt.update", async (updates: { key: { id?: string | null }; update?: { type?: string }; type?: string }[]) => {
     for (const u of updates) {
       try {
-        const id: string | undefined = u.key?.id;
+        const id = u.key?.id;
         if (!id) continue;
         
         const messageToUpdate = await Message.findByPk(id, {
@@ -591,11 +615,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         const read = ack >= 3;
         
         await messageToUpdate.update({ ack, read });
-        const room = messageToUpdate.ticketId.toString();
-        io.to(room).emit("appMessage", {
-          action: "update",
-          message: messageToUpdate
-        }, [room]);
+        await publishMessageEvent(messageToUpdate, "update");
         
       } catch (err) {
         logger.error(`Baileys ack update error: ${err}`);
@@ -604,13 +624,12 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
   });
 
   // Update ack via generic message status updates
-  sock.ev.on("messages.update", async (updates: any[]) => {
-    const io = getIO();
+  on("messages.update", async updates => {
     for (const u of updates) {
       try {
-        const id: string | undefined = u.key?.id;
-        const status: number | undefined = (u.update as any)?.status;
-        if (!id || status === undefined) continue;
+        const id = u.key?.id;
+        const status = u.update?.status;
+        if (!id || status == null) continue;
         const messageToUpdate = await Message.findByPk(id, {
           include: [
             "contact",
@@ -624,11 +643,7 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
         const nextAck = Math.max(messageToUpdate.ack, capped);
         if (nextAck !== messageToUpdate.ack) {
           await messageToUpdate.update({ ack: nextAck });
-          const room = messageToUpdate.ticketId.toString();
-          io.to(room).emit("appMessage", {
-            action: "update",
-            message: messageToUpdate
-          }, [room]);
+          await publishMessageEvent(messageToUpdate, "update");
         }
       } catch (err) {
         logger.error(`Baileys messages.update ack error: ${err}`);
@@ -636,6 +651,14 @@ export const wireBaileysMessageListeners = (sock: WASocket, whatsapp: Whatsapp):
     }
   });
 
+  return () => {
+    accepting = false;
+    for (const timer of delayed) clearTimeout(timer);
+    delayed.clear();
+    // Optional transport work must not hold up an admitted database write or transaction.
+    for (const interrupt of transportWaits) interrupt();
+    transportWaits.clear();
+  };
 };
 
 export default wireBaileysMessageListeners;

@@ -20,7 +20,7 @@ import {
 	IconButton
   } from '@material-ui/core';
 
-import { Visibility, VisibilityOff } from '@material-ui/icons';
+import { Eye, EyeOff } from "lucide-react";
 
 import { makeStyles } from "@material-ui/core/styles";
 import { green } from "@material-ui/core/colors";
@@ -33,6 +33,7 @@ import QueueSelect from "../QueueSelect";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { Can } from "../Can";
 import useWhatsApps from "../../hooks/useWhatsApps";
+import { useManagementDialogStyles } from "../ManagementList/dialogStyles";
 
 const useStyles = makeStyles(theme => ({
 	root: {
@@ -40,10 +41,10 @@ const useStyles = makeStyles(theme => ({
 		flexWrap: "wrap",
 	},
 	multFieldLine: {
-		display: "flex",
-		"& > *:not(:last-child)": {
-			marginRight: theme.spacing(1),
-		},
+		display: "grid",
+		gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+		gap: theme.spacing(2),
+		[`@media ${theme.workspace.compact}`]: { gridTemplateColumns: "minmax(0, 1fr)", gap: 0 },
 	},
 
 	btnWrapper: {
@@ -58,23 +59,20 @@ const useStyles = makeStyles(theme => ({
 		marginTop: -12,
 		marginLeft: -12,
 	},
-	formControl: {
-		margin: theme.spacing(1),
-		minWidth: 120,
-	},
 }));
 
 const UserSchema = Yup.object().shape({
 	name: Yup.string()
-		.min(2, "Too Short!")
-		.max(50, "Too Long!")
-		.required("Required"),
-	password: Yup.string().min(5, "Too Short!").max(50, "Too Long!"),
-	email: Yup.string().email("Invalid email").required("Required"),
+		.min(2, () => i18n.t("validation.tooShort"))
+		.max(50, () => i18n.t("validation.tooLong"))
+		.required(() => i18n.t("validation.required")),
+	password: Yup.string().min(5, () => i18n.t("validation.tooShort")).max(50, () => i18n.t("validation.tooLong")),
+	email: Yup.string().email(() => i18n.t("validation.email")).required(() => i18n.t("validation.required")),
 });
 
 const UserModal = ({ open, onClose, userId }) => {
 	const classes = useStyles();
+	const dialog = useManagementDialogStyles();
 
 	const initialState = {
 		name: "",
@@ -138,6 +136,8 @@ const UserModal = ({ open, onClose, userId }) => {
 				maxWidth="xs"
 				fullWidth
 				scroll="paper"
+				aria-labelledby="form-dialog-title"
+				classes={{ paper: dialog.paper }}
 			>
 				<DialogTitle id="form-dialog-title">
 					{userId
@@ -156,12 +156,13 @@ const UserModal = ({ open, onClose, userId }) => {
 					}}
 				>
 					{({ touched, errors, isSubmitting }) => (
-						<Form>
+						<Form className={dialog.form}>
 							<DialogContent dividers>
 								<div className={classes.multFieldLine}>
 									<Field
 										as={TextField}
 										label={i18n.t("userModal.form.name")}
+										id="management-user-name"
 										autoFocus
 										name="name"
 										error={touched.name && Boolean(errors.name)}
@@ -173,6 +174,7 @@ const UserModal = ({ open, onClose, userId }) => {
 									<Field
 										as={TextField}
 										name="password"
+										id="management-user-password"
 										variant="outlined"
 										margin="dense"
 										label={i18n.t("userModal.form.password")}
@@ -183,10 +185,10 @@ const UserModal = ({ open, onClose, userId }) => {
 										endAdornment: (
 											<InputAdornment position="end">
 											<IconButton
-												aria-label="toggle password visibility"
+												aria-label={i18n.t("userModal.passwordVisibility")}
 												onClick={() => setShowPassword((e) => !e)}
 											>
-												{showPassword ? <VisibilityOff /> : <Visibility />}
+													{showPassword ? <EyeOff size={16} strokeWidth={1.75} aria-hidden="true" /> : <Eye size={16} strokeWidth={1.75} aria-hidden="true" />}
 											</IconButton>
 											</InputAdornment>
 										)
@@ -198,6 +200,7 @@ const UserModal = ({ open, onClose, userId }) => {
 									<Field
 										as={TextField}
 										label={i18n.t("userModal.form.email")}
+										id="management-user-email"
 										name="email"
 										error={touched.email && Boolean(errors.email)}
 										helperText={touched.email && errors.email}
@@ -205,16 +208,11 @@ const UserModal = ({ open, onClose, userId }) => {
 										margin="dense"
 										fullWidth
 									/>
-									<FormControl
-										variant="outlined"
-										className={classes.formControl}
-										margin="dense"
-									>
 										<Can
 											role={loggedInUser.profile}
 											perform="user-modal:editProfile"
 											yes={() => (
-												<>
+												<FormControl variant="outlined" margin="dense" fullWidth>
 													<InputLabel id="profile-selection-input-label">
 														{i18n.t("userModal.form.profile")}
 													</InputLabel>
@@ -223,17 +221,16 @@ const UserModal = ({ open, onClose, userId }) => {
 														as={Select}
 														label={i18n.t("userModal.form.profile")}
 														name="profile"
-														labelId="profile-selection-label"
+														labelId="profile-selection-input-label"
 														id="profile-selection"
 														required
 													>
-														<MenuItem value="admin">Admin</MenuItem>
-														<MenuItem value="user">User</MenuItem>
+														<MenuItem value="admin">{i18n.t("roles.admin")}</MenuItem>
+														<MenuItem value="user">{i18n.t("roles.user")}</MenuItem>
 													</Field>
-												</>
+												</FormControl>
 											)}
 										/>
-									</FormControl>
 								</div>
 								<Can
 									role={loggedInUser.profile}
@@ -249,10 +246,11 @@ const UserModal = ({ open, onClose, userId }) => {
 									role={loggedInUser.profile}
 									perform="user-modal:editQueues"
 									yes={() => (!loading &&
-										<FormControl variant="outlined" margin="dense" className={classes.maxWidth} fullWidth>
-											<InputLabel>{i18n.t("userModal.form.whatsapp")}</InputLabel>
+										<FormControl variant="outlined" margin="dense" fullWidth>
+											<InputLabel id="management-user-connection-label">{i18n.t("userModal.form.whatsapp")}</InputLabel>
 											<Field
 												as={Select}
+												labelId="management-user-connection-label"
 												value={whatsappId}
 												onChange={(e) => setWhatsappId(e.target.value)}
 												label={i18n.t("userModal.form.whatsapp")}

@@ -1,0 +1,3143 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "autoCloseHours": 0,
+  "screenshots": {
+    "laptop-light": {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 594,
+      "loaded": 15,
+      "fullyVisible": 10,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": {
+        "current": "true",
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "14px",
+            "contrast": 14.12
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "12px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 16.03
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(21, 125, 102)",
+          "fontSize": "12px",
+          "contrast": 5.05
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "laptop-dark": {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 594,
+      "loaded": 15,
+      "fullyVisible": 10,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": {
+        "current": "true",
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "14px",
+            "contrast": 10.91
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "12px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 14.84
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(23, 43, 41)",
+          "background": "rgb(61, 186, 152)",
+          "fontSize": "12px",
+          "contrast": 6.14
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "desktop-light": {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 906,
+      "loaded": 15,
+      "fullyVisible": 15,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": {
+        "current": "true",
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "14px",
+            "contrast": 14.12
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "12px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(232, 243, 239)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 16.03
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(21, 125, 102)",
+          "fontSize": "12px",
+          "contrast": 5.05
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "desktop-dark": {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 906,
+      "loaded": 15,
+      "fullyVisible": 15,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": {
+        "current": "true",
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "14px",
+            "contrast": 10.91
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "12px",
+            "contrast": 4.6
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(32, 56, 49)",
+            "fontSize": "11px",
+            "contrast": 4.6
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 14.84
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(23, 43, 41)",
+          "background": "rgb(61, 186, 152)",
+          "fontSize": "12px",
+          "contrast": 6.14
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "phone-390": {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 630,
+      "loaded": 15,
+      "fullyVisible": 11,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": {
+        "current": null,
+        "height": 56,
+        "width": 384,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 384,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 16.03
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(21, 125, 102)",
+          "fontSize": "12px",
+          "contrast": 5.05
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 384,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "phone-320": {
+      "width": 320,
+      "height": 640,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 426,
+      "loaded": 15,
+      "fullyVisible": 7,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 14.84
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(23, 43, 41)",
+          "background": "rgb(61, 186, 152)",
+          "fontSize": "12px",
+          "contrast": 6.14
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "queue-filter-320": {
+      "width": 320,
+      "height": 640,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 426,
+      "loaded": 15,
+      "fullyVisible": 7,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on15",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 14.84
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(23, 43, 41)",
+          "background": "rgb(61, 186, 152)",
+          "fontSize": "12px",
+          "contrast": 6.14
+        }
+      },
+      "pending": null,
+      "longQueue": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Ellis",
+            "title": "Fixture Ellis",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Fixture Support and International Logistics · Fixture Backup · You",
+            "title": "Fixture Support and International Logistics · Fixture Backup · You",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "error": null,
+      "skeletons": 0
+    },
+    "pending-320": {
+      "width": 320,
+      "height": 640,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 426,
+      "loaded": 1,
+      "fullyVisible": 1,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on8",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": null,
+      "long": null,
+      "pending": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "FC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Casey",
+            "title": "Fixture Casey",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Queue · Fixture Sales · Fixture Main",
+            "title": "Queue · Fixture Sales · Fixture Main",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "longQueue": null,
+      "error": null,
+      "skeletons": 0
+    },
+    "search-empty": {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 141,
+      "listHeight": 579,
+      "loaded": 0,
+      "fullyVisible": 0,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        }
+      ],
+      "search": 28.4375,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": null,
+      "skeletons": 0
+    },
+    "search-match": {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 141,
+      "listHeight": 579,
+      "loaded": 10,
+      "fullyVisible": 10,
+      "pitch": 57,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        }
+      ],
+      "search": 28.4375,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "",
+          "image": true,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Avery",
+            "title": "Fixture Avery",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can you check the delivery window?",
+            "title": "Can you check the delivery window?",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Fixture Sales · Fixture Main · Fixture Operator",
+            "title": "Fixture Sales · Fixture Main · Fixture Operator",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "long": {
+        "current": null,
+        "height": 59.625,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "BC",
+          "image": false,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "title": "Bailey Montgomery-Sandoval, International Dispatch Coordinator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "title": "Can we confirm the revised pickup window for shipment 042 before the warehouse closes today?",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 16.03
+          },
+          {
+            "text": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "title": "No queue · Warehouse dispatch, after-hours line · Fixture Operator",
+            "clipped": true,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": {
+          "text": "3",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(21, 125, 102)",
+          "fontSize": "12px",
+          "contrast": 5.05
+        }
+      },
+      "pending": {
+        "current": null,
+        "height": 56,
+        "width": 313,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "FC",
+          "image": false,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(247, 248, 250)",
+          "fontSize": "11px",
+          "contrast": 15.08
+        },
+        "lines": [
+          {
+            "text": "Fixture Casey",
+            "title": "Fixture Casey",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(24, 34, 48)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "contrast": 16.03
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "contrast": 5.23
+          },
+          {
+            "text": "Queue · Fixture Sales · Fixture Main",
+            "title": "Queue · Fixture Sales · Fixture Main",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(98, 109, 128)",
+            "background": "rgb(255, 255, 255)",
+            "fontSize": "11px",
+            "contrast": 5.23
+          }
+        ],
+        "unread": null
+      },
+      "longQueue": null,
+      "error": null,
+      "skeletons": 0
+    },
+    "loading-light": {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 89,
+      "listHeight": 631,
+      "loaded": 0,
+      "fullyVisible": 0,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": null,
+      "skeletons": 12
+    },
+    "error-light": {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 89,
+      "listHeight": 631,
+      "loaded": 0,
+      "fullyVisible": 0,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(24, 34, 48)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 16.03
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(98, 109, 128)",
+          "background": "rgb(255, 255, 255)",
+          "fontSize": "13px",
+          "contrast": 5.23
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "12px",
+        "contrast": 16.03
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": {
+        "color": "rgb(24, 34, 48)",
+        "background": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "contrast": 16.03
+      },
+      "skeletons": 0
+    },
+    "loading-dark": {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 89,
+      "listHeight": 631,
+      "loaded": 0,
+      "fullyVisible": 0,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": null,
+      "skeletons": 12
+    },
+    "error-dark": {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 89,
+      "listHeight": 631,
+      "loaded": 0,
+      "fullyVisible": 0,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": {
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "14px",
+        "contrast": 14.84
+      },
+      "skeletons": 0
+    },
+    "resolved": {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 89,
+      "listHeight": 631,
+      "loaded": 1,
+      "fullyVisible": 1,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": null,
+      "long": null,
+      "pending": null,
+      "longQueue": null,
+      "error": null,
+      "skeletons": 0
+    },
+    "accept-loading-320": {
+      "width": 320,
+      "height": 640,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "listOverflow": 0,
+      "controlsOutsideViewport": [],
+      "header": 126,
+      "listHeight": 426,
+      "loaded": 1,
+      "fullyVisible": 1,
+      "pitch": null,
+      "heading": "Inbox",
+      "tabs": [
+        {
+          "text": "Inbox",
+          "height": 40,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        },
+        {
+          "text": "Resolved",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Search",
+          "height": 40,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Working on",
+          "height": 36,
+          "color": "rgb(150, 157, 168)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 6.26
+        },
+        {
+          "text": "Queue1",
+          "height": 36,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(25, 28, 32)",
+          "fontSize": "13px",
+          "contrast": 14.84
+        }
+      ],
+      "search": null,
+      "filter": {
+        "text": "Queues",
+        "height": 36,
+        "color": "rgb(237, 239, 242)",
+        "background": "rgb(25, 28, 32)",
+        "fontSize": "12px",
+        "contrast": 14.84
+      },
+      "selected": null,
+      "long": null,
+      "pending": {
+        "current": null,
+        "height": 56,
+        "width": 314,
+        "avatar": {
+          "width": 30,
+          "height": 30,
+          "text": "FC",
+          "image": false,
+          "color": "rgb(237, 239, 242)",
+          "background": "rgb(17, 19, 21)",
+          "fontSize": "11px",
+          "contrast": 16.16
+        },
+        "lines": [
+          {
+            "text": "Fixture Casey",
+            "title": "Fixture Casey",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(237, 239, 242)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "14px",
+            "contrast": 14.84
+          },
+          {
+            "text": "12:00",
+            "title": "",
+            "clipped": false,
+            "ellipsis": false,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Synthetic ticket preview",
+            "title": "Synthetic ticket preview",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "12px",
+            "contrast": 6.26
+          },
+          {
+            "text": "Queue · Fixture Sales · Fixture Main",
+            "title": "Queue · Fixture Sales · Fixture Main",
+            "clipped": false,
+            "ellipsis": true,
+            "color": "rgb(150, 157, 168)",
+            "background": "rgb(25, 28, 32)",
+            "fontSize": "11px",
+            "contrast": 6.26
+          }
+        ],
+        "unread": null
+      },
+      "longQueue": null,
+      "error": null,
+      "skeletons": 0
+    }
+  },
+  "checks": {
+    "keyboardSelection": {
+      "outline": {
+        "color": "rgb(21, 125, 102)",
+        "width": "2px"
+      },
+      "ticket": 101
+    },
+    "queueFilter": "[11]",
+    "search": {
+      "match": 102,
+      "retainsUnfilteredRows": true,
+      "retainsPreviousMatch": true,
+      "clearReturnsToInbox": true
+    },
+    "errorRecovery": {
+      "failedResponses": 2,
+      "recovered": 104
+    },
+    "eventMultisetsMatch": true,
+    "controls": {
+      "newDialogReturnsFocus": true,
+      "allFiltersWorkingListOnly": true,
+      "loadedCounts": [
+        8,
+        1,
+        0,
+        1
+      ],
+      "accept": {
+        "disabledWhilePending": true,
+        "requests": 1,
+        "openedTicket": 103
+      }
+    }
+  },
+  "comparedEvents": {
+    "rest": 27,
+    "socket": 29
+  },
+  "rest": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "query": {},
+      "body": {
+        "email": "[redacted]",
+        "password": "[redacted]"
+      },
+      "authorization": "none",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/22",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11,12]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11,12]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "searchParam": "[redacted]",
+        "pageNumber": "1",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "searchParam": "[redacted]",
+        "pageNumber": "1",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "searchParam": "[redacted]",
+        "pageNumber": "1",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "closed",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 500
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "closed",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 500
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "closed",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "true",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "false",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/tickets/103",
+      "query": {},
+      "body": {
+        "status": "open",
+        "userId": 22
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    }
+  ],
+  "socket": [
+    {
+      "connection": 1,
+      "event": "connect"
+    },
+    {
+      "connection": 1,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "closed"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "event": "ticket",
+      "action": "delete",
+      "ticketId": 103,
+      "targets": [
+        "pending"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "update",
+      "ticketId": 103,
+      "targets": [
+        "103",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "103"
+    },
+    {
+      "connection": 1,
+      "event": "disconnect"
+    }
+  ],
+  "unexpected": [],
+  "blocked": {
+    "http://edge.microsoft.com": 1,
+    "CONNECT://edge.microsoft.com:443": 9,
+    "CONNECT://www.bing.com:443": 11,
+    "CONNECT://arc.msn.com:443": 1,
+    "CONNECT://mss.office.com:443": 2,
+    "CONNECT://substrate.office.com:443": 5,
+    "CONNECT://prod.rewardsplatform.microsoft.com:443": 1
+  },
+  "blockedPage": {},
+  "faults": [],
+  "browserErrors": {
+    "network: Failed to load resource: the server responded with a status of 500 (Internal Server Error)": 2
+  }
+}

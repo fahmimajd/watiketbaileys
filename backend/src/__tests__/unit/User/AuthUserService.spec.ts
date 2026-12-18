@@ -1,17 +1,10 @@
 import faker from "faker";
 import AppError from "../../../errors/AppError";
 import AuthUserService from "../../../services/UserServices/AuthUserService";
-import CreateUserService from "../../../services/UserServices/CreateUserService";
-import { disconnect, truncate } from "../../utils/database";
+import { disconnect, useUserFixtures } from "../../utils/database";
 
 describe("Auth", () => {
-  beforeEach(async () => {
-    await truncate();
-  });
-
-  afterEach(async () => {
-    await truncate();
-  });
+  const createUser = useUserFixtures();
 
   afterAll(async () => {
     await disconnect();
@@ -21,11 +14,7 @@ describe("Auth", () => {
     const password = faker.internet.password();
     const email = faker.internet.email();
 
-    await CreateUserService({
-      name: faker.name.findName(),
-      email,
-      password
-    });
+    await createUser({ name: faker.name.findName(), email, password });
 
     const response = await AuthUserService({
       email,
@@ -49,16 +38,13 @@ describe("Auth", () => {
   });
 
   it("should not be able to login with incorret password", async () => {
-    await CreateUserService({
-      name: faker.name.findName(),
-      email: "mail@test.com",
-      password: faker.internet.password()
-    });
+    const email = faker.internet.email();
+    await createUser({ name: faker.name.findName(), email, password: "fixture-password" });
 
     try {
       await AuthUserService({
-        email: "mail@test.com",
-        password: faker.internet.password()
+        email,
+        password: "wrong-password"
       });
     } catch (err) {
       expect(err).toBeInstanceOf(AppError);

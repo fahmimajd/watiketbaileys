@@ -1,0 +1,31 @@
+
+> frontend@0.1.0 build
+> vite build --outDir D:\app\watiket --bypass-lock
+
+
+(!) build.outDir must not be the same directory of root or a parent directory of root as this could cause Vite to overwriting source files with build outputs.
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 9956 modules transformed.
+
+(!) outDir D:\app\watiket is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+
+(!) The public directory feature may not work correctly. outDir D:\app\watiket and publicDir D:/app/watiket/frontend/public are not separate folders.
+
+rendering chunks...
+computing gzip size...
+../index.html                     0.78 kB │ gzip:   0.42 kB
+../static/sound-B8Ozh01y.mp3     52.24 kB
+../static/index-K4Ut7HWN.css     14.82 kB │ gzip:   3.09 kB
+../static/howler-CgeiqbtL.js     35.91 kB │ gzip:   9.58 kB
+../static/index-D_0bw_sz.js   2,279.24 kB │ gzip: 581.17 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.78s

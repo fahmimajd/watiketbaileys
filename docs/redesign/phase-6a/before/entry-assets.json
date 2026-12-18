@@ -1,0 +1,14 @@
+{
+  "js": {
+    "entry": "static/index-C7h9zYhd.js",
+    "sha256": "325e293d1ceebc685823583560bb986dcfd970a56b90a73358aeca0e78a58a76",
+    "raw": 2278003,
+    "gzip": 579137
+  },
+  "css": {
+    "entry": "static/index-K4Ut7HWN.css",
+    "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a",
+    "raw": 14821,
+    "gzip": 3089
+  }
+}

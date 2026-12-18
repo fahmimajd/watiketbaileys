@@ -1,0 +1,31 @@
+pass: network isolation
+pass: protected route and operator login fallback
+pass: deep link refresh and initial transcript
+pass: layout-only thread resize, theme, inspector and screenshot matrix
+pass: older transcript and failed then successful send
+pass: current and off-thread incoming, outgoing suppression and read cleanup
+pass: open, pending and resolved tabs; ticket switching and cleanup
+pass: staged attachment, rapid switches and ticket lifecycle
+pass: ticket list pagination
+pass: operator queue filter, REST 403 retry, reconnect and logout
+pass: phone back restores ticket row focus
+pass: admin permissions, queue management and failed session refresh
+17 PNGs; 12/12 scenarios; C:\Users\DUKCAPIL\AppData\Local\Temp\lawet-phase-5b.RpqpHH\after-replay-2\parity\browser-parity.json
+9 captures; 14 checks passed; 0 failed
+node:internal/fs/promises:637
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\DUKCAPIL\AppData\Local\Temp\lawet-phase-5b.RpqpHH\after-replay-2\maintenance.json'
+    at async open (node:internal/fs/promises:637:25)
+    at async readFile (node:internal/fs/promises:1269:14)
+    at async json (file:///D:/app/watiket/frontend/parity/compare-phase2.mjs:9:46)
+    at async Promise.all (index 3)
+    at async file:///D:/app/watiket/frontend/parity/compare-phase2.mjs:10:74 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\DUKCAPIL\\AppData\\Local\\Temp\\lawet-phase-5b.RpqpHH\\after-replay-2\\maintenance.json'
+}
+
+Node.js v24.13.0

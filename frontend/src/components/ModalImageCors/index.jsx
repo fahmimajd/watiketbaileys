@@ -3,16 +3,15 @@ import { makeStyles } from "@material-ui/core/styles";
 
 import ModalImage from "react-modal-image";
 import api from "../../services/api";
+import { i18n } from "../../translate/i18n";
 
 const useStyles = makeStyles(theme => ({
 	messageMedia: {
 		objectFit: "cover",
 		width: 250,
-		height: 200,
-		borderTopLeftRadius: 8,
-		borderTopRightRadius: 8,
-		borderBottomLeftRadius: 8,
-		borderBottomRightRadius: 8,
+		maxWidth: "100%",
+		aspectRatio: "5 / 4",
+		borderRadius: 8,
 	},
 }));
 
@@ -42,7 +41,7 @@ const ModalImageCors = ({ imageUrl }) => {
 			smallSrcSet={fetching ? imageUrl : blobUrl}
 			medium={fetching ? imageUrl : blobUrl}
 			large={fetching ? imageUrl : blobUrl}
-			alt="image"
+			alt={i18n.t("media.image")}
 		/>
 	);
 };

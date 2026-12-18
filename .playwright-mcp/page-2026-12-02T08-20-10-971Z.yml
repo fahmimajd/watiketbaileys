@@ -1,0 +1,87 @@
+- generic [ref=e1]:
+  - generic [ref=e26]:
+    - generic [ref=e28]:
+      - button [ref=e30] [cursor=pointer]
+      - separator [ref=e34]
+      - list [ref=e35]:
+        - generic [ref=e36]:
+          - listitem [ref=e37]:
+            - button [ref=e203] [cursor=pointer]:
+              - generic [ref=e42]: Dashboard
+          - listitem [ref=e44]:
+            - button [ref=e204] [cursor=pointer]:
+              - generic [ref=e50]: Connections
+          - listitem [ref=e52]:
+            - button [ref=e205] [cursor=pointer]:
+              - generic [ref=e57]: Tickets
+          - listitem [ref=e59]:
+            - button [ref=e206] [cursor=pointer]:
+              - generic [ref=e64]: Contacts
+          - listitem [ref=e66]:
+            - button [ref=e207] [cursor=pointer]:
+              - generic [ref=e71]: Quick Answers
+          - separator [ref=e73]
+          - listitem [ref=e74]: Administration
+          - listitem [ref=e75]:
+            - button [ref=e208] [cursor=pointer]:
+              - generic [ref=e80]: Users
+          - listitem [ref=e82]:
+            - button [ref=e209] [cursor=pointer]:
+              - generic [ref=e87]: Queues
+          - listitem [ref=e89]:
+            - button [ref=e210] [cursor=pointer]:
+              - generic [ref=e94]: Settings
+      - separator [ref=e96]
+    - banner [ref=e97]:
+      - generic [ref=e98]:
+        - heading [level=1] [ref=e211]: WhaTicket
+        - checkbox [ref=e106] [cursor=pointer]
+        - button [ref=e212] [cursor=pointer]
+        - button [ref=e213] [cursor=pointer]
+    - main [ref=e119]:
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - heading [level=5] [ref=e214]: Connections
+          - button [ref=e215] [cursor=pointer]:
+            - generic [ref=e192]: Add WhatsApp
+        - table [ref=e194]:
+          - rowgroup [ref=e195]:
+            - row [ref=e216]:
+              - columnheader [ref=e217]: Name
+              - columnheader [ref=e218]: Status
+              - columnheader [ref=e219]: Session
+              - columnheader [ref=e220]: Last Update
+              - columnheader [ref=e221]: Default
+              - columnheader [ref=e222]: Actions
+  - dialog [ref=e225]:
+    - heading "Add WhatsApp" [level=2] [ref=e227]
+    - generic [ref=e228]:
+      - generic [ref=e229]:
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - generic: Name
+            - generic [ref=e232]:
+              - textbox [active] [ref=e233]
+              - group [aria-hidden]
+          - generic [ref=e234] [cursor=pointer]:
+            - checkbox "Default" [ref=e238]
+            - generic [ref=e241]: Default
+        - generic [ref=e243]:
+          - generic: Greeting Message
+          - generic [ref=e244]:
+            - textbox [ref=e245]
+            - group [aria-hidden]
+        - generic [ref=e247]:
+          - generic: whatsappModal.form.farewellMessage
+          - generic [ref=e248]:
+            - textbox [ref=e249]
+            - group [aria-hidden]
+        - generic [ref=e251]:
+          - generic: Queues
+          - generic [ref=e252]:
+            - button [ref=e253] [cursor=pointer]
+            - textbox [aria-hidden]
+            - group [aria-hidden]
+      - generic [ref=e254]:
+        - button "Cancel" [ref=e255] [cursor=pointer]
+        - button "Add" [ref=e257] [cursor=pointer]

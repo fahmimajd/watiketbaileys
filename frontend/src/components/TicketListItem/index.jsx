@@ -2,10 +2,8 @@ import React, { useState, useEffect, useRef, useContext } from "react";
 
 import { useHistory, useParams } from "react-router-dom";
 import { parseISO, format, isSameDay } from "date-fns";
-import clsx from "clsx";
 
 import { makeStyles } from "@material-ui/core/styles";
-import { green } from "@material-ui/core/colors";
 import ListItem from "@material-ui/core/ListItem";
 import ListItemText from "@material-ui/core/ListItemText";
 import ListItemAvatar from "@material-ui/core/ListItemAvatar";
@@ -24,103 +22,72 @@ import { AuthContext } from "../../context/Auth/AuthContext";
 import toastError from "../../errors/toastError";
 
 const useStyles = makeStyles(theme => ({
-	ticket: {
-		position: "relative",
-		transition: "background-color 0.2s",
-		"&:hover": {
-			backgroundColor: "rgba(99,102,241,0.04)",
-		},
-	},
-
-	pendingTicket: {
-		cursor: "unset",
-	},
-
-	noTicketsDiv: {
-		display: "flex",
-		height: "100px",
-		margin: 40,
-		flexDirection: "column",
-		alignItems: "center",
-		justifyContent: "center",
-	},
-
-	noTicketsText: {
-		textAlign: "center",
-		color: "rgb(104, 121, 146)",
-		fontSize: "14px",
-		lineHeight: "1.4",
-	},
-
-	noTicketsTitle: {
-		textAlign: "center",
-		fontSize: "16px",
-		fontWeight: "600",
-		margin: "0px",
-	},
-
-	contactNameWrapper: {
-		display: "flex",
-		justifyContent: "space-between",
-	},
-
-	lastMessageTime: {
-		justifySelf: "flex-end",
-	},
-
-	closedBadge: {
-		alignSelf: "center",
-		justifySelf: "flex-end",
-		marginRight: 32,
-		marginLeft: "auto",
-	},
-
-	contactLastMessage: {
-		paddingRight: 20,
-	},
-
-	newMessagesCount: {
-		alignSelf: "center",
-		marginRight: 8,
-		marginLeft: "auto",
-	},
-
-	badgeStyle: {
-		color: "white",
-		backgroundColor: green[500],
-	},
-
-	acceptButton: {
-		position: "absolute",
-		left: "50%",
-	},
-
-	ticketQueueColor: {
-		flex: "none",
-		width: "8px",
-		height: "100%",
-		position: "absolute",
-		top: "0%",
-		left: "0%",
-	},
-
-	userTag: {
-		position: "absolute",
-		marginRight: 5,
-		right: 5,
-		bottom: 5,
-		background: "#6366f1",
-		color: "#ffffff",
-		border: "1px solid #CCC",
-		padding: 1,
-		paddingLeft: 5,
-		paddingRight: 5,
-		borderRadius: 10,
-		fontSize: "0.9em"
-	},
+  ticket: {
+    position: "relative",
+    minHeight: 60,
+    gap: theme.spacing(2),
+    padding: theme.spacing(1.25, 3),
+    alignItems: "center",
+    "&:hover": { backgroundColor: theme.palette.action.hover },
+    "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: theme.palette.action.selected },
+    "& .MuiListItemAvatar-root": { minWidth: 0 },
+    "& .MuiAvatar-root": { width: 32, height: 32 },
+    "& .MuiListItemText-root": { minWidth: 0, margin: 0 },
+  },
+  inbox: {
+    minHeight: 56,
+    padding: theme.spacing(1, 3),
+    "& .MuiAvatar-root": {
+      width: 30,
+      height: 30,
+      backgroundColor: theme.workspace.avatar,
+      color: theme.palette.text.primary,
+      fontSize: "0.6875rem",
+      fontWeight: 600,
+    },
+    "& $name": { fontSize: "0.875rem", lineHeight: "17px", fontWeight: 500 },
+    "& $lastMessageTime": { fontSize: "0.6875rem" },
+    "& $contactLastMessage": { lineHeight: "15px" },
+    "& $metadata": { fontSize: "0.6875rem", lineHeight: "14px" },
+    "& $ticketQueueColor": { width: 2, inset: "8px auto 8px 0", backgroundColor: theme.workspace.controlBorder },
+    "&[aria-current=true] $ticketQueueColor": { backgroundColor: theme.palette.primary.main },
+    "&[aria-current=true] $name": { fontWeight: 700 },
+    "& $acceptButton": { minHeight: 36 },
+    [`@media ${theme.workspace.compact}`]: { "& $acceptButton": { minHeight: 44 } },
+  },
+  unread: {
+    "&& $name": { fontWeight: 700 },
+    "& $contactLastMessage": { color: theme.palette.text.primary },
+  },
+  contactNameWrapper: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    gap: theme.spacing(1),
+  },
+  name: { minWidth: 0, fontWeight: 600, lineHeight: 1.3 },
+  lastMessageTime: { flexShrink: 0, fontVariantNumeric: "tabular-nums" },
+  contactLastMessage: { minWidth: 0, fontSize: "0.75rem", lineHeight: 1.3 },
+  newMessagesCount: {
+    flexShrink: 0,
+    "& .MuiBadge-badge": {
+      position: "static",
+      transform: "none",
+      color: theme.palette.primary.contrastText,
+      backgroundColor: theme.palette.primary.main,
+    },
+    "& .MuiBadge-invisible": { display: "none" },
+  },
+  acceptButton: { flexShrink: 0 },
+  ticketQueueColor: {
+    width: 3,
+    position: "absolute",
+    inset: "0 auto 0 0",
+  },
+  metadata: { display: "block", lineHeight: 1.25 },
 }));
 
-const TicketListItem = ({ ticket }) => {
+const TicketListItem = ({ ticket, inbox = false }) => {
 	const classes = useStyles();
 	const history = useHistory();
 	const [loading, setLoading] = useState(false);
@@ -155,38 +122,59 @@ const TicketListItem = ({ ticket }) => {
 		history.push(`/tickets/${id}`);
 	};
 
+	const unread = ticket.unreadMessages > 0;
+	const queueName = ticket.queue?.name || (inbox && i18n.t("ticketsList.noQueue"));
+	const metadata = [
+		ticket.status === "closed" && i18n.t("tickets.tabs.closed.title"),
+		inbox && ticket.status === "pending" && i18n.t("ticketsList.pendingHeader"),
+		queueName,
+		ticket.whatsapp?.name,
+		inbox && ticket.status === "open" && (ticket.userId === user.id
+			? i18n.t("ticketsList.assignedToYou")
+			: ticket.user?.name || i18n.t(ticket.userId ? "ticketsList.assigned" : "ticketsList.unassigned")),
+	].filter(Boolean).join(" · ");
+	const words = inbox ? ticket.contact.name.trim().split(/\s+/u) : [];
+	const initials = (words.length > 1 ? [words[0], words[words.length - 1]] : words)
+		.map(word => word[Symbol.iterator]().next().value).join("").toLocaleUpperCase();
+	const preview = ticket.lastMessage;
+	const previewTitle = inbox && preview && !preview.includes("BEGIN:VCARD") && !preview.includes("data:image/")
+		? preview.slice(0, 512)
+		: undefined;
+
 	return (
 		<React.Fragment key={ticket.id}>
 			<ListItem
 				dense
-				button
+				button={ticket.status !== "pending"}
 				onClick={e => {
 					if (ticket.status === "pending") return;
 					handleSelectTicket(ticket.id);
 				}}
-				selected={ticketId && +ticketId === ticket.id}
-				className={clsx(classes.ticket, {
-					[classes.pendingTicket]: ticket.status === "pending",
-				})}
+				selected={Boolean(ticketId && +ticketId === ticket.id)}
+				aria-current={+ticketId === ticket.id ? "true" : undefined}
+				data-ticket-id={ticket.id}
+				className={inbox ? `${classes.ticket} ${classes.inbox}${unread ? ` ${classes.unread}` : ""}` : classes.ticket}
 			>
 				<Tooltip
 					arrow
 					placement="right"
-					title={ticket.queue?.name || "Sem fila"}
+					title={queueName || i18n.t("ticketsList.noQueue")}
 				>
 					<span
-						style={{ backgroundColor: ticket.queue?.color || "#7C7C7C" }}
+						style={{ backgroundColor: ticket.queue?.color || (inbox ? undefined : "#7C7C7C") }}
 						className={classes.ticketQueueColor}
 					></span>
 				</Tooltip>
 				<ListItemAvatar>
-					<Avatar src={ticket?.contact?.profilePicUrl} />
+					<Avatar src={ticket?.contact?.profilePicUrl} aria-hidden={inbox || undefined}>{initials || undefined}</Avatar>
 				</ListItemAvatar>
 				<ListItemText
 					disableTypography
 					primary={
 						<span className={classes.contactNameWrapper}>
 							<Typography
+								className={classes.name}
+								title={inbox ? ticket.contact.name : undefined}
 								noWrap
 								component="span"
 								variant="body2"
@@ -194,18 +182,11 @@ const TicketListItem = ({ ticket }) => {
 							>
 								{ticket.contact.name}
 							</Typography>
-							{ticket.status === "closed" && (
-								<Badge
-									className={classes.closedBadge}
-									badgeContent={"closed"}
-									color="primary"
-								/>
-							)}
 							{ticket.lastMessage && (
 								<Typography
 									className={classes.lastMessageTime}
 									component="span"
-									variant="body2"
+									variant="caption"
 									color="textSecondary"
 								>
 									{isSameDay(parseISO(ticket.updatedAt), new Date()) ? (
@@ -215,35 +196,23 @@ const TicketListItem = ({ ticket }) => {
 									)}
 								</Typography>
 							)}
-							{ticket.whatsappId && (
-								<div className={classes.userTag} title={i18n.t("ticketsList.connectionTitle")}>{ticket.whatsapp?.name}</div>
-							)}
 						</span>
 					}
 					secondary={
-						<span className={classes.contactNameWrapper}>
-							<Typography
-								className={classes.contactLastMessage}
-								noWrap
-								component="span"
-								variant="body2"
-								color="textSecondary"
-							>
-								{ticket.lastMessage ? (
-									<MarkdownWrapper>{ticket.lastMessage}</MarkdownWrapper>
-								) : (
-									<br />
-								)}
+						<>
+							<span className={classes.contactNameWrapper}>
+								<Typography className={classes.contactLastMessage} noWrap component="span" variant="body2" color="textSecondary"
+									title={previewTitle}>
+									{preview ? <MarkdownWrapper>{preview}</MarkdownWrapper> : <br />}
+								</Typography>
+								<Badge className={classes.newMessagesCount} badgeContent={ticket.unreadMessages}
+									role={inbox && unread ? "img" : undefined}
+									aria-label={inbox && unread ? i18n.t("ticketsList.unread", { count: ticket.unreadMessages }) : undefined} />
+							</span>
+							<Typography className={classes.metadata} noWrap component="span" variant="caption" color="textSecondary" title={inbox ? metadata : undefined}>
+								{metadata}
 							</Typography>
-
-							<Badge
-								className={classes.newMessagesCount}
-								badgeContent={ticket.unreadMessages}
-								classes={{
-									badge: classes.badgeStyle,
-								}}
-							/>
-						</span>
+						</>
 					}
 				/>
 				{ticket.status === "pending" && (
@@ -259,7 +228,7 @@ const TicketListItem = ({ ticket }) => {
 					</ButtonWithSpinner>
 				)}
 			</ListItem>
-			<Divider variant="inset" component="li" />
+			<Divider component="li" />
 		</React.Fragment>
 	);
 };

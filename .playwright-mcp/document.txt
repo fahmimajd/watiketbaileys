@@ -1,0 +1,2 @@
+Synthetic staging attachment. No resident, customer or production data.
+Reference: STG-001. Scenario: test queue handoff and private attachment access.

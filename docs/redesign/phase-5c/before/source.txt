@@ -1,0 +1,59 @@
+a60d3d1477574404fb3c1df056cf2f19b6e46d15
+ M frontend/index.html
+ M frontend/package-lock.json
+ M frontend/package.json
+ M frontend/public/android-chrome-192x192.png
+ M frontend/public/apple-touch-icon.png
+ M frontend/public/favicon-16x16.png
+ M frontend/public/favicon-32x32.png
+ M frontend/public/favicon.ico
+ M frontend/public/manifest.json
+ M frontend/public/mstile-150x150.png
+ M frontend/src/App.jsx
+ M frontend/src/components/Audio/index.jsx
+ M frontend/src/components/BackdropLoading/index.jsx
+ M frontend/src/components/ContactDrawer/index.jsx
+ M frontend/src/components/ContactDrawerSkeleton/index.jsx
+ M frontend/src/components/ContactModal/index.jsx
+ M frontend/src/components/LocationPreview/index.jsx
+ M frontend/src/components/MessageInput/index.jsx
+ M frontend/src/components/MessagesList/index.jsx
+ M frontend/src/components/ModalImageCors/index.jsx
+ M frontend/src/components/NotificationsPopOver/index.jsx
+ M frontend/src/components/Ticket/index.jsx
+ M frontend/src/components/TicketActionButtons/index.jsx
+ M frontend/src/components/TicketHeader/index.jsx
+ M frontend/src/components/TicketHeaderSkeleton/index.jsx
+ M frontend/src/components/TicketInfo/index.jsx
+ M frontend/src/components/TicketListItem/index.jsx
+ M frontend/src/components/TicketOptionsMenu/index.jsx
+ M frontend/src/components/TicketsList/index.jsx
+ M frontend/src/components/TicketsListSkeleton/index.jsx
+ M frontend/src/components/TicketsManager/index.jsx
+ M frontend/src/components/TicketsQueueSelect/index.jsx
+ M frontend/src/components/TransferTicketModal/index.jsx
+ M frontend/src/components/VcardPreview/index.jsx
+ M frontend/src/context/DarkMode/index.jsx
+ M frontend/src/errors/toastError.js
+ M frontend/src/hooks/useDashboardMetrics/index.js
+ M frontend/src/hooks/useTickets/index.js
+ M frontend/src/index.jsx
+ M frontend/src/layout/MainListItems.jsx
+ M frontend/src/layout/index.jsx
+ M frontend/src/pages/Dashboard/Chart.jsx
+ D frontend/src/pages/Dashboard/Title.jsx
+ M frontend/src/pages/Dashboard/index.jsx
+ M frontend/src/pages/Login/index.jsx
+ M frontend/src/pages/Signup/index.jsx
+ M frontend/src/pages/Tickets/index.jsx
+ M frontend/src/routes/Route.jsx
+ M frontend/src/routes/index.jsx
+ M frontend/src/translate/languages/en.js
+ M frontend/src/translate/languages/es.js
+ M frontend/src/translate/languages/pt.js
+?? frontend/parity/
+?? frontend/public/LUCIDE-LICENSE.txt
+?? frontend/public/sapuan.svg
+?? frontend/src/components/AuthFormLayout/
+?? frontend/src/theme.js
+cae2e7cd6f4d49c7fbee4a9bde3cb18d029c6c5e2aa202315d04ad5bd19f02dd  -

@@ -1,0 +1,2965 @@
+{
+  "fixedNow": "2025-01-15T13:00:00.000Z",
+  "browserTimezone": "UTC",
+  "contracts": {
+    "operator": {
+      "anonymous": "/login",
+      "timezone": "UTC",
+      "arrivals": [
+        "operators",
+        "chart",
+        "open",
+        "pending",
+        "closed"
+      ],
+      "dashboard": [
+        {
+          "method": "GET",
+          "path": "/dashboard/metrics",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "date": "2025-01-15T13:00:00.000Z"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "pending",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "closed",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "rest": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "false",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "pending",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    },
+    "admin-zoom": {
+      "anonymous": "/login",
+      "timezone": "Africa/Lagos",
+      "arrivals": [
+        "operators",
+        "chart",
+        "open",
+        "pending",
+        "closed"
+      ],
+      "dashboard": [
+        {
+          "method": "GET",
+          "path": "/dashboard/metrics",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "date": "2025-01-15T13:00:00.000Z"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11,12]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "pending",
+            "showAll": "true",
+            "queueIds": "[11,12]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "closed",
+            "showAll": "true",
+            "queueIds": "[11,12]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "rest": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/22",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "pending",
+            "queueIds": "[11,12]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11,12]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    },
+    "empty": {
+      "anonymous": "/login",
+      "timezone": "UTC",
+      "arrivals": [
+        "operators",
+        "chart",
+        "open",
+        "pending",
+        "closed"
+      ],
+      "dashboard": [
+        {
+          "method": "GET",
+          "path": "/dashboard/metrics",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "date": "2025-01-15T13:00:00.000Z"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "pending",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "closed",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "rest": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "false",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "pending",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    },
+    "held-error": {
+      "anonymous": "/login",
+      "timezone": "UTC",
+      "arrivals": [
+        "operators",
+        "chart",
+        "open",
+        "pending",
+        "closed"
+      ],
+      "dashboard": [
+        {
+          "method": "GET",
+          "path": "/dashboard/metrics",
+          "query": {},
+          "status": 500,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "date": "2025-01-15T13:00:00.000Z"
+          },
+          "status": 500,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "open",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "pending",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 500,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "status": "closed",
+            "showAll": "true",
+            "queueIds": "[11]",
+            "withUnreadMessages": "false"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "rest": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "false",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "pending",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "desktop-light": {
+      "viewport": [
+        1600,
+        1000
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 0,
+      "chart": {
+        "x": 276,
+        "y": 243,
+        "width": 1240,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 326,
+          "y": 640.0625,
+          "width": 381.4375,
+          "height": 20.015625,
+          "overflow": 0
+        },
+        {
+          "x": 326,
+          "y": 662.078125,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 276,
+          "y": 204,
+          "width": 1240,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 284,
+          "y": 76,
+          "width": 382.65625,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 284,
+          "y": 124,
+          "width": 382.65625,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 326,
+          "y": 534,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 326,
+          "y": 556.015625,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 268,
+          "y": 491,
+          "width": 570.96875,
+          "height": 36.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 1380.234375,
+          "y": 545.015625,
+          "width": 127.765625,
+          "height": 18,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 390.8828125,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 383,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "laptop-light": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 0,
+      "chart": {
+        "x": 212,
+        "y": 243,
+        "width": 1134,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 262,
+          "y": 640.0625,
+          "width": 381.4375,
+          "height": 20.015625,
+          "overflow": 0
+        },
+        {
+          "x": 262,
+          "y": 662.078125,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 212,
+          "y": 204,
+          "width": 1134,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 220,
+          "y": 76,
+          "width": 347.328125,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 220,
+          "y": 124,
+          "width": 347.328125,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 262,
+          "y": 534,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 262,
+          "y": 556.015625,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 204,
+          "y": 491,
+          "width": 522.78125,
+          "height": 36.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 1223.703125,
+          "y": 545.015625,
+          "width": 114.296875,
+          "height": 18,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 322.46612548828125,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 323,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "tablet-light": {
+      "viewport": [
+        820,
+        1000
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 139,
+      "chart": {
+        "x": 80,
+        "y": 243,
+        "width": 720,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 130,
+          "y": 696.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 130,
+          "y": 738.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 80,
+          "y": 204,
+          "width": 720,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 88,
+          "y": 76,
+          "width": 209.328125,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 88,
+          "y": 124,
+          "width": 209.328125,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 130,
+          "y": 573.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 130,
+          "y": 596,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 72,
+          "y": 491,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 889.875,
+          "y": 558,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 173.2161407470703,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 187,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "phone-light": {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 516,
+      "chart": {
+        "x": 16,
+        "y": 283,
+        "width": 343,
+        "height": 185
+      },
+      "hours": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "15:00",
+        "17:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 66,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 66,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 16,
+          "y": 244,
+          "width": 343,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 24,
+          "y": 116,
+          "width": 83.65625,
+          "height": 64,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 24,
+          "y": 196,
+          "width": 83.65625,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 66,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 66,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 8,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 825.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 113.7578125,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 105,
+          "y": 368.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "narrow-light": {
+      "viewport": [
+        320,
+        740
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 586,
+      "chart": {
+        "x": 16,
+        "y": 283,
+        "width": 273,
+        "height": 185
+      },
+      "hours": [
+        "10:00",
+        "13:00",
+        "16:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 66,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 66,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 16,
+          "y": 244,
+          "width": 273,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 24,
+          "y": 116,
+          "width": 60.328125,
+          "height": 64,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 24,
+          "y": 196,
+          "width": 60.328125,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 66,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 66,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 8,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 825.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 119.42448425292969,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 101,
+          "y": 368.5,
+          "width": 18.224998474121094,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "compact-edge-light": {
+      "viewport": [
+        767,
+        900
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 132,
+      "chart": {
+        "x": 20,
+        "y": 283,
+        "width": 727,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 70,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 70,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 20,
+          "y": 244,
+          "width": 727,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 28,
+          "y": 116,
+          "width": 211.65625,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 28,
+          "y": 164,
+          "width": 211.65625,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 70,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 70,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 12,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 829.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 113.5078125,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 104,
+          "y": 368.5,
+          "width": 12.974998474121094,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "wide-edge-light": {
+      "viewport": [
+        768,
+        900
+      ],
+      "dpr": 1,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 191,
+      "chart": {
+        "x": 80,
+        "y": 243,
+        "width": 668,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 130,
+          "y": 696.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 130,
+          "y": 738.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 80,
+          "y": 204,
+          "width": 668,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 88,
+          "y": 76,
+          "width": 192,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 88,
+          "y": 124,
+          "width": 192,
+          "height": 49.390625,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 130,
+          "y": 573.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 130,
+          "y": 596,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 72,
+          "y": 491,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 889.875,
+          "y": 558,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 171.0494842529297,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 170,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 6.446208047355174
+        }
+      }
+    },
+    "desktop-dark": {
+      "viewport": [
+        1600,
+        1000
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 0,
+      "chart": {
+        "x": 276,
+        "y": 243,
+        "width": 1240,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 326,
+          "y": 640.0625,
+          "width": 381.4375,
+          "height": 20.015625,
+          "overflow": 0
+        },
+        {
+          "x": 326,
+          "y": 662.078125,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 276,
+          "y": 204,
+          "width": 1240,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 284,
+          "y": 76,
+          "width": 382.65625,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 284,
+          "y": 124,
+          "width": 382.65625,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 326,
+          "y": 534,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 326,
+          "y": 556.015625,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 268,
+          "y": 491,
+          "width": 570.96875,
+          "height": 36.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 1380.234375,
+          "y": 545.015625,
+          "width": 127.765625,
+          "height": 18,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 390.8828125,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 363,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "laptop-dark": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 0,
+      "chart": {
+        "x": 212,
+        "y": 243,
+        "width": 1134,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 262,
+          "y": 640.0625,
+          "width": 381.4375,
+          "height": 20.015625,
+          "overflow": 0
+        },
+        {
+          "x": 262,
+          "y": 662.078125,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 212,
+          "y": 204,
+          "width": 1134,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 220,
+          "y": 76,
+          "width": 347.328125,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 220,
+          "y": 124,
+          "width": 347.328125,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 262,
+          "y": 534,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 262,
+          "y": 556.015625,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 204,
+          "y": 491,
+          "width": 522.78125,
+          "height": 36.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 1223.703125,
+          "y": 545.015625,
+          "width": 114.296875,
+          "height": 18,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 322.46612548828125,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 323,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "tablet-dark": {
+      "viewport": [
+        820,
+        1000
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 139,
+      "chart": {
+        "x": 80,
+        "y": 243,
+        "width": 720,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 130,
+          "y": 696.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 130,
+          "y": 738.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 80,
+          "y": 204,
+          "width": 720,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 88,
+          "y": 76,
+          "width": 209.328125,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 88,
+          "y": 124,
+          "width": 209.328125,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 130,
+          "y": 573.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 130,
+          "y": 596,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 72,
+          "y": 491,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 889.875,
+          "y": 558,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 173.2161407470703,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 187,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "phone-dark": {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 516,
+      "chart": {
+        "x": 16,
+        "y": 283,
+        "width": 343,
+        "height": 185
+      },
+      "hours": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "15:00",
+        "17:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 66,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 66,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 16,
+          "y": 244,
+          "width": 343,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 24,
+          "y": 116,
+          "width": 83.65625,
+          "height": 64,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 24,
+          "y": 196,
+          "width": 83.65625,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 66,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 66,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 8,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 825.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 113.7578125,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 105,
+          "y": 368.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "narrow-dark": {
+      "viewport": [
+        320,
+        740
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 586,
+      "chart": {
+        "x": 16,
+        "y": 283,
+        "width": 273,
+        "height": 185
+      },
+      "hours": [
+        "10:00",
+        "13:00",
+        "16:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 66,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 66,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 16,
+          "y": 244,
+          "width": 273,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 24,
+          "y": 116,
+          "width": 60.328125,
+          "height": 64,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 24,
+          "y": 196,
+          "width": 60.328125,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 66,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 66,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 8,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 825.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 119.42448425292969,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 101,
+          "y": 368.5,
+          "width": 18.224998474121094,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "compact-edge-dark": {
+      "viewport": [
+        767,
+        900
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 132,
+      "chart": {
+        "x": 20,
+        "y": 283,
+        "width": 727,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 70,
+          "y": 736.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 70,
+          "y": 778.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 20,
+          "y": 244,
+          "width": 727,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 28,
+          "y": 116,
+          "width": 211.65625,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 28,
+          "y": 164,
+          "width": 211.65625,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 70,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 70,
+          "y": 636,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 12,
+          "y": 531,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 829.875,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 113.5078125,
+          "y": 440.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 104,
+          "y": 368.5,
+          "width": 12.974998474121094,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "wide-edge-dark": {
+      "viewport": [
+        768,
+        900
+      ],
+      "dpr": 1,
+      "theme": "dark",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 191,
+      "chart": {
+        "x": 80,
+        "y": 243,
+        "width": 668,
+        "height": 185
+      },
+      "hours": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 130,
+          "y": 696.03125,
+          "width": 346.15625,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 130,
+          "y": 738.0625,
+          "width": 346.15625,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 80,
+          "y": 204,
+          "width": 668,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "status": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "20px",
+          "x": 88,
+          "y": 76,
+          "width": 192,
+          "height": 32,
+          "contrast": 7.359277316099429
+        },
+        "numeric": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "40px",
+          "x": 88,
+          "y": 124,
+          "width": 192,
+          "height": 49.390625,
+          "contrast": 15.291906037249078
+        },
+        "operator": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 130,
+          "y": 573.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.291906037249078
+        },
+        "email": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 130,
+          "y": 596,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.296256740518404
+        },
+        "column": {
+          "fg": "rgb(237, 238, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 72,
+          "y": 491,
+          "width": 428.15625,
+          "height": 60.5,
+          "contrast": 1.1095814645903528
+        },
+        "lastActive": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "12px",
+          "x": 889.875,
+          "y": 558,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.296256740518404
+        },
+        "axis": {
+          "fg": "rgb(150, 154, 163)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 171.0494842529297,
+          "y": 400.94000244140625,
+          "width": 33.67578125,
+          "height": 19,
+          "contrast": 6.296256740518404
+        },
+        "bar": {
+          "fg": "rgb(75, 185, 154)",
+          "bg": "rgb(23, 24, 27)",
+          "font": "14px",
+          "x": 170,
+          "y": 328.5,
+          "width": 40,
+          "height": 69.5,
+          "contrast": 7.359277316099429
+        }
+      }
+    },
+    "zoom200": {
+      "viewport": [
+        320,
+        610
+      ],
+      "dpr": 2,
+      "theme": "light",
+      "documentOverflow": 0,
+      "mainOverflow": 0,
+      "tableOverflow": 578,
+      "chart": {
+        "x": 16,
+        "y": 283,
+        "width": 280.5,
+        "height": 185
+      },
+      "hours": [
+        "10:00",
+        "13:00",
+        "16:00",
+        "19:00"
+      ],
+      "tickCollision": false,
+      "longText": [
+        {
+          "x": 66,
+          "y": 736.03125,
+          "width": 346.1484375,
+          "height": 40.03125,
+          "overflow": 0
+        },
+        {
+          "x": 66,
+          "y": 778.5625,
+          "width": 346.1484375,
+          "height": 16,
+          "overflow": 0
+        }
+      ],
+      "samples": {
+        "heading": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 16,
+          "y": 244,
+          "width": 280.5,
+          "height": 32,
+          "contrast": 6.446208047355174
+        },
+        "status": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "20px",
+          "x": 24,
+          "y": 116,
+          "width": 62.828125,
+          "height": 64,
+          "contrast": 6.446208047355174
+        },
+        "numeric": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "40px",
+          "x": 24,
+          "y": 196,
+          "width": 62.828125,
+          "height": 49.3984375,
+          "contrast": 15.776133826778695
+        },
+        "operator": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 66,
+          "y": 613.984375,
+          "width": 137.578125,
+          "height": 20.015625,
+          "contrast": 15.776133826778695
+        },
+        "email": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 66,
+          "y": 636.5,
+          "width": 137.578125,
+          "height": 16,
+          "contrast": 6.157894134644538
+        },
+        "column": {
+          "fg": "rgb(32, 35, 39)",
+          "bg": "rgb(248, 250, 252)",
+          "font": "14px",
+          "x": 8,
+          "y": 531,
+          "width": 428.1484375,
+          "height": 60.5,
+          "contrast": 15.078370123176105
+        },
+        "lastActive": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "12px",
+          "x": 825.859375,
+          "y": 598,
+          "width": 41.015625,
+          "height": 72,
+          "contrast": 6.157894134644538
+        },
+        "axis": {
+          "fg": "rgb(92, 98, 106)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 120.90974426269531,
+          "y": 440.796875,
+          "width": 33.1640625,
+          "height": 18.5,
+          "contrast": 6.157894134644538
+        },
+        "bar": {
+          "fg": "rgb(20, 107, 83)",
+          "bg": "rgb(255, 255, 255)",
+          "font": "14px",
+          "x": 103.84341430664062,
+          "y": 403.20062255859375,
+          "width": 39.9288330078125,
+          "height": 34.68817138671875,
+          "contrast": 6.446208047355174
+        }
+      }
+    }
+  },
+  "states": {
+    "operator": {
+      "timezone": "UTC",
+      "chartTitle": "Tickets today: 22",
+      "metricLabels": [
+        "In Service",
+        "Waiting",
+        "Closed"
+      ],
+      "filterControls": 0,
+      "amounts": [
+        2,
+        1,
+        0,
+        3,
+        1,
+        4,
+        2,
+        0,
+        1,
+        2,
+        3,
+        1
+      ],
+      "rows": [
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "25",
+            "14",
+            "83",
+            "122",
+            "15 menit yang lalu"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "8",
+            "0",
+            "17",
+            "25",
+            "14 Jan 13:00"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "0",
+            "6",
+            "0",
+            "6",
+            "—"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "—"
+          ]
+        }
+      ],
+      "counts": [
+        12345,
+        63,
+        274
+      ]
+    },
+    "keyboard": {
+      "table": false,
+      "tag": "BUTTON",
+      "name": null,
+      "visible": true,
+      "color": "rgb(20, 107, 83)",
+      "width": "2px",
+      "background": "rgba(0, 0, 0, 0)",
+      "reduced": true
+    },
+    "layoutOnly": {
+      "rest": [],
+      "dashboard": [],
+      "socket": []
+    },
+    "admin": {
+      "timezone": "Africa/Lagos",
+      "chartTitle": "Tickets today: 22",
+      "metricLabels": [
+        "In Service",
+        "Waiting",
+        "Closed"
+      ],
+      "filterControls": 0,
+      "amounts": [
+        1,
+        2,
+        1,
+        0,
+        3,
+        1,
+        4,
+        2,
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "25",
+            "14",
+            "83",
+            "122",
+            "15 menit yang lalu"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "8",
+            "0",
+            "17",
+            "25",
+            "14 Jan 14:00"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "0",
+            "6",
+            "0",
+            "6",
+            "—"
+          ]
+        },
+        {
+          "name": true,
+          "email": true,
+          "values": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "—"
+          ]
+        }
+      ],
+      "counts": [
+        12345,
+        63,
+        274
+      ]
+    },
+    "empty": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "chart": true,
+      "tableRows": 0
+    },
+    "heldError": {
+      "loading": {
+        "loading": [
+          false,
+          false,
+          false
+        ],
+        "errors": [
+          false,
+          false,
+          false
+        ],
+        "chartShowsZero": true
+      },
+      "error": {
+        "loading": [
+          false,
+          false,
+          false
+        ],
+        "errors": [
+          false,
+          false,
+          false
+        ],
+        "chartShowsZero": true
+      },
+      "toast": true
+    }
+  },
+  "diagnostics": {
+    "operator": {
+      "console": [],
+      "cancelledInterceptions": 0
+    },
+    "admin-zoom": {
+      "console": [],
+      "cancelledInterceptions": 0
+    },
+    "empty": {
+      "console": [],
+      "cancelledInterceptions": 0
+    },
+    "held-error": {
+      "console": [
+        [
+          "network: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          3
+        ]
+      ],
+      "cancelledInterceptions": 0
+    }
+  },
+  "browser": "Edg/158.0.4370.45"
+}

@@ -1,0 +1,239 @@
+Management 1: journey results, ordered management REST and Socket.IO records identical.
+Management 2: journey results, ordered management REST and Socket.IO records identical.
+Management 3: journey results, ordered management REST and Socket.IO records identical.
+Management visual: browser, names, responsive capture conditions, role visibility, ordered management REST and Socket.IO records identical.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    admin: {
+      amounts: [
+        1,
+        2,
+...
+        max: 361,
++       scrollLeft: 361
+-       scrollLeft: 360
+      },
++     keyboardScroll: 10,
+-     keyboardScroll: 7,
+      name: 'dashboard-operators-title',
+      reduced: true,
+      table: true,
+      tag: 'DIV',
+      visible: true,
+
+    at file:///D:/app/watiket/[eval1]:33:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:268:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:265:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    operator: {
+      timezone: 'UTC',
+      chartTitle: 'Tickets today: 22',
+      metricLabels: [ 'In Service', 'Waiting', 'Closed' ],
+      filterControls: 0,
+      amounts: [
+        2, 1, 0, 3, 1,
+        4, 2, 0, 1, 2,
+        3, 1
+      ],
+      rows: [
+        {
+          name: true,
+          email: true,
+          values: [ '25', '14', '83', '122', '15 menit yang lalu' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '8', '0', '17', '25', '14 Jan 13:00' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '6', '0', '6', '—' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '0', '0', '0', '—' ]
+        }
+      ],
+      counts: [ 12345, 63, 274 ]
+    },
+    keyboard: {
+      table: true,
+      tag: 'DIV',
+      name: 'dashboard-operators-title',
+      visible: true,
+      color: 'rgb(20, 107, 83)',
+      width: '2px',
+      background: 'rgb(255, 255, 255)',
+      reduced: true,
+      contrast: 6.446208047355174,
+      keyboardScroll: 10,
+      end: { scrollLeft: 361, max: 361, lastColumnVisible: true }
+    },
+    layoutOnly: { rest: [], dashboard: [], socket: [] },
+    admin: {
+      timezone: 'Africa/Lagos',
+      chartTitle: 'Tickets today: 22',
+      metricLabels: [ 'In Service', 'Waiting', 'Closed' ],
+      filterControls: 0,
+      amounts: [
+        1, 2, 1, 0, 3,
+        1, 4, 2, 0, 1,
+        2, 3
+      ],
+      rows: [
+        {
+          name: true,
+          email: true,
+          values: [ '25', '14', '83', '122', '15 menit yang lalu' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '8', '0', '17', '25', '14 Jan 14:00' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '6', '0', '6', '—' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '0', '0', '0', '—' ]
+        }
+      ],
+      counts: [ 12345, 63, 274 ]
+    },
+    empty: { counts: [ 0, 0, 0 ], chart: false, tableRows: 0 },
+    heldError: {
+      loading: {
+        loading: [ true, true, true ],
+        errors: [ false, false, false ],
+        chartShowsZero: false
+      },
+      error: {
+        loading: [ false, false, false ],
+        errors: [ true, true, true ],
+        chartShowsZero: false
+      },
+      toast: true
+    }
+  },
+  expected: {
+    operator: {
+      timezone: 'UTC',
+      chartTitle: 'Tickets today: 22',
+      metricLabels: [ 'In Service', 'Waiting', 'Closed' ],
+      filterControls: 0,
+      amounts: [
+        2, 1, 0, 3, 1,
+        4, 2, 0, 1, 2,
+        3, 1
+      ],
+      rows: [
+        {
+          name: true,
+          email: true,
+          values: [ '25', '14', '83', '122', '15 menit yang lalu' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '8', '0', '17', '25', '14 Jan 13:00' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '6', '0', '6', '—' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '0', '0', '0', '—' ]
+        }
+      ],
+      counts: [ 12345, 63, 274 ]
+    },
+    keyboard: {
+      table: true,
+      tag: 'DIV',
+      name: 'dashboard-operators-title',
+      visible: true,
+      color: 'rgb(20, 107, 83)',
+      width: '2px',
+      background: 'rgb(255, 255, 255)',
+      reduced: true,
+      contrast: 6.446208047355174,
+      keyboardScroll: 7,
+      end: { scrollLeft: 360, max: 361, lastColumnVisible: true }
+    },
+    layoutOnly: { rest: [], dashboard: [], socket: [] },
+    admin: {
+      timezone: 'Africa/Lagos',
+      chartTitle: 'Tickets today: 22',
+      metricLabels: [ 'In Service', 'Waiting', 'Closed' ],
+      filterControls: 0,
+      amounts: [
+        1, 2, 1, 0, 3,
+        1, 4, 2, 0, 1,
+        2, 3
+      ],
+      rows: [
+        {
+          name: true,
+          email: true,
+          values: [ '25', '14', '83', '122', '15 menit yang lalu' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '8', '0', '17', '25', '14 Jan 14:00' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '6', '0', '6', '—' ]
+        },
+        {
+          name: true,
+          email: true,
+          values: [ '0', '0', '0', '0', '—' ]
+        }
+      ],
+      counts: [ 12345, 63, 274 ]
+    },
+    empty: { counts: [ 0, 0, 0 ], chart: false, tableRows: 0 },
+    heldError: {
+      loading: {
+        loading: [ true, true, true ],
+        errors: [ false, false, false ],
+        chartShowsZero: false
+      },
+      error: {
+        loading: [ false, false, false ],
+        errors: [ true, true, true ],
+        chartShowsZero: false
+      },
+      toast: true
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

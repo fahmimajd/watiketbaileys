@@ -1,1 +1,1 @@
-export { initWbot, getWbot, removeWbot } from "./wbot-baileys";
+export { initWbot, getWbot, removeWbot, resetWbotAuth, withConnectionLifecycle } from "./wbot-baileys";

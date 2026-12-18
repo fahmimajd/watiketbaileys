@@ -1,13 +1,10 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import Paper from "@material-ui/core/Paper";
-import SearchIcon from "@material-ui/icons/Search";
+import { Plus, Search } from "lucide-react";
 import InputBase from "@material-ui/core/InputBase";
 import Tabs from "@material-ui/core/Tabs";
 import Tab from "@material-ui/core/Tab";
-import Badge from "@material-ui/core/Badge";
-import MoveToInboxIcon from "@material-ui/icons/MoveToInbox";
-import CheckBoxIcon from "@material-ui/icons/CheckBox";
 import FormControlLabel from "@material-ui/core/FormControlLabel";
 import Switch from "@material-ui/core/Switch";
 import NewTicketModal from "../NewTicketModal";
@@ -17,69 +14,84 @@ import { i18n } from "../../translate/i18n";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { Can } from "../Can";
 import TicketsQueueSelect from "../TicketsQueueSelect";
-import { Button } from "@material-ui/core";
+import { Button, Typography } from "@material-ui/core";
 
 const useStyles = makeStyles((theme) => ({
   ticketsWrapper: {
-    position: "relative",
     display: "flex",
-    height: "100%",
+    flex: 1,
+    minHeight: 0,
     flexDirection: "column",
     overflow: "hidden",
-    borderTopRightRadius: 0,
-    borderBottomRightRadius: 0,
+  },
+  title: { flex: "1 0 auto", fontSize: "1.0625rem", lineHeight: 1.25 },
+  tabBar: {
+    minHeight: 28,
+    flexShrink: 0,
+    borderBottom: `1px solid ${theme.palette.divider}`,
+    [`@media ${theme.workspace.compact}`]: { minHeight: 45 },
+  },
+  subTabs: {
     backgroundColor: theme.palette.background.default,
-    color: theme.palette.text.primary,
-  },
-  tabsHeader: {
-    flex: "none",
-    backgroundColor: theme.palette.background.paper,
-  },
-  settingsIcon: {
-    alignSelf: "center",
-    marginLeft: "auto",
-    padding: 8,
+    "& .MuiTabs-indicator": { display: "none" },
+    "& .MuiTab-root.Mui-selected": { backgroundColor: theme.palette.action.selected },
   },
   tab: {
-    minWidth: 120,
-    width: 120,
+    minWidth: 0,
+    minHeight: 27,
+    padding: theme.spacing(0, 2),
+    fontSize: "0.8125rem",
+    lineHeight: 1.45,
+    textTransform: "none",
+    "& .MuiTab-wrapper": { flexDirection: "row", gap: theme.spacing(1.5) },
+    "&.Mui-selected": { color: theme.palette.text.primary, fontWeight: 600 },
+    [`@media ${theme.workspace.compact}`]: { minHeight: 44 },
   },
   ticketOptionsBox: {
     display: "flex",
-    justifyContent: "space-between",
+    flexWrap: "wrap",
     alignItems: "center",
-    background: theme.palette.background.paper,
-    padding: theme.spacing(1),
+    gap: theme.spacing(1.5),
+    padding: theme.spacing(0.5, 3),
+    flexShrink: 0,
+    "& .MuiFormControlLabel-root": { margin: 0, minHeight: 30 },
+    "& .MuiFormControlLabel-label": { fontSize: "0.75rem", lineHeight: 1.45 },
+    [`@media ${theme.workspace.compact}`]: {
+      paddingBlock: theme.spacing(1),
+      "& .MuiFormControlLabel-root": { minHeight: 44 },
+    },
   },
-  serachInputWrapper: {
-    flex: 1,
-    background: theme.palette.background.default,
+  searchWrapper: {
+    margin: theme.spacing(2, 3),
+    flexShrink: 0,
+    minWidth: 0,
     display: "flex",
-    borderRadius: 40,
-    padding: 4,
-    marginRight: theme.spacing(1),
+    alignItems: "center",
+    minHeight: 36,
+    gap: theme.spacing(1),
+    padding: theme.spacing(0, 2),
+    background: theme.palette.background.default,
+    border: `1px solid ${theme.workspace.controlBorder}`,
+    borderRadius: theme.shape.borderRadius,
+    "&:focus-within": { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
+    [`@media ${theme.workspace.compact}`]: { minHeight: 44 },
   },
-  searchIcon: {
-    color: "grey",
-    marginLeft: 6,
-    marginRight: 6,
-    alignSelf: "center",
+  searchIcon: { color: theme.palette.text.secondary },
+  searchInput: { flex: 1, minWidth: 0, fontSize: "0.8125rem" },
+  newTicket: {
+    flexShrink: 0, minWidth: 44, minHeight: 30, padding: theme.spacing(0, 1.5),
+    "& .MuiButton-label": { gap: theme.spacing(1) },
+    [`@media ${theme.workspace.compact}`]: { minHeight: 44 },
   },
-  searchInput: {
-    flex: 1,
-    border: "none",
-    borderRadius: 30,
-    color: theme.palette.text.primary, 
-    backgroundColor: theme.palette.background.default,
-  },
-  badge: {
-    right: "-10px",
-  },
-  show: {
-    display: "block",
-  },
-  hide: {
-    display: "none !important",
+  count: {
+    minWidth: 20,
+    padding: theme.spacing(0, 1),
+    borderRadius: 4,
+    background: theme.palette.action.selected,
+    color: theme.palette.text.primary,
+    fontSize: "0.6875rem",
+    lineHeight: "18px",
+    fontVariantNumeric: "tabular-nums",
   },
 }));
 
@@ -139,64 +151,30 @@ const TicketsManager = () => {
 
   const applyPanelStyle = (status) => {
     if (tabOpen !== status) {
-      return { width: 0, height: 0 };
+      return { display: "none" };
     }
   };
 
   return (
-    <Paper elevation={0} variant="outlined" className={classes.ticketsWrapper}>
+    <Paper square elevation={0} className={classes.ticketsWrapper} style={{ height: "100%" }}>
       <NewTicketModal
         modalOpen={newTicketModalOpen}
         onClose={(e) => setNewTicketModalOpen(false)}
       />
-      <Paper elevation={0} square className={classes.tabsHeader}>
-        <Tabs
-          value={tab}
-          onChange={handleChangeTab}
-          variant="fullWidth"
-          indicatorColor="primary"
-          textColor="primary"
-          aria-label="icon label tabs example"
-        >
-          <Tab
-            value={"open"}
-            icon={<MoveToInboxIcon />}
-            label={i18n.t("tickets.tabs.open.title")}
-            classes={{ root: classes.tab }}
-          />
-          <Tab
-            value={"closed"}
-            icon={<CheckBoxIcon />}
-            label={i18n.t("tickets.tabs.closed.title")}
-            classes={{ root: classes.tab }}
-          />
-          <Tab
-            value={"search"}
-            icon={<SearchIcon />}
-            label={i18n.t("tickets.tabs.search.title")}
-            classes={{ root: classes.tab }}
-          />
-        </Tabs>
-      </Paper>
-      <Paper square elevation={0} className={classes.ticketOptionsBox}>
-        {tab === "search" ? (
-          <div className={classes.serachInputWrapper}>
-            <SearchIcon className={classes.searchIcon} />
-            <InputBase
-              className={classes.searchInput}
-              inputRef={searchInputRef}
-              placeholder={i18n.t("tickets.search.placeholder")}
-              type="search"
-              onChange={handleSearch}
-            />
-          </div>
-        ) : (
+      <div className={classes.ticketOptionsBox}>
+        <Typography component="h1" variant="h6" className={classes.title}>
+          {i18n.t("tickets.tabs.open.title")}
+        </Typography>
+        {tab !== "search" && (
           <>
             <Button
-              variant="outlined"
+              variant="contained"
               color="primary"
+              className={classes.newTicket}
+              aria-label={i18n.t("ticketsManager.buttons.newConversation")}
               onClick={() => setNewTicketModalOpen(true)}
             >
+              <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
               {i18n.t("ticketsManager.buttons.newTicket")}
             </Button>
             <Can
@@ -210,9 +188,7 @@ const TicketsManager = () => {
                     <Switch
                       size="small"
                       checked={showAllTickets}
-                      onChange={() =>
-                        setShowAllTickets((prevState) => !prevState)
-                      }
+                      onChange={() => setShowAllTickets((prevState) => !prevState)}
                       name="showAllTickets"
                       color="primary"
                     />
@@ -223,46 +199,84 @@ const TicketsManager = () => {
           </>
         )}
         <TicketsQueueSelect
-          style={{ marginLeft: 6 }}
           selectedQueueIds={selectedQueueIds}
           userQueues={user?.queues}
           onChange={(values) => setSelectedQueueIds(values)}
         />
-      </Paper>
+      </div>
+      <Tabs
+        className={classes.tabBar}
+        value={tab}
+        onChange={handleChangeTab}
+        variant="fullWidth"
+        indicatorColor="primary"
+        textColor="primary"
+        aria-label={i18n.t("chat.ticketViews")}
+      >
+        <Tab
+          value="open"
+          id="simple-tab-open" aria-controls={tab === "open" ? "simple-tabpanel-open" : undefined}
+          label={i18n.t("tickets.tabs.open.title")}
+          classes={{ root: classes.tab }}
+        />
+        <Tab
+          value="closed"
+          id="simple-tab-closed" aria-controls={tab === "closed" ? "simple-tabpanel-closed" : undefined}
+          label={i18n.t("tickets.tabs.closed.title")}
+          classes={{ root: classes.tab }}
+        />
+        <Tab
+          value="search"
+          id="simple-tab-search" aria-controls={tab === "search" ? "simple-tabpanel-search" : undefined}
+          label={<><Search size={16} strokeWidth={1.75} aria-hidden="true" />{i18n.t("tickets.tabs.search.title")}</>}
+          classes={{ root: classes.tab }}
+        />
+      </Tabs>
+      {tab === "search" && (
+        <div className={classes.searchWrapper}>
+          <Search size={16} strokeWidth={1.75} aria-hidden="true" className={classes.searchIcon} />
+          <InputBase
+            className={classes.searchInput}
+            inputRef={searchInputRef}
+            inputProps={{ "aria-label": i18n.t("tickets.search.placeholder") }}
+            placeholder={i18n.t("tickets.search.placeholder")}
+            type="search"
+            onChange={handleSearch}
+          />
+        </div>
+      )}
       <TabPanel value={tab} name="open" className={classes.ticketsWrapper}>
         <Tabs
+          className={`${classes.tabBar} ${classes.subTabs}`}
           value={tabOpen}
           onChange={handleChangeTabOpen}
           indicatorColor="primary"
           textColor="primary"
           variant="fullWidth"
+          aria-label={i18n.t("tickets.tabs.open.title")}
         >
           <Tab
+            className={classes.tab}
             label={
-              <Badge
-                className={classes.badge}
-                badgeContent={openCount}
-                color="primary"
-              >
+              <>
                 {i18n.t("ticketsList.assignedHeader")}
-              </Badge>
+                {openCount > 0 && <span className={classes.count}>{openCount}</span>}
+              </>
             }
             value={"open"}
           />
           <Tab
+            className={classes.tab}
             label={
-              <Badge
-                className={classes.badge}
-                badgeContent={pendingCount}
-                color="secondary"
-              >
+              <>
                 {i18n.t("ticketsList.pendingHeader")}
-              </Badge>
+                {pendingCount > 0 && <span className={classes.count}>{pendingCount}</span>}
+              </>
             }
             value={"pending"}
           />
         </Tabs>
-        <Paper className={classes.ticketsWrapper}>
+        <Paper square elevation={0} className={classes.ticketsWrapper}>
           <TicketsList
             status="open"
             showAll={showAllTickets}

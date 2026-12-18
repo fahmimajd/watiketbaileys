@@ -45,7 +45,7 @@ class User extends Model<User, Pick<User, "email" | "name" | "password"> &
   @Column
   tokenVersion: number;
 
-  @Default("admin")
+  @Default("user")
   @Column
   profile: string;
 

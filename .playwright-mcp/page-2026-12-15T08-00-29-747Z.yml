@@ -1,0 +1,26 @@
+- main [ref=e3]:
+  - region "Masuk" [ref=e4]:
+    - generic [ref=e7]:
+      - heading "Lawet Kebumen" [level=1] [ref=e8]
+      - paragraph [ref=e9]: Ruang komunikasi pelayanan masyarakat
+    - heading "Masuk" [level=2] [ref=e10]
+    - status [ref=e11]
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - generic:
+          - text: Email
+          - generic [aria-hidden]: "*"
+        - generic [ref=e14]:
+          - textbox "Email" [active] [ref=e15]
+          - group [aria-hidden]
+      - generic [ref=e16]:
+        - generic:
+          - text: Kata sandi
+          - generic [aria-hidden]: "*"
+        - generic [ref=e17]:
+          - textbox "Kata sandi" [ref=e18]
+          - button "Tampilkan kata sandi" [ref=e20] [cursor=pointer]
+          - group [aria-hidden]
+      - button "Masuk" [ref=e25] [cursor=pointer]
+      - link "Belum punya akun? Daftar" [ref=e27] [cursor=pointer]:
+        - /url: /signup

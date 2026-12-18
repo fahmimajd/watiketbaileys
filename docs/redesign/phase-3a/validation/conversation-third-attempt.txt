@@ -1,0 +1,10 @@
+file:///D:/app/watiket/frontend/parity/browser.mjs:18
+  throw new Error(`Timed out: ${label}`);
+        ^
+
+Error: Timed out: click main section[aria-label="Conversation"] header button Transfer
+    at until (file:///D:/app/watiket/frontend/parity/browser.mjs:18:9)
+    at async run (file:///D:/app/watiket/frontend/parity/conversation.mjs:411:9)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:494:43
+
+Node.js v24.13.0

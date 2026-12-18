@@ -1,98 +1,56 @@
-import { useContext, useState, useEffect, useReducer } from "react";
+import { useContext, useState, useEffect } from "react";
 import { subscribe } from "../../services/socket-io";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import toastError from "../../errors/toastError";
 
 import api from "../../services/api";
 
-const reducer = (state, action) => {
-	if (action.type === "LOAD_WHATSAPPS") {
-		const whatsApps = action.payload;
-
-		return [...whatsApps];
-	}
-
-	if (action.type === "UPDATE_WHATSAPPS") {
-		const whatsApp = action.payload;
-		const whatsAppIndex = state.findIndex(s => s.id === whatsApp.id);
-
-		if (whatsAppIndex !== -1) {
-			state[whatsAppIndex] = whatsApp;
-			return [...state];
-		} else {
-			return [whatsApp, ...state];
-		}
-	}
-
-	if (action.type === "UPDATE_SESSION") {
-		const whatsApp = action.payload;
-		const whatsAppIndex = state.findIndex(s => s.id === whatsApp.id);
-
-		if (whatsAppIndex !== -1) {
-			state[whatsAppIndex].status = whatsApp.status;
-			state[whatsAppIndex].updatedAt = whatsApp.updatedAt;
-			state[whatsAppIndex].qrcode = whatsApp.qrcode;
-			state[whatsAppIndex].retries = whatsApp.retries;
-			return [...state];
-		} else {
-			return [...state];
-		}
-	}
-
-	if (action.type === "DELETE_WHATSAPPS") {
-		const whatsAppId = action.payload;
-
-		const whatsAppIndex = state.findIndex(s => s.id === whatsAppId);
-		if (whatsAppIndex !== -1) {
-			state.splice(whatsAppIndex, 1);
-		}
-		return [...state];
-	}
-
-	if (action.type === "RESET") {
-		return [];
-	}
-};
+const mergeStatus = (row, { status, updatedAt, battery, plugged }) =>
+	({ ...row, status, updatedAt, battery, plugged });
 
 const useWhatsApps = () => {
 	const { isAuth } = useContext(AuthContext);
-	const [whatsApps, dispatch] = useReducer(reducer, []);
+	const [whatsApps, setWhatsApps] = useState([]);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
-		if (!isAuth) return;
+		if (!isAuth) {
+			setWhatsApps([]);
+			return;
+		}
+		let pending;
 		setLoading(true);
 		const fetchSession = async () => {
+			const updates = pending = new Map();
 			try {
 				const { data } = await api.get("/whatsapp/");
-				dispatch({ type: "LOAD_WHATSAPPS", payload: data });
+				if (updates !== pending) return;
+				setWhatsApps(updates.size ? data.map(row => updates.has(row.id) ? mergeStatus(row, updates.get(row.id)) : row) : data);
 				setLoading(false);
 			} catch (err) {
+				if (updates !== pending) return;
 				setLoading(false);
 				toastError(err);
+			} finally {
+				if (updates === pending) pending = undefined;
 			}
 		};
+		const unsubscribe = subscribe({
+			whatsapp: data => {
+				if (data.action === "refresh") fetchSession();
+			},
+			whatsappSession: ({ action, session }) => {
+				if (action !== "update") return;
+				pending?.set(session.id, session);
+				setWhatsApps(rows => rows.map(row => row.id === session.id ? mergeStatus(row, session) : row));
+			},
+		});
 		fetchSession();
+		return () => {
+			pending = undefined;
+			unsubscribe();
+		};
 	}, [isAuth]);
-
-	useEffect(() => {
-		const onWhatsapp = data => {
-			if (data.action === "update") {
-				dispatch({ type: "UPDATE_WHATSAPPS", payload: data.whatsapp });
-			}
-			if (data.action === "delete") {
-				dispatch({ type: "DELETE_WHATSAPPS", payload: data.whatsappId });
-			}
-		};
-
-		const onSession = data => {
-			if (data.action === "update") {
-				dispatch({ type: "UPDATE_SESSION", payload: data.session });
-			}
-		};
-
-		return subscribe({ whatsapp: onWhatsapp, whatsappSession: onSession });
-	}, []);
 
 	return { whatsApps, loading };
 };

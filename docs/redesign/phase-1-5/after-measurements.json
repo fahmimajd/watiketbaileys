@@ -1,0 +1,4855 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "role": "operator",
+  "language": "en-US",
+  "scale": 1,
+  "autoCloseHours": 0,
+  "captures": {
+    "desktop-unselected": {
+      "route": "/tickets",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        1080
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        1032
+      ],
+      "conversation": [
+        384,
+        48,
+        1536,
+        1032
+      ],
+      "header": null,
+      "transcript": null,
+      "inspector": null,
+      "input": null,
+      "draft": null,
+      "quote": false,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        9,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 834,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": null,
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1764,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1832,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1872,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": null,
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": null,
+        "input": null,
+        "message20": null,
+        "message19": null,
+        "time": null
+      }
+    },
+    "mobile-navigation": {
+      "route": "/tickets",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "rail": [
+        0,
+        44,
+        390,
+        44
+      ],
+      "inbox": [
+        0,
+        88,
+        390,
+        756
+      ],
+      "conversation": null,
+      "header": null,
+      "transcript": null,
+      "inspector": null,
+      "input": null,
+      "draft": null,
+      "quote": false,
+      "row": [
+        0,
+        286.5,
+        384,
+        88
+      ],
+      "rows": [
+        6,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 558,
+        "content": 3567,
+        "width": 384,
+        "contentWidth": 384,
+        "outlineWidth": 390,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": null,
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            238,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            306,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            346,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            0,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            130,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            260,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            12,
+            193,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            0,
+            238.5,
+            195,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            195,
+            238.5,
+            195,
+            40
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": null,
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": null,
+        "input": null,
+        "message20": null,
+        "message19": null,
+        "time": null
+      }
+    },
+    "desktop-light": {
+      "route": "/tickets/101",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        1080
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        1032
+      ],
+      "conversation": [
+        384,
+        48,
+        1536,
+        1032
+      ],
+      "header": [
+        384,
+        48,
+        1536,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        1536,
+        873
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        1043,
+        1295,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        9,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 834,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 531,
+        "height": 873,
+        "content": 1404,
+        "width": 1530,
+        "contentWidth": 1530,
+        "outlineWidth": 1536,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1764,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1832,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1872,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            1293.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1729.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1807.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1876,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            1043,
+            1295,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "desktop-dark": {
+      "route": "/tickets/101",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        1080
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        1032
+      ],
+      "conversation": [
+        384,
+        48,
+        1536,
+        1032
+      ],
+      "header": [
+        384,
+        48,
+        1536,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        1536,
+        873
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        1043,
+        1295,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        9,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 834,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(114, 122, 133)"
+      },
+      "messageScroll": {
+        "top": 531,
+        "height": 873,
+        "content": 1404,
+        "width": 1530,
+        "contentWidth": 1530,
+        "outlineWidth": 1536,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(114, 122, 133)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1780,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1832,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1872,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            1293.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1729.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1807.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1876,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            1043,
+            1295,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgb(32, 56, 49)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(150, 157, 168)",
+          "bg": "rgb(32, 56, 49)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(23, 43, 41)",
+          "bg": "rgb(61, 186, 152)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgb(17, 19, 21)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "laptop-light": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        768
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        720
+      ],
+      "conversation": [
+        384,
+        48,
+        982,
+        720
+      ],
+      "header": [
+        384,
+        48,
+        982,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        982,
+        561
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        731,
+        741,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        5,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 522,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 843,
+        "height": 561,
+        "content": 1404,
+        "width": 976,
+        "contentWidth": 976,
+        "outlineWidth": 982,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1210,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1278,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1318,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            739.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1175.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1253.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1322,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            731,
+            741,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "laptop-dark": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        768
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        720
+      ],
+      "conversation": [
+        384,
+        48,
+        982,
+        720
+      ],
+      "header": [
+        384,
+        48,
+        982,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        982,
+        561
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        731,
+        741,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        5,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 522,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(114, 122, 133)"
+      },
+      "messageScroll": {
+        "top": 843,
+        "height": 561,
+        "content": 1404,
+        "width": 976,
+        "contentWidth": 976,
+        "outlineWidth": 982,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(114, 122, 133)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1226,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1278,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1318,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            739.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1175.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1253.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1322,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            731,
+            741,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgb(32, 56, 49)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(150, 157, 168)",
+          "bg": "rgb(32, 56, 49)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(23, 43, 41)",
+          "bg": "rgb(61, 186, 152)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgb(17, 19, 21)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "laptop-navigation-hover": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        768
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        720
+      ],
+      "conversation": [
+        384,
+        48,
+        982,
+        720
+      ],
+      "header": [
+        384,
+        48,
+        982,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        982,
+        561
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        731,
+        741,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        5,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 522,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 843,
+        "height": 561,
+        "content": 1404,
+        "width": 976,
+        "contentWidth": 976,
+        "outlineWidth": 982,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1210,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1278,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1318,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            739.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1175.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1253.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1322,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            731,
+            741,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "laptop-inspector": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        768
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        720
+      ],
+      "conversation": [
+        384,
+        48,
+        982,
+        720
+      ],
+      "header": [
+        384,
+        48,
+        982,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        982,
+        561
+      ],
+      "inspector": [
+        1066,
+        48,
+        300,
+        720
+      ],
+      "input": [
+        569,
+        731,
+        741,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        5,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 522,
+        "content": 3567,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 843,
+        "height": 561,
+        "content": 1404,
+        "width": 976,
+        "contentWidth": 976,
+        "outlineWidth": 982,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1210,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1278,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1318,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Close contact details",
+          [
+            1322,
+            52,
+            36,
+            36
+          ]
+        ],
+        [
+          "Edit contact",
+          [
+            1083,
+            223,
+            107.4,
+            36.5
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "laptop-inspector-return-focus": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        768
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        720
+      ],
+      "conversation": [
+        384,
+        48,
+        982,
+        720
+      ],
+      "header": [
+        384,
+        48,
+        982,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        982,
+        561
+      ],
+      "inspector": null,
+      "input": [
+        569,
+        731,
+        741,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        -2698.5,
+        313,
+        88
+      ],
+      "rows": [
+        4,
+        2,
+        40
+      ],
+      "listScroll": {
+        "top": 2945,
+        "height": 522,
+        "content": 3750,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 843,
+        "height": 561,
+        "content": 1404,
+        "width": 976,
+        "contentWidth": 976,
+        "outlineWidth": 982,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1210,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1278,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1318,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            739.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1175.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1253.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1322,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            731,
+            741,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "tablet-inspector": {
+      "route": "/tickets/101",
+      "viewport": [
+        768,
+        900
+      ],
+      "document": [
+        768,
+        900
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        900
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        852
+      ],
+      "conversation": [
+        384,
+        48,
+        384,
+        852
+      ],
+      "header": [
+        384,
+        48,
+        384,
+        94
+      ],
+      "transcript": [
+        384,
+        142,
+        384,
+        653
+      ],
+      "inspector": [
+        468,
+        48,
+        300,
+        852
+      ],
+      "input": [
+        443,
+        863,
+        269,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        7,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 654,
+        "content": 3750,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 751,
+        "height": 653,
+        "content": 1404,
+        "width": 378,
+        "contentWidth": 378,
+        "outlineWidth": 384,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            612,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            680,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            720,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Close contact details",
+          [
+            724,
+            52,
+            36,
+            36
+          ]
+        ],
+        [
+          "Edit contact",
+          [
+            485,
+            223,
+            107.4,
+            36.5
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "desktop-inspector": {
+      "route": "/tickets/101",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        64,
+        1080
+      ],
+      "inbox": [
+        64,
+        48,
+        320,
+        1032
+      ],
+      "conversation": [
+        384,
+        48,
+        1536,
+        1032
+      ],
+      "header": [
+        384,
+        48,
+        1236,
+        54
+      ],
+      "transcript": [
+        384,
+        102,
+        1236,
+        873
+      ],
+      "inspector": [
+        1620,
+        48,
+        300,
+        1032
+      ],
+      "input": [
+        569,
+        1043,
+        995,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        64,
+        246.5,
+        313,
+        88
+      ],
+      "rows": [
+        9,
+        1,
+        41
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 834,
+        "content": 3656,
+        "width": 313,
+        "contentWidth": 313,
+        "outlineWidth": 319,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": {
+        "top": 531,
+        "height": 873,
+        "content": 1404,
+        "width": 1230,
+        "contentWidth": 1230,
+        "outlineWidth": 1236,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            1764,
+            11.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            1832,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            1872,
+            5.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            14,
+            8,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            14,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            14,
+            88,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            14,
+            128,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            14,
+            168,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            64,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            170.3,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            276.7,
+            96,
+            106.3,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            76,
+            153,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on41",
+          [
+            64,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            223.5,
+            198.5,
+            159.5,
+            40
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            392,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            432,
+            52,
+            993.8,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            1429.8,
+            58.5,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1507.2,
+            58.5,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            1576,
+            56.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            569,
+            1043,
+            995,
+            17
+          ]
+        ],
+        [
+          "Close contact details",
+          [
+            1876,
+            52,
+            36,
+            36
+          ]
+        ],
+        [
+          "Edit contact",
+          [
+            1637,
+            223,
+            107.4,
+            36.5
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "mobile-conversation": {
+      "route": "/tickets/101",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "rail": [
+        0,
+        44,
+        390,
+        44
+      ],
+      "inbox": null,
+      "conversation": [
+        0,
+        88,
+        390,
+        756
+      ],
+      "header": [
+        0,
+        88,
+        390,
+        94
+      ],
+      "transcript": [
+        0,
+        182,
+        390,
+        557
+      ],
+      "inspector": null,
+      "input": [
+        59,
+        807,
+        275,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": null,
+      "rows": [
+        0,
+        0,
+        0
+      ],
+      "listScroll": null,
+      "messageScroll": {
+        "top": 847,
+        "height": 557,
+        "content": 1404,
+        "width": 384,
+        "contentWidth": 384,
+        "outlineWidth": 390,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            238,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            306,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            346,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            8,
+            96.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            48,
+            92,
+            334,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            199.8,
+            143,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            277.2,
+            143,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            346,
+            141,
+            36,
+            36
+          ]
+        ],
+        [
+          "button",
+          [
+            7,
+            798,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            59,
+            807,
+            275,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": null,
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": null,
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "mobile-dark": {
+      "route": "/tickets/101",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "rail": [
+        0,
+        44,
+        390,
+        44
+      ],
+      "inbox": null,
+      "conversation": [
+        0,
+        88,
+        390,
+        756
+      ],
+      "header": [
+        0,
+        88,
+        390,
+        94
+      ],
+      "transcript": [
+        0,
+        182,
+        390,
+        557
+      ],
+      "inspector": null,
+      "input": [
+        59,
+        807,
+        275,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": null,
+      "rows": [
+        0,
+        0,
+        0
+      ],
+      "listScroll": null,
+      "messageScroll": {
+        "top": 847,
+        "height": 557,
+        "content": 1404,
+        "width": 384,
+        "contentWidth": 384,
+        "outlineWidth": 390,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(114, 122, 133)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            254,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            306,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            346,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            8,
+            96.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            48,
+            92,
+            334,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            199.8,
+            143,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            277.2,
+            143,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            346,
+            141,
+            36,
+            36
+          ]
+        ],
+        [
+          "button",
+          [
+            7,
+            798,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            59,
+            807,
+            275,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": null,
+        "selectedDate": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": null,
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(23, 43, 41)",
+          "bg": "rgb(61, 186, 152)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(237, 239, 242)",
+          "bg": "rgb(17, 19, 21)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "narrow-conversation": {
+      "route": "/tickets/101",
+      "viewport": [
+        320,
+        760
+      ],
+      "document": [
+        320,
+        760
+      ],
+      "rail": [
+        0,
+        44,
+        320,
+        44
+      ],
+      "inbox": null,
+      "conversation": [
+        0,
+        88,
+        320,
+        672
+      ],
+      "header": [
+        0,
+        88,
+        320,
+        94
+      ],
+      "transcript": [
+        0,
+        182,
+        320,
+        453
+      ],
+      "inspector": null,
+      "input": [
+        59,
+        723,
+        205,
+        17
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": null,
+      "rows": [
+        0,
+        0,
+        0
+      ],
+      "listScroll": null,
+      "messageScroll": {
+        "top": 999,
+        "height": 453,
+        "content": 1452,
+        "width": 314,
+        "contentWidth": 314,
+        "outlineWidth": 320,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            168,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            236,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            276,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Back to inbox",
+          [
+            8,
+            96.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contact details: Fixture Avery #101",
+          [
+            48,
+            92,
+            264,
+            45
+          ]
+        ],
+        [
+          "Return",
+          [
+            129.8,
+            143,
+            73.3,
+            32
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            207.2,
+            143,
+            64.8,
+            32
+          ]
+        ],
+        [
+          "Ticket options",
+          [
+            276,
+            141,
+            36,
+            36
+          ]
+        ],
+        [
+          "button",
+          [
+            7,
+            714,
+            36,
+            36
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            59,
+            723,
+            205,
+            17
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": null,
+        "selectedDate": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedPreview": null,
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(21, 125, 102)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "input": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(247, 248, 250)",
+          "size": "14px",
+          "weight": "400",
+          "line": "16.6264px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "mobile-inbox-focus": {
+      "route": "/tickets",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "rail": [
+        0,
+        44,
+        390,
+        44
+      ],
+      "inbox": [
+        0,
+        88,
+        390,
+        756
+      ],
+      "conversation": null,
+      "header": null,
+      "transcript": null,
+      "inspector": null,
+      "input": null,
+      "draft": null,
+      "quote": false,
+      "row": [
+        0,
+        286.5,
+        384,
+        88
+      ],
+      "rows": [
+        6,
+        1,
+        41
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 558,
+        "content": 3656,
+        "width": 384,
+        "contentWidth": 384,
+        "outlineWidth": 390,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": null,
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            238,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            306,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            346,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            0,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            130,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            260,
+            136,
+            130,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            12,
+            193,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on41",
+          [
+            0,
+            238.5,
+            195,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            195,
+            238.5,
+            195,
+            40
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": null,
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(232, 243, 239)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": null,
+        "input": null,
+        "message20": null,
+        "message19": null,
+        "time": null
+      }
+    },
+    "narrow-inbox": {
+      "route": "/tickets",
+      "viewport": [
+        320,
+        760
+      ],
+      "document": [
+        320,
+        760
+      ],
+      "rail": [
+        0,
+        44,
+        320,
+        44
+      ],
+      "inbox": [
+        0,
+        88,
+        320,
+        672
+      ],
+      "conversation": null,
+      "header": null,
+      "transcript": null,
+      "inspector": null,
+      "input": null,
+      "draft": null,
+      "quote": false,
+      "row": [
+        0,
+        286.5,
+        314,
+        88
+      ],
+      "rows": [
+        5,
+        1,
+        41
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 474,
+        "content": 3656,
+        "width": 314,
+        "contentWidth": 314,
+        "outlineWidth": 320,
+        "vertical": "auto",
+        "scrollbar": "6px",
+        "thumb": "rgb(130, 139, 153)"
+      },
+      "messageScroll": null,
+      "offscreen": [],
+      "target": [
+        [
+          "Dark mode",
+          [
+            168,
+            9.5,
+            72,
+            24
+          ]
+        ],
+        [
+          "Open Notifications",
+          [
+            236,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Account",
+          [
+            276,
+            3.5,
+            36,
+            36
+          ]
+        ],
+        [
+          "Dashboard",
+          [
+            4,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Connections",
+          [
+            42,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Tickets",
+          [
+            80,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Contacts",
+          [
+            118,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Quick Answers",
+          [
+            156,
+            48,
+            36,
+            36
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            0,
+            136,
+            106.7,
+            40
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            106.7,
+            136,
+            106.7,
+            40
+          ]
+        ],
+        [
+          "Search",
+          [
+            213.3,
+            136,
+            106.7,
+            40
+          ]
+        ],
+        [
+          "New",
+          [
+            12,
+            193,
+            64,
+            36.5
+          ]
+        ],
+        [
+          "Working on41",
+          [
+            0,
+            238.5,
+            160,
+            40
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            160,
+            238.5,
+            160,
+            40
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(24, 34, 48)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "600",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "selectedDate": null,
+        "selectedPreview": {
+          "fg": "rgb(98, 109, 128)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "activeNav": {
+          "fg": "rgb(61, 186, 152)",
+          "bg": "rgb(33, 65, 60)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        },
+        "resolve": null,
+        "input": null,
+        "message20": null,
+        "message19": null,
+        "time": null
+      }
+    }
+  },
+  "checks": {
+    "fonts": {
+      "row": [
+        {
+          "familyName": "Segoe UI Semibold",
+          "postScriptName": "SegoeUI-Semibold",
+          "isCustomFont": false,
+          "glyphCount": 13
+        }
+      ],
+      "heading": [
+        {
+          "familyName": "Segoe UI",
+          "postScriptName": "SegoeUI-Bold",
+          "isCustomFont": false,
+          "glyphCount": 9
+        }
+      ]
+    },
+    "scroll": {
+      "before": [
+        0,
+        843,
+        0
+      ],
+      "afterInbox": [
+        80,
+        843,
+        0
+      ],
+      "afterTranscript": [
+        80,
+        763,
+        0
+      ]
+    },
+    "rail": [
+      [
+        "Dashboard",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "Connections",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "Tickets",
+        "rgb(33, 65, 60)"
+      ],
+      [
+        "Contacts",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "Quick Answers",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "hover": {
+      "tooltip": "Connections",
+      "hover": "rgb(33, 65, 60)",
+      "active": "rgb(33, 65, 60)",
+      "activeStripe": "rgb(61, 186, 152)"
+    },
+    "navFocus": {
+      "label": "Tickets",
+      "tag": "A",
+      "visible": true,
+      "outline": [
+        "3px",
+        "solid",
+        "rgb(61, 186, 152)"
+      ],
+      "inThread": false,
+      "inRail": true
+    },
+    "inspectorClose": {
+      "label": "Close contact details",
+      "tag": "BUTTON",
+      "visible": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(21, 125, 102)"
+      ],
+      "inThread": false,
+      "inRail": false
+    },
+    "overlayShiftTab": {
+      "label": "237",
+      "tag": "DIV",
+      "visible": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(21, 125, 102)"
+      ],
+      "inThread": false,
+      "inRail": false
+    },
+    "overlayListTop": 2945,
+    "escapeFocus": {
+      "label": "Contact details: Fixture Avery #101",
+      "tag": "BUTTON",
+      "visible": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(21, 125, 102)"
+      ],
+      "inThread": true,
+      "inRail": false
+    },
+    "inlineShiftTab": {
+      "label": "sendMessage",
+      "tag": "SPAN",
+      "visible": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(21, 125, 102)"
+      ],
+      "inThread": true,
+      "inRail": false
+    },
+    "mobileComposerAX": [
+      {
+        "role": "button",
+        "name": "",
+        "focusable": true,
+        "hasPopup": "menu"
+      },
+      {
+        "role": "button",
+        "name": "sendMessage",
+        "focusable": true
+      },
+      {
+        "role": "textbox",
+        "name": "Type a message or press ''/'' to use the registered quick responses",
+        "focusable": true
+      }
+    ],
+    "composerRendered": {
+      "options": [
+        36,
+        36
+      ],
+      "send": [
+        36,
+        36
+      ]
+    },
+    "mobileBack": {
+      "label": "101",
+      "tag": "DIV",
+      "visible": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(21, 125, 102)"
+      ],
+      "inThread": false,
+      "inRail": false
+    },
+    "fixture": {
+      "unexpected": [],
+      "fault": [],
+      "errors": [],
+      "blocked": [
+        "http://edge.microsoft.com",
+        "CONNECT://edge.microsoft.com:443",
+        "CONNECT://www.bing.com:443",
+        "CONNECT://arc.msn.com:443",
+        "CONNECT://mss.office.com:443",
+        "CONNECT://substrate.office.com:443",
+        "CONNECT://prod.rewardsplatform.microsoft.com:443",
+        "CONNECT://turing-writingassistance.edge.microsoft.com:443"
+      ]
+    }
+  }
+}

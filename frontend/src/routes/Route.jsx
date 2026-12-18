@@ -4,7 +4,7 @@ import { Route as RouterRoute, Redirect } from "react-router-dom";
 import { AuthContext } from "../context/Auth/AuthContext";
 import BackdropLoading from "../components/BackdropLoading";
 
-const Route = ({ component: Component, isPrivate = false, ...rest }) => {
+const Route = ({ component: Component, isPrivate = false, loadingMessage, ...rest }) => {
   const { isAuth, loading } = useContext(AuthContext);
 
   return (
@@ -12,7 +12,7 @@ const Route = ({ component: Component, isPrivate = false, ...rest }) => {
       if (isAuth === isPrivate) {
         return (
           <>
-            {loading && <BackdropLoading />}
+            {loading && <BackdropLoading message={loadingMessage} />}
             <Component {...routeProps} />
           </>
         );

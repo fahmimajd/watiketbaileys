@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import toastError from "../../errors/toastError";
 
 import Typography from "@material-ui/core/Typography";
 
-import { Button, Divider, } from "@material-ui/core";
+import { Button, Divider } from "@material-ui/core";
+import { i18n } from "../../translate/i18n";
 
 const LocationPreview = ({ image, link, description }) => {
-    useEffect(() => {}, [image, link, description]);
 
     const handleLocation = async() => {
         try {
@@ -19,28 +19,28 @@ const LocationPreview = ({ image, link, description }) => {
     return (
 		<>
 			<div style={{
-				minWidth: "250px",
+				width: 250,
+				maxWidth: "100%",
 			}}>
-				<div>
-					<div style={{ float: "left" }}>
-						<img src={image} alt="" style={{ width: "100px" }} />
+				<div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 4 }}>
+					<div style={{ maxWidth: "100%" }}>
+						<img src={image} alt="" style={{ display: "block", width: 100, maxWidth: "100%", aspectRatio: "16 / 9", objectFit: "contain" }} />
 					</div>
 					{ description && (
-					<div style={{ display: "flex", flexWrap: "wrap" }}>
-						<Typography style={{ marginTop: "12px", marginLeft: "15px", marginRight: "15px", float: "left" }} variant="subtitle1" color="primary" gutterBottom>
+					<div style={{ flex: "1 1 120px", minWidth: 0 }}>
+						<Typography component="div" variant="subtitle1" color="primary" gutterBottom>
 							<div dangerouslySetInnerHTML={{ __html: description.replace('\\n', '<br />') }}></div>
 						</Typography>
 					</div>
 					)}
-					<div style={{ display: "block", content: "", clear: "both" }}></div>
-					<div>
+					<div style={{ flexBasis: "100%" }}>
 						<Divider />
 						<Button
 							fullWidth
 							color="primary"
 							onClick={handleLocation}
 							disabled={!link}
-						>Visualizar</Button>
+						>{i18n.t("messagesList.media.openLocation")}</Button>
 					</div>
 				</div>
 			</div>

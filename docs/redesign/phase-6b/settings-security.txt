@@ -1,0 +1,6 @@
+PASS: anonymous REST and socket denied; operator REST denied; private settings never emit
+PASS: administrator synchronization and persistence; operator reconnect and room joins do not change access
+AppError { message: 'ERR_NO_API_TOKEN_FOUND', statusCode: 404 }
+AppError { message: 'ERR_NO_API_TOKEN_FOUND', statusCode: 404 }
+AppError { message: 'ERR_NO_API_TOKEN_FOUND', statusCode: 404 }
+PASS: API token key scoped; logs contain no fixture values

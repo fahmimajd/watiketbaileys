@@ -20,16 +20,19 @@ import api from "../../services/api";
 import toastError from "../../errors/toastError";
 import ColorPicker from "../ColorPicker";
 import { IconButton, InputAdornment } from "@material-ui/core";
-import { Colorize } from "@material-ui/icons";
+import { Pipette } from "lucide-react";
+import { useManagementDialogStyles } from "../ManagementList/dialogStyles";
 
 const useStyles = makeStyles(theme => ({
 	root: {
 		display: "flex",
 		flexWrap: "wrap",
 	},
-	textField: {
-		marginRight: theme.spacing(1),
-		flex: 1,
+	fields: {
+		display: "grid",
+		gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+		gap: theme.spacing(2),
+		[`@media ${theme.workspace.compact}`]: { gridTemplateColumns: "1fr", gap: 0 },
 	},
 
 	btnWrapper: {
@@ -44,10 +47,6 @@ const useStyles = makeStyles(theme => ({
 		marginTop: -12,
 		marginLeft: -12,
 	},
-	formControl: {
-		margin: theme.spacing(1),
-		minWidth: 120,
-	},
 	colorAdorment: {
 		width: 20,
 		height: 20,
@@ -56,15 +55,16 @@ const useStyles = makeStyles(theme => ({
 
 const QueueSchema = Yup.object().shape({
 	name: Yup.string()
-		.min(2, "Too Short!")
-		.max(50, "Too Long!")
-		.required("Required"),
-	color: Yup.string().min(3, "Too Short!").max(9, "Too Long!").required(),
+		.min(2, () => i18n.t("validation.tooShort"))
+		.max(50, () => i18n.t("validation.tooLong"))
+		.required(() => i18n.t("validation.required")),
+	color: Yup.string().min(3, () => i18n.t("validation.tooShort")).max(9, () => i18n.t("validation.tooLong")).required(() => i18n.t("validation.colorRequired")),
 	greetingMessage: Yup.string(),
 });
 
 const QueueModal = ({ open, onClose, queueId }) => {
 	const classes = useStyles();
+	const dialog = useManagementDialogStyles();
 
 	const initialState = {
 		name: "",
@@ -110,7 +110,7 @@ const QueueModal = ({ open, onClose, queueId }) => {
 			} else {
 				await api.post("/queue", values);
 			}
-			toast.success("Queue saved successfully");
+			toast.success(i18n.t("queueModal.success"));
 			handleClose();
 		} catch (err) {
 			toastError(err);
@@ -119,8 +119,8 @@ const QueueModal = ({ open, onClose, queueId }) => {
 
 	return (
 		<div className={classes.root}>
-			<Dialog open={open} onClose={handleClose} scroll="paper">
-				<DialogTitle>
+			<Dialog open={open} onClose={handleClose} scroll="paper" fullWidth maxWidth="sm" classes={{ paper: dialog.paper }} aria-labelledby="queue-dialog-title">
+				<DialogTitle id="queue-dialog-title">
 					{queueId
 						? `${i18n.t("queueModal.title.edit")}`
 						: `${i18n.t("queueModal.title.add")}`}
@@ -137,8 +137,9 @@ const QueueModal = ({ open, onClose, queueId }) => {
 					}}
 				>
 					{({ touched, errors, isSubmitting, values }) => (
-						<Form>
+						<Form className={dialog.form}>
 							<DialogContent dividers>
+								<div className={classes.fields}>
 								<Field
 									as={TextField}
 									label={i18n.t("queueModal.form.name")}
@@ -148,7 +149,7 @@ const QueueModal = ({ open, onClose, queueId }) => {
 									helperText={touched.name && errors.name}
 									variant="outlined"
 									margin="dense"
-									className={classes.textField}
+									fullWidth
 								/>
 								<Field
 									as={TextField}
@@ -174,15 +175,18 @@ const QueueModal = ({ open, onClose, queueId }) => {
 											<IconButton
 												size="small"
 												color="default"
+												aria-label={i18n.t("queueModal.form.color")}
 												onClick={() => setColorPickerModalOpen(true)}
 											>
-												<Colorize />
+												<Pipette size={16} strokeWidth={1.75} aria-hidden="true" />
 											</IconButton>
 										),
 									}}
 									variant="outlined"
 									margin="dense"
+									fullWidth
 								/>
+								</div>
 								<ColorPicker
 									open={colorPickerModalOpen}
 									handleClose={() => setColorPickerModalOpen(false)}

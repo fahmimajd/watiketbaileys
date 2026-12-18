@@ -1,0 +1,24 @@
+pass: roles, keyboard sidebar, stable owners, geometry and 17 native PNGs
+15 original PNGs; inbox checks passed: <phase-6a-scratch>/candidate-1/evidence/inbox
+Conversation after: 19 native PNGs; operator and admin passed
+pass: composer after operator
+pass: composer after admin
+pass: rejected-quoted-draft
+pass: timeout-after-socket
+pass: success-one-in-flight
+pass: newer-quote-during-send
+pass: old-200-after-ticket-switch
+pass: old-400-after-ticket-switch
+pass: old-success-after-reopen-same-ticket
+pass: closed-ticket-metadata-pending
+pass: close-while-open-metadata-is-held
+pass: staged-attachment-after-close
+pass: rejected-attachment
+pass: timeout-attachment
+pass: voice-permission-after-switch
+pass: voice-permission-after-close
+pass: rejected-encoded-voice
+Scroll reliability: pass (19 cases; measurements.json and native PNG pairs)
+pass: Sign theme contrast and phone composer actions
+pass: auth after; 28 viewport cases, 12 redacted calls
+Exact baseline auth match: cases, attempts, session

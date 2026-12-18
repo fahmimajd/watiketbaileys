@@ -7,8 +7,9 @@ interface SerializedUser {
   name: string;
   email: string;
   profile: string;
-  queues: Queue[];
-  whatsapp: Whatsapp;
+  queues: Array<Pick<Queue, "id" | "name" | "color">>;
+  whatsapp: Pick<Whatsapp, "id" | "name"> | null;
+  whatsappId: number | null;
 }
 
 export const SerializeUser = (user: User): SerializedUser => {
@@ -17,7 +18,8 @@ export const SerializeUser = (user: User): SerializedUser => {
     name: user.name,
     email: user.email,
     profile: user.profile,
-    queues: user.queues,
-    whatsapp: user.whatsapp
+    queues: user.queues?.map(({ id, name, color }) => ({ id, name, color })) ?? [],
+    whatsapp: user.whatsapp ? { id: user.whatsapp.id, name: user.whatsapp.name } : null,
+    whatsappId: user.whatsappId ?? null
   };
 };

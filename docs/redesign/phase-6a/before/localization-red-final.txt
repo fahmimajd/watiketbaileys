@@ -1,0 +1,25 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   heading: 'Login',
++   lang: 'en'
+-   heading: 'Masuk',
+-   lang: 'id'
+  }
+
+    at login (file:///D:/app/watiket/frontend/parity/localization.mjs:14:10)
+    at async file:///D:/app/watiket/frontend/parity/localization.mjs:17:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { lang: 'en', heading: 'Login' },
+  expected: { lang: 'id', heading: 'Masuk' },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

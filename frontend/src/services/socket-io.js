@@ -22,19 +22,23 @@ export default function openSocket() {
   return socket;
 }
 
+export function getSocketToken() {
+  return socket?.auth?.token;
+}
+
 export function setSocketToken(token) {
   if (!token) {
     if (socket) {
       socket.disconnect();
-      socket.io.opts.query = {};
+      socket.auth = {};
     }
     return;
   }
 
   const connection = openSocket();
-  if (connection.io.opts.query?.token !== token) {
-    connection.io.opts.query = { token };
-    if (!connection.connected) connection.disconnect();
+  if (connection.auth?.token !== token) {
+    connection.auth = { token };
+    connection.disconnect();
   }
   if (!connection.active) connection.connect();
 }

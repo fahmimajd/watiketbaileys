@@ -2,30 +2,22 @@ import React, { useState, useEffect, useReducer } from "react";
 import { toast } from "react-toastify";
 import { subscribe } from "../../services/socket-io";
 
-import { makeStyles } from "@material-ui/core/styles";
-import Paper from "@material-ui/core/Paper";
 import Button from "@material-ui/core/Button";
-import Table from "@material-ui/core/Table";
 import TableBody from "@material-ui/core/TableBody";
 import TableCell from "@material-ui/core/TableCell";
 import TableHead from "@material-ui/core/TableHead";
 import TableRow from "@material-ui/core/TableRow";
 import IconButton from "@material-ui/core/IconButton";
-import SearchIcon from "@material-ui/icons/Search";
+import { Pencil, Search, Trash2 } from "lucide-react";
 import TextField from "@material-ui/core/TextField";
 import InputAdornment from "@material-ui/core/InputAdornment";
 
-import DeleteOutlineIcon from "@material-ui/icons/DeleteOutline";
-import EditIcon from "@material-ui/icons/Edit";
+import ManagementList, { ManagementListState } from "../../components/ManagementList";
 
 import MainContainer from "../../components/MainContainer";
-import MainHeader from "../../components/MainHeader";
-import MainHeaderButtonsWrapper from "../../components/MainHeaderButtonsWrapper";
-import Title from "../../components/Title";
 
 import api from "../../services/api";
 import { i18n } from "../../translate/i18n";
-import TableRowSkeleton from "../../components/TableRowSkeleton";
 import UserModal from "../../components/UserModal";
 import ConfirmationModal from "../../components/ConfirmationModal";
 import toastError from "../../errors/toastError";
@@ -74,19 +66,11 @@ const reducer = (state, action) => {
   }
 };
 
-const useStyles = makeStyles((theme) => ({
-  mainPaper: {
-    flex: 1,
-    padding: theme.spacing(1),
-    overflowY: "scroll",
-    ...theme.scrollbarStyles,
-  },
-}));
 
 const Users = () => {
-  const classes = useStyles();
 
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -103,6 +87,7 @@ const Users = () => {
 
   useEffect(() => {
     setLoading(true);
+    setLoadError(false);
     const delayDebounceFn = setTimeout(() => {
       const fetchUsers = async () => {
         try {
@@ -113,6 +98,9 @@ const Users = () => {
           setHasMore(data.hasMore);
           setLoading(false);
         } catch (err) {
+          setLoadError(true);
+          setLoading(false);
+          setHasMore(false);
           toastError(err);
         }
       };
@@ -196,21 +184,21 @@ const Users = () => {
       <UserModal
         open={userModalOpen}
         onClose={handleCloseUserModal}
-        aria-labelledby="form-dialog-title"
         userId={selectedUser && selectedUser.id}
       />
-      <MainHeader>
-        <Title>{i18n.t("users.title")}</Title>
-        <MainHeaderButtonsWrapper>
+      <ManagementList title={i18n.t("users.title")} loading={loading} onScroll={handleScroll} actions={<>
           <TextField
             placeholder={i18n.t("contacts.searchPlaceholder")}
             type="search"
             value={searchParam}
             onChange={handleSearch}
+            variant="outlined"
+            margin="dense"
+            inputProps={{ "aria-label": i18n.t("management.search") }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchIcon style={{ color: "gray" }} />
+                  <Search size={16} strokeWidth={1.75} aria-hidden="true" />
                 </InputAdornment>
               ),
             }}
@@ -222,14 +210,7 @@ const Users = () => {
           >
             {i18n.t("users.buttons.add")}
           </Button>
-        </MainHeaderButtonsWrapper>
-      </MainHeader>
-      <Paper
-        className={classes.mainPaper}
-        variant="outlined"
-        onScroll={handleScroll}
-      >
-        <Table size="small">
+      </>}>
           <TableHead>
             <TableRow>
               <TableCell align="center">{i18n.t("users.table.name")}</TableCell>
@@ -253,33 +234,38 @@ const Users = () => {
                 <TableRow key={user.id}>
                   <TableCell align="center">{user.name}</TableCell>
                   <TableCell align="center">{user.email}</TableCell>
-                  <TableCell align="center">{user.profile}</TableCell>
-                  <TableCell align="center">{user.whatsapp?.name}</TableCell>
+                  <TableCell align="center">
+                    {user.profile === "admin" || user.profile === "user"
+                      ? i18n.t(`roles.${user.profile}`).toLocaleLowerCase(i18n.resolvedLanguage)
+                      : user.profile}
+                  </TableCell>
+                  <TableCell align="center">{user.whatsapp?.name || "—"}</TableCell>
                   <TableCell align="center">
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.edit")}: ${user.name}`}
                       onClick={() => handleEditUser(user)}
                     >
-                      <EditIcon />
+                      <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
 
                     <IconButton
                       size="small"
+                      aria-label={`${i18n.t("management.delete")}: ${user.name}`}
                       onClick={(e) => {
                         setConfirmModalOpen(true);
                         setDeletingUser(user);
                       }}
                     >
-                      <DeleteOutlineIcon />
+                      <Trash2 size={16} strokeWidth={1.75} aria-hidden="true" />
                     </IconButton>
                   </TableCell>
                 </TableRow>
               ))}
-              {loading && <TableRowSkeleton columns={4} />}
+              <ManagementListState loading={loading} error={loadError} empty={!users.length} columns={5} />
             </>
           </TableBody>
-        </Table>
-      </Paper>
+      </ManagementList>
     </MainContainer>
   );
 };

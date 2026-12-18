@@ -1,0 +1,93 @@
+[
+  {
+    "file": "static/Connections-Cwb9lYIL.js",
+    "initial": false,
+    "raw": 30499,
+    "gzip": 10480,
+    "sha256": "6e4f8ad1b9e8ea690d346086adaa3b238ba553e1cde33679d6a2037bb2fa771c"
+  },
+  {
+    "file": "static/Contacts-DJL9Iqmo.js",
+    "initial": false,
+    "raw": 4781,
+    "gzip": 1890,
+    "sha256": "f21242f6c9fdeb1fdd75229ce488af1cb4609980e319e2289b2e3e1b3c24a003"
+  },
+  {
+    "file": "static/Dashboard-iXgmBLLL.js",
+    "initial": false,
+    "raw": 374010,
+    "gzip": 98191,
+    "sha256": "4c460e4180373df4d65bc812ee5ba4e9a3c534985f86a5c0d437578a1388c317"
+  },
+  {
+    "file": "static/ManagementList-Dsd9xt6V.js",
+    "initial": false,
+    "raw": 5265,
+    "gzip": 2110,
+    "sha256": "51cb312a36411c2a9544e115898e13341b4222876293a65c10d9837b0fe2c6cd"
+  },
+  {
+    "file": "static/Queues-YGt9ZYTR.js",
+    "initial": false,
+    "raw": 121047,
+    "gzip": 31789,
+    "sha256": "c09920fa6b9ed9dcccfb8eca62b2fdfeeef642de4d04a7491f468d96bbf33202"
+  },
+  {
+    "file": "static/QuickAnswers-BfcEvAUe.js",
+    "initial": false,
+    "raw": 6214,
+    "gzip": 2320,
+    "sha256": "d5ace3af2b822bf770502876badaff88ce3508880b2999065225c29bfda166cd"
+  },
+  {
+    "file": "static/Settings-0nYXg5yc.js",
+    "initial": false,
+    "raw": 2930,
+    "gzip": 1308,
+    "sha256": "f68c9cfb517489e1ad79e3a4636b27d82f14e29cf3272f26a0095c69eac2b727"
+  },
+  {
+    "file": "static/TableRow-CiY3Gste.js",
+    "initial": false,
+    "raw": 4368,
+    "gzip": 1659,
+    "sha256": "a49e07c2e29b02a336bb6dbc944edb557d610050cb5e754080a5b317c6c4fc23"
+  },
+  {
+    "file": "static/Users-D_r8viQ1.js",
+    "initial": false,
+    "raw": 3819,
+    "gzip": 1526,
+    "sha256": "ed5adc85af67a6a5c62c1c106dd55ba62a1a819228d68e6867b9b36fa6b3c977"
+  },
+  {
+    "file": "static/howler-BzJGXPkJ.js",
+    "initial": false,
+    "raw": 35912,
+    "gzip": 9522,
+    "sha256": "df506242abcfc0d6c6bdb4efe0ae18429220a3da02c58137e418c7da15a7f353"
+  },
+  {
+    "file": "static/index-D_YSJ3ck.js",
+    "initial": true,
+    "raw": 1752140,
+    "gzip": 441171,
+    "sha256": "cd7daa62cf61a42df63b3036c2ca342775eca9cd8cc3aa224bc264b6bdf6f802"
+  },
+  {
+    "file": "static/index-K4Ut7HWN.css",
+    "initial": true,
+    "raw": 14821,
+    "gzip": 3089,
+    "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+  },
+  {
+    "file": "static/isPlainObject-Gl9hdF0S.js",
+    "initial": false,
+    "raw": 1156,
+    "gzip": 584,
+    "sha256": "7a7dfb5a10fd87063e5c36aa7e28886abdeaa85beb1d5ec514a869dd564bd2c4"
+  }
+]

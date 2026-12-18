@@ -1,0 +1,10 @@
+{
+  "fixedNow": "2025-01-15T13:00:00.000Z",
+  "browserTimezone": "UTC",
+  "contracts": {},
+  "geometry": {},
+  "states": {},
+  "diagnostics": {},
+  "browser": "Edg/158.0.4370.45",
+  "failure": "Timed out: one metrics request and four ticket queries (operator)"
+}

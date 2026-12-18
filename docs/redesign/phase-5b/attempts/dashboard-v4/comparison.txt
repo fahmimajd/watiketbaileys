@@ -1,0 +1,7 @@
+FAIL strict supplemental surrounding REST order (admin-zoom)
+before: /auth/login → /whatsapp → /whatsapp → /users/22 → /tickets → /tickets → /tickets
+after:  /auth/login → /whatsapp → /users/22 → /whatsapp → /tickets → /tickets → /tickets
+FAIL strict supplemental surrounding REST order (held-error)
+before: /auth/login → /whatsapp → /users/21 → /whatsapp → /tickets → /tickets → /tickets
+after:  /auth/login → /whatsapp → /whatsapp → /users/21 → /tickets → /tickets → /tickets
+PASS supplemental dashboard-specific ordered HTTP, Socket.IO, stable values, geometry and keyboard access to final column: {"table":true,"tag":"DIV","name":"dashboard-operators-title","visible":true,"color":"rgb(20, 107, 83)","width":"2px","background":"rgb(255, 255, 255)","reduced":true,"contrast":6.446208047355174,"keyboardScroll":7,"end":{"scrollLeft":361,"max":361,"lastColumnVisible":true}}

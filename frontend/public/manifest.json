@@ -1,6 +1,6 @@
 {
-	"short_name": "WhaTicket",
-	"name": "WhaTicket",
+	"short_name": "Lawet",
+	"name": "Lawet Kebumen",
 	"icons": [
 		{
 			"src": "favicon.ico",
@@ -15,6 +15,6 @@
 	],
 	"start_url": ".",
 	"display": "standalone",
-	"theme_color": "#000000",
-	"background_color": "#ffffff"
+	"theme_color": "#F1F2F3",
+	"background_color": "#F6F7F8"
 }

@@ -1,0 +1,6 @@
+{
+  "run": 1,
+  "error": "Runtime.evaluate: Object reference chain is too long",
+  "unexpected": [],
+  "browserErrors": []
+}

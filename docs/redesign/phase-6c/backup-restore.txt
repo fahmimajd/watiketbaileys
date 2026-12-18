@@ -1,0 +1,1 @@
+PASS: logical dump restored into separate schema; 13 table checksums match (3 nonempty)

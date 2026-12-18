@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getIO } from "../libs/socket";
+import { publishTicketEvent, publishTicketUpdate } from "../libs/socket";
 
 import CreateTicketService from "../services/TicketServices/CreateTicketService";
 import DeleteTicketService from "../services/TicketServices/DeleteTicketService";
@@ -8,7 +8,11 @@ import ShowTicketService from "../services/TicketServices/ShowTicketService";
 import UpdateTicketService from "../services/TicketServices/UpdateTicketService";
 import SendWhatsAppMessage from "../services/WbotServices/SendWhatsAppMessage";
 import ShowWhatsAppService from "../services/WhatsappService/ShowWhatsAppService";
-import formatBody from "../helpers/Mustache";
+import { canReadTicket, loadTicketActor } from "../services/TicketServices/TicketAccess";
+import AppError from "../errors/AppError";
+import Ticket from "../models/Ticket";
+import { randomDelay, waitForRateLimitSlot } from "../helpers/antiBan";
+import { logger } from "../utils/logger";
 
 type IndexQuery = {
   searchParam: string;
@@ -42,8 +46,16 @@ export const index = async (req: Request, res: Response): Promise<Response> => {
 
   let queueIds: number[] = [];
 
-  if (queueIdsStringified) {
-    queueIds = JSON.parse(queueIdsStringified);
+  if (queueIdsStringified !== undefined) {
+    try {
+      const parsed = JSON.parse(queueIdsStringified);
+      if (!Array.isArray(parsed) || !parsed.every(id => Number.isSafeInteger(id) && id > 0)) {
+        throw new Error();
+      }
+      queueIds = parsed;
+    } catch {
+      throw new AppError("ERR_INVALID_QUEUE_IDS", 400);
+    }
   }
 
   const { tickets, count, hasMore } = await ListTicketsService({
@@ -61,15 +73,10 @@ export const index = async (req: Request, res: Response): Promise<Response> => {
 };
 
 export const store = async (req: Request, res: Response): Promise<Response> => {
-  const { contactId, status, userId }: TicketData = req.body;
+  const { contactId, status, userId, queueId }: TicketData = req.body;
+  const { ticket, previous } = await CreateTicketService({ contactId, status, userId, queueId, actorId: req.user.id });
 
-  const ticket = await CreateTicketService({ contactId, status, userId });
-
-  const io = getIO();
-  io.to(ticket.status).emit("ticket", {
-    action: "update",
-    ticket
-  }, [ticket.status]);
+  await publishTicketUpdate(ticket, previous);
 
   return res.status(200).json(ticket);
 };
@@ -77,9 +84,9 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
 export const show = async (req: Request, res: Response): Promise<Response> => {
   const { ticketId } = req.params;
 
-  const contact = await ShowTicketService(ticketId);
+  const ticket = await ShowTicketService(ticketId, await loadTicketActor(req.user.id));
 
-  return res.status(200).json(contact);
+  return res.status(200).json(ticket);
 };
 
 export const update = async (
@@ -88,26 +95,29 @@ export const update = async (
 ): Promise<Response> => {
   const { ticketId } = req.params;
   const ticketData: TicketData = req.body;
+  const { ticket, closed } = await UpdateTicketService({ ticketData, ticketId, actorId: req.user.id });
 
-  const { ticket } = await UpdateTicketService({
-    ticketData,
-    ticketId
-  });
-
-  if (ticket.status === "closed") {
-    const whatsapp = await ShowWhatsAppService(ticket.whatsappId);
-
-    const { farewellMessage } = whatsapp;
-
-    if (farewellMessage) {
-      await SendWhatsAppMessage({
-        body: formatBody(farewellMessage, ticket.contact),
-        ticket
-      });
+  if (closed && ticket.whatsappId) {
+    try {
+      const { farewellMessage } = await ShowWhatsAppService(ticket.whatsappId);
+      if (farewellMessage) {
+        await waitForRateLimitSlot();
+        await randomDelay();
+        await Ticket.sequelize!.transaction(async transaction => {
+          const current = await Ticket.findByPk(ticket.id, { transaction, lock: transaction.LOCK.UPDATE });
+          if (current?.status !== "closed" || current.updatedAt.getTime() !== ticket.updatedAt.getTime() ||
+              current.whatsappId !== ticket.whatsappId) return;
+          await SendWhatsAppMessage({ body: farewellMessage, ticket, transaction });
+        });
+      }
+    } catch (err) {
+      logger.error({ err, ticketId }, "Farewell could not be sent after ticket closed");
     }
   }
 
-  return res.status(200).json(ticket);
+  const current = await Ticket.findByPk(ticket.id, { attributes: ["status", "userId", "queueId"] });
+  const reader = await loadTicketActor(req.user.id);
+  return res.status(200).json(current && canReadTicket(reader, current) && canReadTicket(reader, ticket) ? ticket : { id: ticket.id });
 };
 
 export const remove = async (
@@ -115,15 +125,9 @@ export const remove = async (
   res: Response
 ): Promise<Response> => {
   const { ticketId } = req.params;
+  const ticket = await DeleteTicketService(ticketId, req.user.id);
 
-  const ticket = await DeleteTicketService(ticketId);
-
-  const io = getIO();
-  const rooms = [ticket.status, ticketId, "notification"];
-  io.to(rooms).emit("ticket", {
-    action: "delete",
-    ticketId: +ticketId
-  }, rooms);
+  await publishTicketEvent(ticket.id, "ticket", { action: "delete", ticketId: ticket.id }, [], ticket);
 
   return res.status(200).json({ message: "ticket deleted" });
 };

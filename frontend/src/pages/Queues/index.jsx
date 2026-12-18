@@ -6,40 +6,35 @@ import {
   Button,
   IconButton,
   makeStyles,
-  Paper,
-  Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
-  Typography,
 } from "@material-ui/core";
 
 import MainContainer from "../../components/MainContainer";
-import MainHeader from "../../components/MainHeader";
-import MainHeaderButtonsWrapper from "../../components/MainHeaderButtonsWrapper";
-import TableRowSkeleton from "../../components/TableRowSkeleton";
-import Title from "../../components/Title";
+import ManagementList, { ManagementListState } from "../../components/ManagementList";
 import { i18n } from "../../translate/i18n";
 import toastError from "../../errors/toastError";
 import api from "../../services/api";
-import { DeleteOutline, Edit } from "@material-ui/icons";
+import { Pencil, Trash2 } from "lucide-react";
 import QueueModal from "../../components/QueueModal";
 import { toast } from "react-toastify";
 import ConfirmationModal from "../../components/ConfirmationModal";
 
-const useStyles = makeStyles((theme) => ({
-  mainPaper: {
-    flex: 1,
-    padding: theme.spacing(1),
-    overflowY: "scroll",
-    ...theme.scrollbarStyles,
-  },
-  customTableCell: {
+const useStyles = makeStyles(theme => ({
+  color: {
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
+    gap: theme.spacing(2),
+    whiteSpace: "nowrap",
   },
+  swatch: {
+    width: 16,
+    height: 16,
+    border: `1px solid ${theme.workspace.controlBorder}`,
+  },
+  greeting: { minWidth: 0, whiteSpace: "pre-wrap" },
 }));
 
 const reducer = (state, action) => {
@@ -89,7 +84,8 @@ const Queues = () => {
   const classes = useStyles();
 
   const [queues, dispatch] = useReducer(reducer, []);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const [queueModalOpen, setQueueModalOpen] = useState(false);
   const [selectedQueue, setSelectedQueue] = useState(null);
@@ -104,6 +100,7 @@ const Queues = () => {
 
         setLoading(false);
       } catch (err) {
+        setLoadError(true);
         toastError(err);
         setLoading(false);
       }
@@ -147,7 +144,7 @@ const Queues = () => {
   const handleDeleteQueue = async (queueId) => {
     try {
       await api.delete(`/queue/${queueId}`);
-      toast.success(i18n.t("Queue deleted successfully!"));
+      toast.success(i18n.t("queues.toasts.deleted"));
     } catch (err) {
       toastError(err);
     }
@@ -174,89 +171,49 @@ const Queues = () => {
         onClose={handleCloseQueueModal}
         queueId={selectedQueue?.id}
       />
-      <MainHeader>
-        <Title>{i18n.t("queues.title")}</Title>
-        <MainHeaderButtonsWrapper>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={handleOpenQueueModal}
-          >
+      <ManagementList
+        title={i18n.t("queues.title")}
+        loading={loading}
+        actions={
+          <Button variant="contained" color="primary" onClick={handleOpenQueueModal}>
             {i18n.t("queues.buttons.add")}
           </Button>
-        </MainHeaderButtonsWrapper>
-      </MainHeader>
-      <Paper className={classes.mainPaper} variant="outlined">
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell align="center">
-                {i18n.t("queues.table.name")}
+        }
+      >
+        <TableHead>
+          <TableRow>
+            {["name", "color", "greeting", "actions"].map(column => (
+              <TableCell key={column}>{i18n.t(`queues.table.${column}`)}</TableCell>
+            ))}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {queues.map(queue => (
+            <TableRow key={queue.id}>
+              <TableCell>{queue.name}</TableCell>
+              <TableCell>
+                {queue.color ? <span className={classes.color}>
+                  <span className={classes.swatch} style={{ backgroundColor: queue.color }} aria-hidden="true" />
+                  {queue.color}
+                </span> : "–"}
               </TableCell>
-              <TableCell align="center">
-                {i18n.t("queues.table.color")}
-              </TableCell>
-              <TableCell align="center">
-                {i18n.t("queues.table.greeting")}
-              </TableCell>
-              <TableCell align="center">
-                {i18n.t("queues.table.actions")}
+              <TableCell className={classes.greeting}>{queue.greetingMessage || "–"}</TableCell>
+              <TableCell>
+                <IconButton size="small" aria-label={`${i18n.t("management.edit")} ${queue.name}`} onClick={() => handleEditQueue(queue)}>
+                  <Pencil size={16} strokeWidth={1.75} aria-hidden="true" />
+                </IconButton>
+                <IconButton size="small" aria-label={`${i18n.t("management.delete")} ${queue.name}`} onClick={() => {
+                  setSelectedQueue(queue);
+                  setConfirmModalOpen(true);
+                }}>
+                  <Trash2 size={16} strokeWidth={1.75} aria-hidden="true" />
+                </IconButton>
               </TableCell>
             </TableRow>
-          </TableHead>
-          <TableBody>
-            <>
-              {queues.map((queue) => (
-                <TableRow key={queue.id}>
-                  <TableCell align="center">{queue.name}</TableCell>
-                  <TableCell align="center">
-                    <div className={classes.customTableCell}>
-                      <span
-                        style={{
-                          backgroundColor: queue.color,
-                          width: 60,
-                          height: 20,
-                          alignSelf: "center",
-                        }}
-                      />
-                    </div>
-                  </TableCell>
-                  <TableCell align="center">
-                    <div className={classes.customTableCell}>
-                      <Typography
-                        style={{ width: 300, align: "center" }}
-                        noWrap
-                        variant="body2"
-                      >
-                        {queue.greetingMessage}
-                      </Typography>
-                    </div>
-                  </TableCell>
-                  <TableCell align="center">
-                    <IconButton
-                      size="small"
-                      onClick={() => handleEditQueue(queue)}
-                    >
-                      <Edit />
-                    </IconButton>
-
-                    <IconButton
-                      size="small"
-                      onClick={() => {
-                        setSelectedQueue(queue);
-                        setConfirmModalOpen(true);
-                      }}
-                    >
-                      <DeleteOutline />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-              {loading && <TableRowSkeleton columns={4} />}
-            </>
-          </TableBody>
-        </Table>
-      </Paper>
+          ))}
+          <ManagementListState loading={loading} error={loadError} empty={!queues.length} columns={4} />
+        </TableBody>
+      </ManagementList>
     </MainContainer>
   );
 };

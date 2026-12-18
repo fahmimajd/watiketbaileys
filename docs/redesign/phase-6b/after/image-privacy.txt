@@ -1,0 +1,8 @@
+mobile-toast/signup-error-320-short.png: private pattern not found
+mobile-toast/send-bottom-390-dark.png: private pattern not found
+mobile-toast/send-history-390-dark.png: private pattern not found
+mobile-toast/transfer-error-390-dark.png: private pattern not found
+management/contacts-zoom200-light.png: private pattern not found
+management/connections-1366-light.png: private pattern not found
+management/settings-390-dark.png: private pattern not found
+visual/menu-320-light-open-ticket-settled.png: private pattern not found

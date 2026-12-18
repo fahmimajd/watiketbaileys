@@ -1,0 +1,64 @@
+- generic [ref=e2]:
+  - generic [ref=e26]:
+    - generic [ref=e28]:
+      - button [ref=e30] [cursor=pointer]
+      - separator [ref=e34]
+      - list [ref=e35]:
+        - generic [ref=e36]:
+          - listitem [ref=e37]:
+            - button "Dashboard" [ref=e259] [cursor=pointer]
+          - listitem [ref=e44]:
+            - button "0 Connections" [ref=e260] [cursor=pointer]:
+              - generic [ref=e46]: "0"
+              - generic [ref=e50]: Connections
+          - listitem [ref=e52]:
+            - button "Tickets" [ref=e261] [cursor=pointer]
+          - listitem [ref=e59]:
+            - button "Contacts" [ref=e262] [cursor=pointer]
+          - listitem [ref=e66]:
+            - button "Quick Answers" [ref=e263] [cursor=pointer]
+          - separator [ref=e73]
+          - listitem [ref=e74]: Administration
+          - listitem [ref=e75]:
+            - button "Users" [ref=e264] [cursor=pointer]
+          - listitem [ref=e82]:
+            - button "Queues" [ref=e265] [cursor=pointer]
+          - listitem [ref=e89]:
+            - button "Settings" [ref=e266] [cursor=pointer]
+      - separator [ref=e96]
+    - banner [ref=e97]:
+      - generic [ref=e98]:
+        - heading "WhaTicket" [level=1] [ref=e267]
+        - checkbox [ref=e106] [cursor=pointer]
+        - button "Open Notifications" [ref=e268] [cursor=pointer]:
+          - generic [ref=e110]: "0"
+        - button "account of current user" [ref=e269] [cursor=pointer]
+    - main [ref=e119]:
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - heading "Connections" [level=5] [ref=e270]
+          - button "Add WhatsApp" [active] [ref=e271] [cursor=pointer]
+        - table [ref=e194]:
+          - rowgroup [ref=e195]:
+            - row [ref=e272]:
+              - columnheader "Name" [ref=e273]
+              - columnheader "Status" [ref=e274]
+              - columnheader "Session" [ref=e275]
+              - columnheader "Last Update" [ref=e276]
+              - columnheader "Default" [ref=e277]
+              - columnheader "Actions" [ref=e278]
+          - rowgroup [ref=e279]:
+            - row [ref=e280]:
+              - cell "Tes Baileys 7" [ref=e281]
+              - cell [ref=e282]:
+                - progressbar [ref=e284]
+              - cell "Connectiing" [ref=e287]:
+                - button "Connectiing" [disabled]
+              - cell "02/12/26 15:20" [ref=e288]
+              - cell [ref=e289]
+              - cell [ref=e293]:
+                - button [ref=e294] [cursor=pointer]
+                - button [ref=e298] [cursor=pointer]
+  - generic [ref=e303] [cursor=pointer]:
+    - alert [ref=e304]: WhatsApp saved successfully.
+    - button "close" [ref=e305]

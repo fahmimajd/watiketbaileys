@@ -1,0 +1,142 @@
+{
+  "fixedNow": "2025-01-15T13:00:00.000Z",
+  "browserTimezone": "UTC",
+  "contracts": {},
+  "geometry": {},
+  "states": {},
+  "diagnostics": {
+    "operator": {
+      "arrivals": [
+        "operators"
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/dashboard/metrics",
+          "query": {},
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "rest": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/21",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "open",
+            "showAll": "false",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "pageNumber": "1",
+            "status": "pending",
+            "queueIds": "[11]"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ],
+      "socket": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ],
+      "unexpected": [],
+      "faults": [],
+      "console": [
+        [
+          "warning: Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md",
+          1
+        ],
+        [
+          "warning: Error\n    at K4 (<app>/static/index-CRtr0Yka.js:39:16322)\n    at Q4 (<app>/static/index-CRtr0Yka.js:39:16800)\n    at _6 (<app>/static/index-CRtr0Yka.js:39:39333)\n    at v6 (<app>/static/index-CRtr0Yka.js:39:40565)\n    at wue (<app>/static/index-CRtr0Yka.js:111",
+          1
+        ],
+        [
+          "error: ",
+          1
+        ]
+      ]
+    }
+  },
+  "browser": "Edg/158.0.4370.45",
+  "failure": "Timed out: one metrics request and four ticket queries (operator)"
+}

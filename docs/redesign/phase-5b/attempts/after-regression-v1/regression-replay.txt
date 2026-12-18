@@ -1,0 +1,1798 @@
+pass: network isolation
+pass: protected route and operator login fallback
+pass: deep link refresh and initial transcript
+pass: layout-only thread resize, theme, inspector and screenshot matrix
+pass: older transcript and failed then successful send
+pass: current and off-thread incoming, outgoing suppression and read cleanup
+pass: open, pending and resolved tabs; ticket switching and cleanup
+pass: staged attachment, rapid switches and ticket lifecycle
+pass: ticket list pagination
+pass: operator queue filter, REST 403 retry, reconnect and logout
+pass: phone back restores ticket row focus
+pass: admin permissions, queue management and failed session refresh
+17 PNGs; 12/12 scenarios; C:\Users\DUKCAPIL\AppData\Local\Temp\lawet-phase-5b.RpqpHH\after\parity\browser-parity.json
+9 captures; 14 checks passed; 0 failed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      name: 'network isolation',
+      rest: {
+        mutations: [],
+...
+          },
+-         {
+-           authorization: 'synthetic-bearer',
+-           method: 'POST',
+-           path: '/messages/101/read',
+-           query: {},
+-           status: 200
+-         }
+        ]
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"2"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":null},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":{"id":"101-19"}},"authorization":"synthetic-bearer","status":400}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+-       '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [],
+        emissions: [
+          {
+...
+            authorization: 'synthetic-bearer',
++           method: 'POST',
++           path: '/messages/101/read',
++           query: {},
++           status: 200
++         },
++         {
++           authorization: 'synthetic-bearer',
+            method: 'GET',
+            path: '/messages/102',
+            query: {
+              pageNumber: '1'
+            },
+...
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
++       '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+
+    at file:///D:/app/watiket/frontend/parity/compare-phase2.mjs:109:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      name: 'network isolation',
+      rest: { mutations: [], pagination: [], transcript: [], retry: [] },
+      restMultiset: [],
+      socket: { connections: [], emissions: [] }
+    },
+    {
+      name: 'protected route and operator login fallback',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object], [Object], [Object], [Object] ] ],
+        emissions: []
+      }
+    },
+    {
+      name: 'deep link refresh and initial transcript',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object], [Object], [Object], [Object], [Object] ] ],
+        emissions: []
+      }
+    },
+    {
+      name: 'layout-only thread resize, theme, inspector and screenshot matrix',
+      rest: { mutations: [], pagination: [], transcript: [], retry: [] },
+      restMultiset: [],
+      socket: { connections: [], emissions: [] }
+    },
+    {
+      name: 'older transcript and failed then successful send',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 400
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 400
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"2"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":null},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":{"id":"101-19"}},"authorization":"synthetic-bearer","status":400}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [],
+        emissions: [
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: true,
+            read: true,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'current and off-thread incoming, outgoing suppression and read cleanup',
+      rest: {
+        mutations: [],
+        pagination: [],
+        transcript: [
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object] ], [ [Object], [Object] ] ],
+        emissions: [
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 101,
+            targets: [Array]
+          },
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 101,
+            targets: [Array]
+          },
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 102,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 102,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'open, pending and resolved tabs; ticket switching and cleanup',
+      rest: {
+        mutations: [],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/104',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/104/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/54","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/104","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"closed","showAll":"true","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/104","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/104/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'staged attachment, rapid switches and ticket lifecycle',
+      rest: {
+        mutations: [
+          {
+            method: 'PUT',
+            path: '/tickets/102',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'PUT',
+            path: '/tickets/102',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"closed","showAll":"true","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"PUT","path":"/tickets/102","query":{},"body":{"status":"closed","userId":21},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"PUT","path":"/tickets/102","query":{},"body":{"status":"open","userId":21},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: [
+          {
+            event: 'ticket',
+            action: 'delete',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'update',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'delete',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'update',
+            ticketId: 102,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'ticket list pagination',
+      rest: {
+        mutations: [],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"2","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'operator queue filter, REST 403 retry, reconnect and logout',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 403
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"DELETE","path":"/auth/logout","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[]"},"authorization":"synthetic-bearer","status":403}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          [
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'phone back restores ticket row focus',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"DELETE","path":"/auth/logout","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [ [Object], [Object], [Object], [Object], [Object] ],
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ],
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'admin permissions, queue management and failed session refresh',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 401
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 401
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"true","queueIds":"[11,12]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11,12]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/22","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":401}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    }
+  ],
+  expected: [
+    {
+      name: 'network isolation',
+      rest: { mutations: [], pagination: [], transcript: [], retry: [] },
+      restMultiset: [],
+      socket: { connections: [], emissions: [] }
+    },
+    {
+      name: 'protected route and operator login fallback',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object], [Object], [Object], [Object] ] ],
+        emissions: []
+      }
+    },
+    {
+      name: 'deep link refresh and initial transcript',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object], [Object], [Object], [Object], [Object] ] ],
+        emissions: []
+      }
+    },
+    {
+      name: 'layout-only thread resize, theme, inspector and screenshot matrix',
+      rest: { mutations: [], pagination: [], transcript: [], retry: [] },
+      restMultiset: [],
+      socket: { connections: [], emissions: [] }
+    },
+    {
+      name: 'older transcript and failed then successful send',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 400
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 400
+          },
+          {
+            method: 'POST',
+            path: '/messages/101',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"2"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":null},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101","query":{},"body":{"read":1,"fromMe":true,"mediaUrl":"","body":"[redacted]","quotedMsg":{"id":"101-19"}},"authorization":"synthetic-bearer","status":400}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [],
+        emissions: [
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: true,
+            read: true,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'current and off-thread incoming, outgoing suppression and read cleanup',
+      rest: {
+        mutations: [],
+        pagination: [],
+        transcript: [
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [ [ [Object] ], [ [Object], [Object] ] ],
+        emissions: [
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 101,
+            targets: [Array]
+          },
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 101,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 101,
+            targets: [Array]
+          },
+          {
+            event: 'appMessage',
+            action: 'create',
+            ticketId: 102,
+            fromMe: false,
+            read: false,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'updateUnread',
+            ticketId: 102,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'open, pending and resolved tabs; ticket switching and cleanup',
+      rest: {
+        mutations: [],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/104',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/104/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/54","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/104","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"closed","showAll":"true","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/104","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/104/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'staged attachment, rapid switches and ticket lifecycle',
+      rest: {
+        mutations: [
+          {
+            method: 'PUT',
+            path: '/tickets/102',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'PUT',
+            path: '/tickets/102',
+            query: {},
+            body: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/messages/102',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/102/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/52","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/102","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"closed","showAll":"true","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/102","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/102/read","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"PUT","path":"/tickets/102","query":{},"body":{"status":"closed","userId":21},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"PUT","path":"/tickets/102","query":{},"body":{"status":"open","userId":21},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: [
+          {
+            event: 'ticket',
+            action: 'delete',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'update',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'delete',
+            ticketId: 102,
+            targets: [Array]
+          },
+          {
+            event: 'ticket',
+            action: 'update',
+            ticketId: 102,
+            targets: [Array]
+          }
+        ]
+      }
+    },
+    {
+      name: 'ticket list pagination',
+      rest: {
+        mutations: [],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: []
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"2","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'operator queue filter, REST 403 retry, reconnect and logout',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 403
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"DELETE","path":"/auth/logout","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[]"},"authorization":"synthetic-bearer","status":403}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          [
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'phone back restores ticket row focus',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [
+          {
+            method: 'GET',
+            path: '/messages/101',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/messages/101/read',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          },
+          {
+            method: 'DELETE',
+            path: '/auth/logout',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"DELETE","path":"/auth/logout","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/contacts/51","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/messages/101","query":{"pageNumber":"1"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"false","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets/101","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/21","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/messages/101/read","query":{},"authorization":"synthetic-bearer","status":200}'
+      ],
+      socket: {
+        connections: [
+          [ [Object], [Object], [Object], [Object], [Object] ],
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object]
+          ],
+          [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ]
+        ],
+        emissions: []
+      }
+    },
+    {
+      name: 'admin permissions, queue management and failed session refresh',
+      rest: {
+        mutations: [
+          {
+            method: 'POST',
+            path: '/auth/login',
+            query: {},
+            body: [Object],
+            authorization: 'none',
+            status: 200
+          },
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 401
+          }
+        ],
+        pagination: [
+          {
+            method: 'GET',
+            path: '/tickets',
+            query: [Object],
+            authorization: 'synthetic-bearer',
+            status: 200
+          }
+        ],
+        transcript: [],
+        retry: [
+          {
+            method: 'POST',
+            path: '/auth/refresh_token',
+            query: {},
+            authorization: 'synthetic-bearer',
+            status: 401
+          }
+        ]
+      },
+      restMultiset: [
+        '{"method":"GET","path":"/queue","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"open","showAll":"true","queueIds":"[11,12]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"pageNumber":"1","status":"pending","queueIds":"[11,12]"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/tickets","query":{"withUnreadMessages":"true"},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/users/22","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"GET","path":"/whatsapp","query":{},"authorization":"synthetic-bearer","status":200}',
+        '{"method":"POST","path":"/auth/login","query":{},"body":{"email":"[redacted]","password":"[redacted]"},"authorization":"none","status":200}',
+        '{"method":"POST","path":"/auth/refresh_token","query":{},"authorization":"synthetic-bearer","status":401}'
+      ],
+      socket: {
+        connections: [
+          [
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object],
+            [Object]
+          ]
+        ],
+        emissions: []
+      }
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

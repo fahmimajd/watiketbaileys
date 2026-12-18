@@ -1,19 +1,8 @@
+import { Transaction } from "sequelize";
 import User from "../../models/User";
 import AppError from "../../errors/AppError";
-import {
-  createAccessToken,
-  createRefreshToken
-} from "../../helpers/CreateTokens";
+import { openBrowserSession } from "../AuthServices/BrowserSessions";
 import { SerializeUser } from "../../helpers/SerializeUser";
-import Queue from "../../models/Queue";
-
-interface SerializedUser {
-  id: number;
-  name: string;
-  email: string;
-  profile: string;
-  queues: Queue[];
-}
 
 interface Request {
   email: string;
@@ -21,8 +10,9 @@ interface Request {
 }
 
 interface Response {
-  serializedUser: SerializedUser;
+  serializedUser: ReturnType<typeof SerializeUser>;
   token: string;
+  sessionId: string;
   refreshToken: string;
 }
 
@@ -30,29 +20,14 @@ const AuthUserService = async ({
   email,
   password
 }: Request): Promise<Response> => {
-  const user = await User.findOne({
-    where: { email },
-    include: ["queues"]
+  return User.sequelize!.transaction({ isolationLevel: Transaction.ISOLATION_LEVELS.READ_COMMITTED }, async transaction => {
+    const account = await User.findOne({ where: { email }, transaction, lock: transaction.LOCK.UPDATE });
+    if (!account || !(await account.checkPassword(password))) {
+      throw new AppError("ERR_INVALID_CREDENTIALS", 401);
+    }
+    const user = await account.reload({ include: ["queues", "whatsapp"], transaction });
+    return { serializedUser: SerializeUser(user), ...await openBrowserSession(user.id, transaction) };
   });
-
-  if (!user) {
-    throw new AppError("ERR_INVALID_CREDENTIALS", 401);
-  }
-
-  if (!(await user.checkPassword(password))) {
-    throw new AppError("ERR_INVALID_CREDENTIALS", 401);
-  }
-
-  const token = createAccessToken(user);
-  const refreshToken = createRefreshToken(user);
-
-  const serializedUser = SerializeUser(user);
-
-  return {
-    serializedUser,
-    token,
-    refreshToken
-  };
 };
 
 export default AuthUserService;

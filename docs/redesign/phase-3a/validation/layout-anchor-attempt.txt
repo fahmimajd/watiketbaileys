@@ -1,0 +1,24 @@
+pass: network isolation
+pass: protected route and operator login fallback
+pass: deep link refresh and initial transcript
+failed: layout-only thread resize, theme, inspector and screenshot matrix: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   latestVisible: false,
+-   latestVisible: true,
+    messages: 20,
+    sameLatest: true,
+    sameOwner: true,
+    scrolling: true
+  }
+
+pass: older transcript and failed then successful send
+pass: current and off-thread incoming, outgoing suppression and read cleanup
+pass: open, pending and resolved tabs; ticket switching and cleanup
+pass: staged attachment, rapid switches and ticket lifecycle
+pass: ticket list pagination
+pass: operator queue filter, REST 403 retry, reconnect and logout
+pass: phone back restores ticket row focus
+pass: admin permissions, queue management and failed session refresh
+17 PNGs; 11/12 scenarios; C:\Users\DUKCAPIL\AppData\Local\Temp\lawet3a-H3PQlS\delivery-final\parity\browser-parity.json

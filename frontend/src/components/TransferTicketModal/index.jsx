@@ -23,11 +23,21 @@ import api from "../../services/api";
 import ButtonWithSpinner from "../ButtonWithSpinner";
 import toastError from "../../errors/toastError";
 import useQueues from "../../hooks/useQueues";
+import useNoticePopover from "../../hooks/useNoticePopover";
 import useWhatsApps from "../../hooks/useWhatsApps";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { Can } from "../Can";
 
 const useStyles = makeStyles((theme) => ({
+  paper: {
+    width: 348,
+    margin: 12,
+    "&.MuiDialog-paperScrollPaper": {
+      maxWidth: "calc(100% - 24px)",
+      maxHeight: "calc(100% - 24px)",
+    },
+  },
+  form: { minHeight: 0, display: "flex", flexDirection: "column" },
   maxWidth: {
     width: "100%",
   },
@@ -37,7 +47,7 @@ const filterOptions = createFilterOptions({
 	trim: true,
 });
 
-const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId }) => {
+const TransferTicketModal = ({ modalOpen, onClose, onExited, ticketid, ticketWhatsappId }) => {
 	const history = useHistory();
 	const [options, setOptions] = useState([]);
 	const [queues, setQueues] = useState([]);
@@ -48,6 +58,8 @@ const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId })
 	const [selectedQueue, setSelectedQueue] = useState('');
 	const [selectedWhatsapp, setSelectedWhatsapp] = useState(ticketWhatsappId);
 	const classes = useStyles();
+	const queueMenu = useNoticePopover();
+	const connectionMenu = useNoticePopover();
 	const { findAll: findAllQueues } = useQueues();
 	const { loadingWhatsapps, whatsApps } = useWhatsApps();
 
@@ -114,7 +126,7 @@ const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId })
 				}
 			}
 
-			if(selectedWhatsapp) {
+			if (loggedInUser?.profile === "admin" && selectedWhatsapp) {
 				data.whatsappId = selectedWhatsapp;
 			}
 
@@ -129,14 +141,26 @@ const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId })
 	};
 
 	return (
-		<Dialog open={modalOpen} onClose={handleClose} maxWidth="lg" scroll="paper">
-			<form onSubmit={handleSaveTicket}>
-				<DialogTitle id="form-dialog-title">
+		<Dialog
+			open={modalOpen}
+			onClose={handleClose}
+			onExited={onExited}
+			disableRestoreFocus
+			aria-labelledby="transfer-ticket-title"
+			classes={{ paper: classes.paper }}
+			scroll="paper"
+		>
+			<form className={classes.form} onSubmit={handleSaveTicket}>
+				<DialogTitle id="transfer-ticket-title">
 					{i18n.t("transferTicketModal.title")}
 				</DialogTitle>
 				<DialogContent dividers>
 					<Autocomplete
-						style={{ width: 300, marginBottom: 20 }}
+						loadingText={i18n.t("autocomplete.loading")}
+						clearText={i18n.t("autocomplete.clear")}
+						openText={i18n.t("autocomplete.open")}
+						closeText={i18n.t("autocomplete.close")}
+						style={{ marginBottom: 20 }}
 						getOptionLabel={option => `${option.name}`}
 						onChange={(e, newValue) => {
 							setSelectedUser(newValue);
@@ -176,8 +200,10 @@ const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId })
 						)}
 					/>
 					<FormControl variant="outlined" className={classes.maxWidth}>
-						<InputLabel>{i18n.t("transferTicketModal.fieldQueueLabel")}</InputLabel>
+						<InputLabel id="transfer-ticket-queue">{i18n.t("transferTicketModal.fieldQueueLabel")}</InputLabel>
 						<Select
+							MenuProps={queueMenu}
+							labelId="transfer-ticket-queue"
 							value={selectedQueue}
 							onChange={(e) => setSelectedQueue(e.target.value)}
 							label={i18n.t("transferTicketModal.fieldQueuePlaceholder")}
@@ -193,8 +219,10 @@ const TransferTicketModal = ({ modalOpen, onClose, ticketid, ticketWhatsappId })
 						perform="ticket-options:transferWhatsapp"
 						yes={() => (!loadingWhatsapps && 
 							<FormControl variant="outlined" className={classes.maxWidth} style={{ marginTop: 20 }}>
-								<InputLabel>{i18n.t("transferTicketModal.fieldConnectionLabel")}</InputLabel>
+								<InputLabel id="transfer-ticket-connection">{i18n.t("transferTicketModal.fieldConnectionLabel")}</InputLabel>
 								<Select
+									MenuProps={connectionMenu}
+									labelId="transfer-ticket-connection"
 									value={selectedWhatsapp}
 									onChange={(e) => setSelectedWhatsapp(e.target.value)}
 									label={i18n.t("transferTicketModal.fieldConnectionPlaceholder")}

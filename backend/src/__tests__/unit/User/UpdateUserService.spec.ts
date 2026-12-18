@@ -1,24 +1,17 @@
 import faker from "faker";
 import AppError from "../../../errors/AppError";
-import CreateUserService from "../../../services/UserServices/CreateUserService";
 import UpdateUserService from "../../../services/UserServices/UpdateUserService";
-import { disconnect, truncate } from "../../utils/database";
+import { disconnect, useUserFixtures } from "../../utils/database";
 
 describe("User", () => {
-  beforeEach(async () => {
-    await truncate();
-  });
-
-  afterEach(async () => {
-    await truncate();
-  });
+  const createUser = useUserFixtures();
 
   afterAll(async () => {
     await disconnect();
   });
 
   it("should be able to find a user", async () => {
-    const newUser = await CreateUserService({
+    const newUser = await createUser({
       name: faker.name.findName(),
       email: faker.internet.email(),
       password: faker.internet.password()
@@ -37,19 +30,19 @@ describe("User", () => {
   });
 
   it("should not be able to updated a inexisting user", async () => {
-    const userId = faker.random.number();
+    const userId = 0;
     const userData = {
       name: faker.name.findName(),
       email: faker.internet.email()
     };
 
-    expect(UpdateUserService({ userId, userData })).rejects.toBeInstanceOf(
+    await expect(UpdateUserService({ userId, userData })).rejects.toBeInstanceOf(
       AppError
     );
   });
 
   it("should not be able to updated an user with invalid data", async () => {
-    const newUser = await CreateUserService({
+    const newUser = await createUser({
       name: faker.name.findName(),
       email: faker.internet.email(),
       password: faker.internet.password()
@@ -61,7 +54,7 @@ describe("User", () => {
       email: "test.worgn.email"
     };
 
-    expect(UpdateUserService({ userId, userData })).rejects.toBeInstanceOf(
+    await expect(UpdateUserService({ userId, userData })).rejects.toBeInstanceOf(
       AppError
     );
   });

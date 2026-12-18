@@ -1,0 +1,26 @@
+{
+  "before": {
+    "js": {
+      "path": "/static/index-DMhqZeLs.js",
+      "bytes": 2268718,
+      "gzip": 575511
+    },
+    "css": {
+      "path": "/static/index-K4Ut7HWN.css",
+      "bytes": 14821,
+      "gzip": 3089
+    }
+  },
+  "after": {
+    "js": {
+      "path": "/static/index-Dup4GoXD.js",
+      "bytes": 2267308,
+      "gzip": 575422
+    },
+    "css": {
+      "path": "/static/index-K4Ut7HWN.css",
+      "bytes": 14821,
+      "gzip": 3089
+    }
+  }
+}

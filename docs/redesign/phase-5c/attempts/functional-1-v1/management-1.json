@@ -1,0 +1,175 @@
+{
+  "checkpoint": "1",
+  "mode": "before",
+  "journeys": [],
+  "rest": [
+    {
+      "role": "admin",
+      "management": [
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "",
+            "pageNumber": "1"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "fixture",
+            "pageNumber": "1"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "fixture",
+            "pageNumber": "2"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "absent",
+            "pageNumber": "1"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "error",
+            "pageNumber": "1"
+          },
+          "status": 500,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "GET",
+          "path": "/contacts",
+          "query": {
+            "searchParam": "fixture",
+            "pageNumber": "1"
+          },
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        },
+        {
+          "method": "POST",
+          "path": "/contacts",
+          "query": {},
+          "fields": [
+            "name",
+            "number",
+            "email"
+          ],
+          "exactBodyMatch": true,
+          "status": 200,
+          "authorization": "synthetic-bearer"
+        }
+      ],
+      "surrounding": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "query": {},
+          "body": {
+            "email": "[redacted]",
+            "password": "[redacted]"
+          },
+          "authorization": "none",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/whatsapp",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/users/22",
+          "query": {},
+          "authorization": "synthetic-bearer",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/tickets",
+          "query": {
+            "withUnreadMessages": "true"
+          },
+          "authorization": "synthetic-bearer",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "socket": [
+    {
+      "role": "admin",
+      "events": [
+        {
+          "connection": 1,
+          "event": "connect"
+        },
+        {
+          "connection": 1,
+          "event": "joinNotification",
+          "room": "notification"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "pending"
+        },
+        {
+          "connection": 1,
+          "event": "joinTickets",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "open"
+        },
+        {
+          "connection": 1,
+          "event": "leaveRoom",
+          "room": "pending"
+        },
+        {
+          "event": "contact",
+          "action": "create",
+          "targets": [
+            "notification"
+          ]
+        },
+        {
+          "connection": 1,
+          "event": "disconnect"
+        }
+      ]
+    }
+  ]
+}

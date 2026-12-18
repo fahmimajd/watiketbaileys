@@ -1,0 +1,19 @@
+{
+  "files": {
+    "index.html": {
+      "bytes": 781,
+      "gzip": 429,
+      "sha256": "5400cf4a130285a962aa1e957a1c2002b72dd72c944d8c69bc6c4852b6a33313"
+    },
+    "static/index-BWZI38Ut.js": {
+      "bytes": 2273856,
+      "gzip": 577456,
+      "sha256": "93677d977959663e82cebf2c7bf6fbfcdab4fb4783469c2ad188d89b7ab902bc"
+    },
+    "static/index-K4Ut7HWN.css": {
+      "bytes": 14821,
+      "gzip": 3089,
+      "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+    }
+  }
+}

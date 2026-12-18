@@ -1,0 +1,1258 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "autoCloseHours": 0,
+  "screenshots": {
+    "laptop-light": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 192,
+        "y": 138,
+        "width": 323,
+        "height": 630,
+        "full": 11,
+        "loaded": 40,
+        "first": {
+          "x": 192,
+          "y": 138,
+          "width": 317,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 204,
+          "y": 151,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(32, 35, 39)",
+          "background": "rgb(231, 234, 237)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": {
+        "x": 516,
+        "y": 101,
+        "width": 850,
+        "height": 552.5,
+        "top": 831,
+        "horizontalOverflow": 0
+      },
+      "inspector": null,
+      "scrim": null,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 8,
+            "y": 56.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 8,
+            "y": 100.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 8,
+            "y": 144.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(20, 107, 83)",
+            "background": "rgb(231, 234, 237)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 8,
+            "y": 188.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 8,
+            "y": 232.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "laptop-dark": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "theme": "dark",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 192,
+        "y": 138,
+        "width": 323,
+        "height": 630,
+        "full": 11,
+        "loaded": 40,
+        "first": {
+          "x": 192,
+          "y": 138,
+          "width": 317,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 204,
+          "y": 151,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(237, 238, 240)",
+          "background": "rgb(44, 47, 52)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": {
+        "x": 516,
+        "y": 101,
+        "width": 850,
+        "height": 552.5,
+        "top": 831,
+        "horizontalOverflow": 0
+      },
+      "inspector": null,
+      "scrim": null,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 8,
+            "y": 56.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 8,
+            "y": 100.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 8,
+            "y": 144.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(75, 185, 154)",
+            "background": "rgb(43, 46, 51)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 8,
+            "y": 188.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 8,
+            "y": 232.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "desktop-workspace": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 192,
+        "y": 138,
+        "width": 323,
+        "height": 942,
+        "full": 16,
+        "loaded": 40,
+        "first": {
+          "x": 192,
+          "y": 138,
+          "width": 317,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 204,
+          "y": 151,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(32, 35, 39)",
+          "background": "rgb(231, 234, 237)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": {
+        "x": 516,
+        "y": 101,
+        "width": 1404,
+        "height": 864.5,
+        "top": 519,
+        "horizontalOverflow": 0
+      },
+      "inspector": null,
+      "scrim": null,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 1080,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 8,
+            "y": 56.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 8,
+            "y": 100.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 8,
+            "y": 144.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(20, 107, 83)",
+            "background": "rgb(231, 234, 237)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 8,
+            "y": 188.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 8,
+            "y": 232.5,
+            "width": 175,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "tablet-inspector-light": {
+      "width": 768,
+      "height": 900,
+      "documentWidth": 768,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 60,
+        "y": 138,
+        "width": 323,
+        "height": 762,
+        "full": 13,
+        "loaded": 40,
+        "first": {
+          "x": 60,
+          "y": 138,
+          "width": 317,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 72,
+          "y": 151,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(32, 35, 39)",
+          "background": "rgb(231, 234, 237)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": {
+        "x": 384,
+        "y": 147,
+        "width": 384,
+        "height": 623,
+        "top": 556,
+        "horizontalOverflow": 0
+      },
+      "inspector": {
+        "x": 468,
+        "y": 48,
+        "width": 300,
+        "height": 852,
+        "role": "dialog"
+      },
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 900,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 9.5,
+            "y": 56,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 9.5,
+            "y": 100,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 9.5,
+            "y": 144,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(20, 107, 83)",
+            "background": "rgb(231, 234, 237)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 9.5,
+            "y": 188,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 9.5,
+            "y": 232,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "tablet-inspector-dark": {
+      "width": 768,
+      "height": 900,
+      "documentWidth": 768,
+      "theme": "dark",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 60,
+        "y": 138,
+        "width": 323,
+        "height": 762,
+        "full": 13,
+        "loaded": 40,
+        "first": {
+          "x": 60,
+          "y": 138,
+          "width": 317,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 72,
+          "y": 151,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(237, 238, 240)",
+          "background": "rgb(43, 46, 51)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(150, 154, 163)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": {
+        "x": 384,
+        "y": 147,
+        "width": 384,
+        "height": 623,
+        "top": 556,
+        "horizontalOverflow": 0
+      },
+      "inspector": {
+        "x": 468,
+        "y": 48,
+        "width": 300,
+        "height": 852,
+        "role": "dialog"
+      },
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 900,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 9.5,
+            "y": 56,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 9.5,
+            "y": 100,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 9.5,
+            "y": 144,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(75, 185, 154)",
+            "background": "rgb(43, 46, 51)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 9.5,
+            "y": 188,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 9.5,
+            "y": 232,
+            "width": 40,
+            "height": 40,
+            "color": "rgb(237, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "phone-thread": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "thread": {
+        "x": 0,
+        "y": 187,
+        "width": 390,
+        "height": 527,
+        "top": 556,
+        "horizontalOverflow": 0
+      },
+      "inspector": null,
+      "scrim": null,
+      "nav": null
+    },
+    "phone-inspector": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "thread": {
+        "x": 0,
+        "y": 187,
+        "width": 390,
+        "height": 527,
+        "top": 556,
+        "horizontalOverflow": 0
+      },
+      "inspector": {
+        "x": 0,
+        "y": 88,
+        "width": 390,
+        "height": 756,
+        "role": "dialog"
+      },
+      "scrim": "rgba(0, 0, 0, 0.42)",
+      "nav": null
+    },
+    "phone-390-navigation": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 0,
+        "y": 230,
+        "width": 390,
+        "height": 614,
+        "full": 10,
+        "loaded": 40,
+        "first": {
+          "x": 0,
+          "y": 230,
+          "width": 384,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 12,
+          "y": 243,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(32, 35, 39)",
+          "background": "rgba(231, 234, 237, 0.08)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": null,
+      "inspector": null,
+      "scrim": null,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 844,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 12,
+            "y": 64,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 12,
+            "y": 112,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 12,
+            "y": 160,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(20, 107, 83)",
+            "background": "rgb(231, 234, 237)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 12,
+            "y": 208,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 12,
+            "y": 256,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    },
+    "phone-320-navigation": {
+      "width": 320,
+      "height": 760,
+      "documentWidth": 320,
+      "theme": "light",
+      "visibleControlsOutsideViewport": [],
+      "inbox": {
+        "x": 0,
+        "y": 230,
+        "width": 320,
+        "height": 530,
+        "full": 9,
+        "loaded": 40,
+        "first": {
+          "x": 0,
+          "y": 230,
+          "width": 314,
+          "height": 56
+        },
+        "rowPitch": 57,
+        "avatar": {
+          "x": 12,
+          "y": 243,
+          "width": 30,
+          "height": 30
+        },
+        "row": {
+          "color": "rgb(32, 35, 39)",
+          "background": "rgba(0, 0, 0, 0)",
+          "size": "14px",
+          "lineHeight": "20.02px"
+        },
+        "lines": [
+          {
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "17px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14.63px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "12px",
+            "lineHeight": "15px"
+          },
+          {
+            "color": "rgb(92, 98, 106)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "11px",
+            "lineHeight": "14px"
+          }
+        ]
+      },
+      "thread": null,
+      "inspector": null,
+      "scrim": null,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 760,
+        "links": [
+          {
+            "text": "Dashboard",
+            "href": "/",
+            "current": null,
+            "x": 12,
+            "y": 64,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "!Connections",
+            "href": "/connections",
+            "current": null,
+            "x": 12,
+            "y": 112,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Tickets",
+            "href": "/tickets",
+            "current": "page",
+            "x": 12,
+            "y": 160,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(20, 107, 83)",
+            "background": "rgb(231, 234, 237)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Contacts",
+            "href": "/contacts",
+            "current": null,
+            "x": 12,
+            "y": 208,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          },
+          {
+            "text": "Quick Answers",
+            "href": "/quickAnswers",
+            "current": null,
+            "x": 12,
+            "y": 256,
+            "width": 256,
+            "height": 44,
+            "color": "rgb(32, 35, 39)",
+            "background": "rgba(0, 0, 0, 0)",
+            "size": "14px",
+            "lineHeight": "20.3px"
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "mounted ticket state": {
+      "row": true,
+      "draft": true,
+      "thread": true,
+      "quote": "Great, I will be available then. [20]",
+      "ticket": true,
+      "scroll": [
+        699,
+        699
+      ]
+    },
+    "modal name, scrim, blocked background and keyboard containment": {
+      "role": "dialog",
+      "modal": "true",
+      "name": "Contact details",
+      "backdrop": "rgba(0, 0, 0, 0.42)",
+      "blur": "none",
+      "hitBlocked": true,
+      "point": [
+        218.5,
+        223
+      ]
+    },
+    "phone inspector Close restores opener": true,
+    "phone composer accessible name": "Message actions",
+    "settled layout-only traffic": {
+      "rest": 0,
+      "socket": 0
+    },
+    "eight fully visible laptop tickets in both themes": [
+      11,
+      11
+    ],
+    "staged attachment survives inspector and breakpoint changes": "fixture-attachment.txt",
+    "nested Edit Escape, breakpoint focus and contact requests": {
+      "transitions": [
+        [
+          1439,
+          1439
+        ],
+        [
+          1440,
+          1440
+        ],
+        [
+          1439,
+          1440
+        ],
+        [
+          1440,
+          1439
+        ]
+      ],
+      "requests": [
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51",
+        "GET /contacts/51"
+      ],
+      "socket": 0
+    },
+    "labeled operator navigation at 390px": [
+      {
+        "path": "/",
+        "label": "Dashboard",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/connections",
+        "label": "!Connections",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/tickets",
+        "label": "Tickets",
+        "current": "page",
+        "height": 44
+      },
+      {
+        "path": "/contacts",
+        "label": "Contacts",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/quickAnswers",
+        "label": "Quick Answers",
+        "current": null,
+        "height": 44
+      }
+    ],
+    "labeled operator navigation at 320px": [
+      {
+        "path": "/",
+        "label": "Dashboard",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/connections",
+        "label": "!Connections",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/tickets",
+        "label": "Tickets",
+        "current": "page",
+        "height": 44
+      },
+      {
+        "path": "/contacts",
+        "label": "Contacts",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/quickAnswers",
+        "label": "Quick Answers",
+        "current": null,
+        "height": 44
+      }
+    ],
+    "compact breakpoint, current destination and route focus": {
+      "compact": 767,
+      "rail": 768,
+      "deepLink": "/tickets/101"
+    },
+    "native 200% browser zoom": {
+      "initial": {
+        "dpr": 1,
+        "width": 1366,
+        "documentWidth": 1366,
+        "visualScale": 1
+      },
+      "zoomed": {
+        "dpr": 2,
+        "width": 683,
+        "documentWidth": 683,
+        "visualScale": 1
+      },
+      "workspace": {
+        "dpr": 2,
+        "width": 683,
+        "documentWidth": 683,
+        "visualScale": 1
+      }
+    },
+    "admin navigation labels at 320px": [
+      {
+        "path": "/",
+        "label": "Dashboard",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/connections",
+        "label": "Connections",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/tickets",
+        "label": "Tickets",
+        "current": "page",
+        "height": 44
+      },
+      {
+        "path": "/contacts",
+        "label": "Contacts",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/quickAnswers",
+        "label": "Quick Answers",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/users",
+        "label": "Users",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/queues",
+        "label": "Queues",
+        "current": null,
+        "height": 44
+      },
+      {
+        "path": "/settings",
+        "label": "Settings",
+        "current": null,
+        "height": 44
+      }
+    ],
+    "no horizontal overflow in captured controls": 9
+  },
+  "failures": [],
+  "unexpected": [],
+  "interceptionErrors": [],
+  "browserErrors": {}
+}

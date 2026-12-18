@@ -1,0 +1,3458 @@
+{
+  "cases": {
+    "initial-tail": {
+      "name": "initial-tail",
+      "observations": {
+        "loaded": {
+          "anchor": "I can check that. Do you have your reference? [12]12:00",
+          "firstVisible": "I can check that. Do you have your reference? [12]12:00",
+          "offset": -9.28125,
+          "visible": true,
+          "lastVisible": true,
+          "top": 793,
+          "height": 1384,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 0,
+          "sameOwner": true,
+          "rows": 20,
+          "firstRow": "Hello! Can you check the delivery window? [1]12:00",
+          "mutations": {
+            "batches": 0,
+            "addedRows": 0,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "initial-tail-loaded.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "loaded: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "initial history follows tail",
+          "pass": true,
+          "details": 0
+        }
+      ],
+      "getRange": [
+        0,
+        1
+      ]
+    },
+    "prepend-2": {
+      "name": "prepend-2",
+      "observations": {
+        "waiting": {
+          "anchor": "Hello! Can you check the delivery window? [1]12:00",
+          "firstVisible": "Hello! Can you check the delivery window? [1]12:00",
+          "offset": 56.71875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 1,
+          "height": 1384,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 792,
+          "sameOwner": true,
+          "rows": 20,
+          "firstRow": "Hello! Can you check the delivery window? [1]12:00",
+          "mutations": {
+            "batches": 0,
+            "addedRows": 0,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "prepend-2-waiting.png"
+        },
+        "after": {
+          "anchor": "Hello! Can you check the delivery window? [1]12:00",
+          "firstVisible": "Scroll 101/2 row 8.12:00",
+          "offset": 57.1875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 638,
+          "height": 2021,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 792,
+          "sameOwner": true,
+          "rows": 28,
+          "firstRow": "Scroll 101/2 row 1.12:00",
+          "mutations": {
+            "batches": 1,
+            "addedRows": 8,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": false,
+            "height": 56.25
+          },
+          "png": "prepend-2-after.png"
+        },
+        "media-released": {
+          "anchor": "Hello! Can you check the delivery window? [1]12:00",
+          "firstVisible": "Scroll 101/2 row 8.12:00",
+          "offset": 57.1875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 638,
+          "height": 2021,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 792,
+          "sameOwner": true,
+          "rows": 28,
+          "firstRow": "Scroll 101/2 row 1.12:00",
+          "mutations": {
+            "batches": 1,
+            "addedRows": 8,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-2-media-released.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "waiting: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 56.71875,
+            "after": 57.1875
+          }
+        },
+        {
+          "name": "one page prepended without replacing rows",
+          "pass": true
+        },
+        {
+          "name": "older page is at the head of the transcript",
+          "pass": true
+        },
+        {
+          "name": "older location was still waiting for bytes",
+          "pass": true
+        },
+        {
+          "name": "media-released: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 57.1875,
+            "after": 57.1875
+          }
+        },
+        {
+          "name": "image release did not replace message rows",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        1,
+        2
+      ]
+    },
+    "prepend-3": {
+      "name": "prepend-3",
+      "observations": {
+        "waiting": {
+          "anchor": "Scroll 101/2 row 1.12:00",
+          "firstVisible": "Scroll 101/2 row 1.12:00",
+          "offset": 56.71875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 1,
+          "height": 2021,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 1429,
+          "sameOwner": true,
+          "rows": 28,
+          "firstRow": "Scroll 101/2 row 1.12:00",
+          "mutations": {
+            "batches": 1,
+            "addedRows": 8,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-3-waiting.png"
+        },
+        "reader-moved": {
+          "anchor": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "firstVisible": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "offset": -111.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 231,
+          "height": 2021,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 1199,
+          "sameOwner": true,
+          "rows": 28,
+          "firstRow": "Scroll 101/2 row 1.12:00",
+          "mutations": {
+            "batches": 1,
+            "addedRows": 8,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-3-reader-moved.png"
+        },
+        "incoming-before-response": {
+          "anchor": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "firstVisible": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "offset": -111.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 231,
+          "height": 2087,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 1265,
+          "sameOwner": true,
+          "rows": 29,
+          "firstRow": "Scroll 101/2 row 1.12:00",
+          "mutations": {
+            "batches": 3,
+            "addedRows": 9,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-3-incoming-before-response.png"
+        },
+        "after": {
+          "anchor": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "firstVisible": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "offset": -111.5625,
+          "visible": true,
+          "lastVisible": false,
+          "top": 771,
+          "height": 2627,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 1265,
+          "sameOwner": true,
+          "rows": 37,
+          "firstRow": "Scroll 101/3 row 1.12:00",
+          "mutations": {
+            "batches": 4,
+            "addedRows": 17,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-3-after.png"
+        },
+        "incoming-after-response": {
+          "anchor": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "firstVisible": "Older locationOpen location/scroll-fixture/location.svg|/scroll-fixture/location.svg|Older location12:00",
+          "offset": -111.5625,
+          "visible": true,
+          "lastVisible": false,
+          "top": 771,
+          "height": 2689,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 1327,
+          "sameOwner": true,
+          "rows": 38,
+          "firstRow": "Scroll 101/3 row 1.12:00",
+          "mutations": {
+            "batches": 6,
+            "addedRows": 18,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-3-incoming-after-response.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "waiting: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "reader-moved: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "reader changed anchors before response",
+          "pass": true
+        },
+        {
+          "name": "incoming-before-response: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -111.28125,
+            "after": -111.28125
+          }
+        },
+        {
+          "name": "incoming rendered once before prepend",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -111.28125,
+            "after": -111.5625
+          }
+        },
+        {
+          "name": "one page prepended without replacing rows",
+          "pass": true
+        },
+        {
+          "name": "older page is at the head of the transcript",
+          "pass": true
+        },
+        {
+          "name": "incoming-after-response: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -111.5625,
+            "after": -111.5625
+          }
+        },
+        {
+          "name": "incoming rendered once after prepend",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        2,
+        3
+      ]
+    },
+    "prepend-4": {
+      "name": "prepend-4",
+      "observations": {
+        "waiting": {
+          "anchor": "Scroll 101/3 row 1.12:00",
+          "firstVisible": "Scroll 101/3 row 1.12:00",
+          "offset": 56.71875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 1,
+          "height": 2689,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2097,
+          "sameOwner": true,
+          "rows": 38,
+          "firstRow": "Scroll 101/3 row 1.12:00",
+          "mutations": {
+            "batches": 6,
+            "addedRows": 18,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-4-waiting.png"
+        },
+        "inspector-open": {
+          "anchor": "Scroll 101/3 row 1.12:00",
+          "firstVisible": "Scroll 101/3 row 1.12:00",
+          "offset": 56.71875,
+          "visible": true,
+          "lastVisible": false,
+          "top": 1,
+          "height": 2689,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2097,
+          "sameOwner": true,
+          "rows": 38,
+          "firstRow": "Scroll 101/3 row 1.12:00",
+          "mutations": {
+            "batches": 6,
+            "addedRows": 18,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": true,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-4-inspector-open.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/3 row 1.12:00",
+          "firstVisible": "Scroll 101/4 row 8.12:00",
+          "offset": 56.4375,
+          "visible": true,
+          "lastVisible": false,
+          "top": 541,
+          "height": 3291,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2159,
+          "sameOwner": true,
+          "rows": 47,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 9,
+            "addedRows": 27,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": true,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-4-after.png"
+        },
+        "inspector-closed": {
+          "anchor": "Scroll 101/3 row 1.12:00",
+          "firstVisible": "Scroll 101/4 row 8.12:00",
+          "offset": 56.4375,
+          "visible": true,
+          "lastVisible": false,
+          "top": 541,
+          "height": 3291,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2159,
+          "sameOwner": true,
+          "rows": 47,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 9,
+            "addedRows": 27,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "prepend-4-inspector-closed.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "waiting: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "inspector-open: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 56.71875,
+            "after": 56.71875
+          }
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 56.71875,
+            "after": 56.4375
+          }
+        },
+        {
+          "name": "modal inspector stayed open during prepend",
+          "pass": true
+        },
+        {
+          "name": "late page does not overwrite a newer socket update to an unloaded row",
+          "pass": true
+        },
+        {
+          "name": "inspector-closed: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 56.4375,
+            "after": 56.4375
+          }
+        },
+        {
+          "name": "one page prepended without replacing rows",
+          "pass": true
+        },
+        {
+          "name": "older page is at the head of the transcript",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        3,
+        4
+      ]
+    },
+    "incoming-following": {
+      "name": "incoming-following",
+      "observations": {
+        "before": {
+          "anchor": "I found the booking. The window is 2 to 4 pm. [14]12:00",
+          "firstVisible": "I found the booking. The window is 2 to 4 pm. [14]12:00",
+          "offset": -43.375,
+          "visible": true,
+          "lastVisible": true,
+          "top": 2676,
+          "height": 3291,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 24,
+          "sameOwner": true,
+          "rows": 47,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 9,
+            "addedRows": 27,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "incoming-following-before.png"
+        },
+        "after": {
+          "anchor": "Hello! Can you check the delivery window? [16]12:00",
+          "firstVisible": "Hello! Can you check the delivery window? [16]12:00",
+          "offset": 2.625,
+          "visible": true,
+          "lastVisible": true,
+          "top": 2762,
+          "height": 3353,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 0,
+          "sameOwner": true,
+          "rows": 48,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 11,
+            "addedRows": 28,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "incoming-following-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "reader started near, but not exactly at, tail",
+          "pass": true,
+          "details": 24
+        },
+        {
+          "name": "incoming keeps tail in view",
+          "pass": true,
+          "details": 0
+        },
+        {
+          "name": "one incoming message rendered",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "outgoing-while-reading": {
+      "name": "outgoing-while-reading",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3353,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2522,
+          "sameOwner": true,
+          "rows": 48,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 11,
+            "addedRows": 28,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "outgoing-while-reading-before.png"
+        },
+        "after": {
+          "anchor": "I can check that. Do you have your reference? [17]12:00",
+          "firstVisible": "I can check that. Do you have your reference? [17]12:00",
+          "offset": 2.625,
+          "visible": true,
+          "lastVisible": true,
+          "top": 2828,
+          "height": 3419,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 0,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "outgoing-while-reading-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "reader started away from tail",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "own send returns to tail",
+          "pass": true,
+          "details": 0
+        },
+        {
+          "name": "one send and one rendered row",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "compose-growth": {
+      "name": "compose-growth",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2588,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-growth-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            507
+          ],
+          "bottomGap": 2672,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-growth-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "multiline composer shrank transcript viewport",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "compose-shrink": {
+      "name": "compose-shrink",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            507
+          ],
+          "bottomGap": 2672,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-shrink-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2588,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-shrink-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "single-line draft restores transcript height",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "compose-quote": {
+      "name": "compose-quote",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            591
+          ],
+          "bottomGap": 2588,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-quote-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-quote-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "quote shrank transcript viewport",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "compose-media": {
+      "name": "compose-media",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-media-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            612
+          ],
+          "bottomGap": 2567,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-media-after.png"
+        },
+        "cancel-before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            612
+          ],
+          "bottomGap": 2567,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-media-cancel-before.png"
+        },
+        "cancel-after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "compose-media-cancel-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "attachment staging changed transcript height",
+          "pass": true
+        },
+        {
+          "name": "cancel-before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "cancel-after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "sidebar": {
+      "name": "sidebar",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            850,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "sidebar-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            982,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "sidebar-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "sidebar toggle changed transcript width",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "inspector": {
+      "name": "inspector",
+      "observations": {
+        "widen-before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            982,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-widen-before.png"
+        },
+        "widen-after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            1152,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-widen-after.png"
+        },
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            1152,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            852,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-after.png"
+        },
+        "close-before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            852,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-close-before.png"
+        },
+        "close-after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            1152,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "inspector-close-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "widen-before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "widen-after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "inline inspector narrowed the transcript",
+          "pass": true
+        },
+        {
+          "name": "close-before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "close-after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "resize": {
+      "name": "resize",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            1152,
+            553
+          ],
+          "bottomGap": 2626,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "resize-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 101/4 row 3.12:00",
+          "firstVisible": "Scroll 101/4 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 3419,
+          "viewport": [
+            640,
+            485
+          ],
+          "bottomGap": 2694,
+          "sameOwner": true,
+          "rows": 49,
+          "firstRow": "Scroll 101/4 row 1.12:00",
+          "mutations": {
+            "batches": 13,
+            "addedRows": 29,
+            "removedRows": 0
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": {
+            "loaded": true,
+            "height": 56.25
+          },
+          "png": "resize-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "layout change did not fetch or replace transcript rows",
+          "pass": true
+        },
+        {
+          "name": "resize changed transcript viewport",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        4,
+        4
+      ]
+    },
+    "stale-200": {
+      "name": "stale-200",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 102/1 row 3.12:00",
+          "firstVisible": "Scroll 102/1 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 1556,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 793,
+          "sameOwner": true,
+          "rows": 24,
+          "firstRow": "Scroll 102/1 row 1.12:00",
+          "mutations": {
+            "batches": 19,
+            "addedRows": 102,
+            "removedRows": 98
+          },
+          "route": "/tickets/102",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "stale-200-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 102/1 row 3.12:00",
+          "firstVisible": "Scroll 102/1 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 1556,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 793,
+          "sameOwner": true,
+          "rows": 24,
+          "firstRow": "Scroll 102/1 row 1.12:00",
+          "mutations": {
+            "batches": 19,
+            "addedRows": 102,
+            "removedRows": 98
+          },
+          "route": "/tickets/102",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "stale-200-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "obsolete page did not touch the current transcript or show an error",
+          "pass": true
+        },
+        {
+          "name": "switch did not reuse the obsolete page number",
+          "pass": true
+        }
+      ],
+      "staleResponse": 200,
+      "getRange": [
+        4,
+        8
+      ]
+    },
+    "stale-500": {
+      "name": "stale-500",
+      "observations": {
+        "before": {
+          "anchor": "Scroll 102/1 row 3.12:00",
+          "firstVisible": "Scroll 102/1 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 1556,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 793,
+          "sameOwner": true,
+          "rows": 24,
+          "firstRow": "Scroll 102/1 row 1.12:00",
+          "mutations": {
+            "batches": 23,
+            "addedRows": 151,
+            "removedRows": 147
+          },
+          "route": "/tickets/102",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "stale-500-before.png"
+        },
+        "after": {
+          "anchor": "Scroll 102/1 row 3.12:00",
+          "firstVisible": "Scroll 102/1 row 3.12:00",
+          "offset": -58.28125,
+          "visible": true,
+          "lastVisible": false,
+          "top": 240,
+          "height": 1556,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 793,
+          "sameOwner": true,
+          "rows": 24,
+          "firstRow": "Scroll 102/1 row 1.12:00",
+          "mutations": {
+            "batches": 23,
+            "addedRows": 151,
+            "removedRows": 147
+          },
+          "route": "/tickets/102",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "stale-500-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": -58.28125,
+            "after": -58.28125
+          }
+        },
+        {
+          "name": "obsolete page did not touch the current transcript or show an error",
+          "pass": true
+        },
+        {
+          "name": "switch did not reuse the obsolete page number",
+          "pass": true
+        }
+      ],
+      "staleResponse": 500,
+      "getRange": [
+        8,
+        11
+      ]
+    },
+    "obsolete-page-after-return-to-same-ticket": {
+      "name": "obsolete-page-after-return-to-same-ticket",
+      "observations": {
+        "before": {
+          "anchor": "Yes, it is SYN-101. Thanks for your help. [18]12:00",
+          "firstVisible": "Yes, it is SYN-101. Thanks for your help. [18]12:00",
+          "offset": 0.71875,
+          "visible": true,
+          "lastVisible": true,
+          "top": 1179,
+          "height": 1702,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 0,
+          "sameOwner": true,
+          "rows": 25,
+          "firstRow": "Hello! Can you check the delivery window? [1]12:00",
+          "mutations": {
+            "batches": 29,
+            "addedRows": 225,
+            "removedRows": 220
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "obsolete-page-after-return-to-same-ticket-before.png"
+        },
+        "after": {
+          "anchor": "Yes, it is SYN-101. Thanks for your help. [18]12:00",
+          "firstVisible": "Yes, it is SYN-101. Thanks for your help. [18]12:00",
+          "offset": 0.71875,
+          "visible": true,
+          "lastVisible": true,
+          "top": 1179,
+          "height": 1702,
+          "viewport": [
+            640,
+            523
+          ],
+          "bottomGap": 0,
+          "sameOwner": true,
+          "rows": 25,
+          "firstRow": "Hello! Can you check the delivery window? [1]12:00",
+          "mutations": {
+            "batches": 29,
+            "addedRows": 225,
+            "removedRows": 220
+          },
+          "route": "/tickets/101",
+          "toast": false,
+          "inert": false,
+          "image": null,
+          "png": "obsolete-page-after-return-to-same-ticket-after.png"
+        }
+      },
+      "assertions": [
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "before: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "after: same #messagesList",
+          "pass": true
+        },
+        {
+          "name": "same visible message and relative offset (±2 CSS px)",
+          "pass": true,
+          "details": {
+            "before": 0.71875,
+            "after": 0.71875
+          }
+        },
+        {
+          "name": "same ticket ID does not accept an old visit’s page",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        11,
+        15
+      ]
+    },
+    "read-after-socket-first-page": {
+      "name": "read-after-socket-first-page",
+      "observations": {},
+      "assertions": [
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "initial page issues a receipt even when the socket row is deduped",
+          "pass": true,
+          "details": [
+            {
+              "method": "POST",
+              "path": "/messages/101/read",
+              "query": {},
+              "authorization": "synthetic-bearer",
+              "status": 200
+            }
+          ]
+        },
+        {
+          "name": "incoming row is not duplicated",
+          "pass": true
+        }
+      ],
+      "getRange": [
+        15,
+        17
+      ]
+    },
+    "read-after-failed-first-page": {
+      "name": "read-after-failed-first-page",
+      "observations": {},
+      "assertions": [
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "previous ticket rows did not trigger a read",
+          "pass": true,
+          "details": []
+        },
+        {
+          "name": "live row after page failure triggers one read for this ticket",
+          "pass": true,
+          "details": [
+            {
+              "method": "POST",
+              "path": "/messages/101/read",
+              "query": {},
+              "authorization": "synthetic-bearer",
+              "status": 200
+            }
+          ]
+        }
+      ],
+      "getRange": [
+        17,
+        19
+      ]
+    },
+    "failed-page-retries-same-number": {
+      "name": "failed-page-retries-same-number",
+      "observations": {},
+      "assertions": [
+        {
+          "name": "ticket 102 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "ticket 101 fetched its initial page",
+          "pass": true
+        },
+        {
+          "name": "failed page did not advance the next page number",
+          "pass": true,
+          "details": [
+            {
+              "ticketId": 101,
+              "pageNumber": 2,
+              "testCase": "failed-page-retries-same-number",
+              "held": true,
+              "status": 500
+            },
+            {
+              "ticketId": 101,
+              "pageNumber": 2,
+              "testCase": "failed-page-retries-same-number",
+              "held": false,
+              "status": 200
+            }
+          ]
+        }
+      ],
+      "getRange": [
+        19,
+        23
+      ]
+    }
+  },
+  "gets": [
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "initial-tail",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "prepend-2",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 3,
+      "testCase": "prepend-3",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 4,
+      "testCase": "prepend-4",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "stale-200",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "stale-200",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "stale-200",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "stale-200",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "stale-500",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "stale-500",
+      "held": true,
+      "status": 500
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "stale-500",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "obsolete-page-after-return-to-same-ticket",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "obsolete-page-after-return-to-same-ticket",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "obsolete-page-after-return-to-same-ticket",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "obsolete-page-after-return-to-same-ticket",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "read-after-socket-first-page",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "read-after-socket-first-page",
+      "held": true,
+      "status": 200
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "read-after-failed-first-page",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "read-after-failed-first-page",
+      "held": true,
+      "status": 500
+    },
+    {
+      "ticketId": 102,
+      "pageNumber": 1,
+      "testCase": "failed-page-retries-same-number",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 1,
+      "testCase": "failed-page-retries-same-number",
+      "held": false,
+      "status": 200
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "failed-page-retries-same-number",
+      "held": true,
+      "status": 500
+    },
+    {
+      "ticketId": 101,
+      "pageNumber": 2,
+      "testCase": "failed-page-retries-same-number",
+      "held": false,
+      "status": 200
+    }
+  ],
+  "media": [
+    "requested",
+    "released"
+  ],
+  "rest": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "query": {},
+      "body": {
+        "email": "[redacted]",
+        "password": "[redacted]"
+      },
+      "authorization": "none",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/21",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "withUnreadMessages": "true"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "open",
+        "showAll": "false",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets",
+      "query": {
+        "pageNumber": "1",
+        "status": "pending",
+        "queueIds": "[11]"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "3"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "4"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101",
+      "query": {},
+      "body": {
+        "read": 1,
+        "fromMe": true,
+        "mediaUrl": "",
+        "body": "[redacted]",
+        "quotedMsg": null
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 500
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 500
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/102",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/102",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/102/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/52",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "1"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/101",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/whatsapp",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/queue",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/51",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 500
+    },
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    }
+  ],
+  "socket": [
+    {
+      "connection": 1,
+      "event": "connect"
+    },
+    {
+      "connection": 1,
+      "event": "joinNotification",
+      "room": "notification"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "open"
+    },
+    {
+      "connection": 1,
+      "event": "joinTickets",
+      "room": "pending"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": false,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "updateUnread",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": false,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "updateUnread",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "appMessage",
+      "action": "update",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": true,
+      "targets": [
+        "101"
+      ]
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": false,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "updateUnread",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": false,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "updateUnread",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": true,
+      "read": true,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": true,
+      "targets": [
+        "101"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "event": "appMessage",
+      "action": "create",
+      "ticketId": 101,
+      "fromMe": false,
+      "read": false,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "event": "ticket",
+      "action": "updateUnread",
+      "ticketId": 101,
+      "targets": [
+        "101",
+        "open",
+        "notification"
+      ]
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "joinChatBox",
+      "room": "101"
+    },
+    {
+      "connection": 1,
+      "event": "leaveRoom",
+      "room": "102"
+    },
+    {
+      "connection": 1,
+      "event": "disconnect"
+    }
+  ],
+  "errors": [
+    [
+      "network: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      3
+    ]
+  ],
+  "result": "pass"
+}

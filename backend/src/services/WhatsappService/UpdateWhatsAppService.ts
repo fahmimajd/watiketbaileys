@@ -18,7 +18,7 @@ interface WhatsappData {
 
 interface Request {
   whatsappData: WhatsappData;
-  whatsappId: string;
+  whatsappId: number;
 }
 
 interface Response {

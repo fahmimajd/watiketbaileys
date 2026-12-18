@@ -1,13 +1,13 @@
 import { existsSync, readFileSync, readdirSync, unlinkSync } from "fs";
 import { randomBytes } from "crypto";
 import { join } from "path";
-import { sign } from "jsonwebtoken";
 import request from "supertest";
 import app from "../../app";
 import express from "express";
 import multer from "multer";
 import uploadConfig from "../../config/upload";
 import sequelize from "../../database";
+import User from "../../models/User";
 
 const suffix = `.orphan-${randomBytes(8).toString("hex")}`;
 const uploadedPaths = (): string[] => readdirSync(uploadConfig.directory)
@@ -20,17 +20,25 @@ afterAll(async () => {
 });
 
 test("missing ticket rejects a photo without retaining the uploaded file", async () => {
-  expect(process.env.DB_NAME).toBe("watiket_local_integration");
+  expect(process.env.DB_NAME).toMatch(/^lawets1_[a-f0-9]{20}$/);
+  expect(process.env.DB_USER).toBe(process.env.DB_NAME);
   expect(process.env.DB_HOST).toBe("127.0.0.1");
   expect(Number(process.env.DB_PORT)).toBe(13306);
-  const token = sign({ id: 1, profile: "admin" }, process.env.JWT_SECRET as string);
-  const response = await request(app)
-    .post("/messages/999999999")
-    .set("Authorization", `Bearer ${token}`)
-    .attach("medias", Buffer.from("photo-fixture"), { filename: `fixture${suffix}`, contentType: "image/png" });
+  const actor = await User.create({ name: "Synthetic upload", email: `${suffix}@fixture.invalid`, password: "fixture-only" });
+  try {
+    const login = await request(app).post("/auth/login").send({ email: actor.email, password: "fixture-only" });
+    expect(login.status).toBe(200);
+    const { token } = login.body;
+    const response = await request(app)
+      .post("/messages/999999999")
+      .set("Authorization", `Bearer ${token}`)
+      .attach("medias", Buffer.from("photo-fixture"), { filename: `fixture${suffix}`, contentType: "image/png" });
 
-  expect(response.status).toBe(404);
-  expect(uploadedPaths()).toEqual([]);
+    expect(response.status).toBe(404);
+    expect(uploadedPaths()).toEqual([]);
+  } finally {
+    await actor.destroy();
+  }
 });
 
 test("two Excel uploads with the same timestamp preserve each file's bytes", async () => {

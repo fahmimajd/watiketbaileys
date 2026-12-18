@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import AppError from "../../errors/AppError";
 import { SerializeUser } from "../../helpers/SerializeUser";
 import User from "../../models/User";
+import Queue from "../../models/Queue";
 
 interface Request {
   email: string;
@@ -25,7 +26,7 @@ const CreateUserService = async ({
   password,
   name,
   queueIds = [],
-  profile = "admin",
+  profile = "user",
   whatsappId
 }: Request): Promise<Response> => {
   const schema = Yup.object().shape({
@@ -53,22 +54,19 @@ const CreateUserService = async ({
     throw new AppError(err.message);
   }
 
-  const user = await User.create(
-    {
-      email,
-      password,
-      name,
-      profile,
-      whatsappId: whatsappId ? whatsappId : null
-    },
-    { include: ["queues", "whatsapp"] }
-  );
-
-  await user.$set("queues", queueIds);
-
-  await user.reload();
-
-  return SerializeUser(user);
+  if (!Array.isArray(queueIds) || queueIds.some(id => !Number.isSafeInteger(id) || id <= 0)) {
+    throw new AppError("Invalid queue IDs");
+  }
+  return User.sequelize!.transaction(async transaction => {
+    const queues = [...new Set(queueIds)].sort((a, b) => a - b);
+    for (const id of queues) {
+      if (!await Queue.findByPk(id, { transaction, lock: transaction.LOCK.SHARE })) throw new AppError("ERR_QUEUE_NOT_FOUND");
+    }
+    const user = await User.create({ email, password, name, profile, whatsappId: whatsappId || null }, { transaction });
+    if (queues.length) await user.$set("queues", queues, { transaction });
+    await user.reload({ include: ["queues", "whatsapp"], transaction });
+    return SerializeUser(user);
+  });
 };
 
 export default CreateUserService;

@@ -9,10 +9,13 @@ import Grid from "@material-ui/core/Grid";
 
 import { AuthContext } from "../../context/Auth/AuthContext";
 
-import { Button, Divider, } from "@material-ui/core";
+import { Button, Divider } from "@material-ui/core";
+import { useTheme } from "@material-ui/core/styles";
+import { i18n } from "../../translate/i18n";
 
 const VcardPreview = ({ contact, numbers }) => {
     const history = useHistory();
+    const theme = useTheme();
     const { user } = useContext(AuthContext);
 
     const [selectedContact, setContact] = useState({
@@ -60,14 +63,15 @@ const VcardPreview = ({ contact, numbers }) => {
     return (
         <>
             <div style={{
-                minWidth: "250px",
+                width: 250,
+                maxWidth: "100%",
             }}>
-                <Grid container spacing={1}>
-                    <Grid item xs={2}>
-                        <Avatar src={selectedContact.profilePicUrl} />
+                <Grid container alignItems="center" style={{ gap: 4 }}>
+                    <Grid item>
+                        <Avatar src={selectedContact.profilePicUrl} style={{ width: 32, height: 32, backgroundColor: theme.workspace.avatar, color: theme.palette.text.secondary }} />
                     </Grid>
-                    <Grid item xs={9}>
-                        <Typography style={{ marginTop: "12px", marginLeft: "10px" }} variant="subtitle1" color="primary" gutterBottom>
+                    <Grid item xs zeroMinWidth>
+                        <Typography variant="subtitle1" color="primary">
                             {selectedContact.name}
                         </Typography>
                     </Grid>
@@ -78,7 +82,7 @@ const VcardPreview = ({ contact, numbers }) => {
                             color="primary"
                             onClick={handleNewChat}
                             disabled={!selectedContact.number}
-                        >Conversar</Button>
+                        >{i18n.t("messagesList.media.startChat")}</Button>
                     </Grid>
                 </Grid>
             </div>

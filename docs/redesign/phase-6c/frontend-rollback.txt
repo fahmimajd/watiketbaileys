@@ -1,0 +1,1 @@
+PASS: loopback artifact switch serves the ticket deep link and 13 approved JS/CSS digests before and after rollback

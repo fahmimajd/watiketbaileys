@@ -1,0 +1,1983 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "screenshots": {
+    "laptop-light": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "laptop-light-collapsed": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 60,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 60,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 66,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 73,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 384,
+        "y": 0,
+        "width": 982,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 384,
+        "y": 58,
+        "width": 982,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 384,
+        "y": 655.40625,
+        "width": 982,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "laptop-light-inspector": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 1046,
+        "y": 0,
+        "width": 320,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "laptop-dark": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "laptop-dark-collapsed": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 60,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 60,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 66,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 73,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 384,
+        "y": 0,
+        "width": 982,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 384,
+        "y": 58,
+        "width": 982,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 384,
+        "y": 655.40625,
+        "width": 982,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "laptop-dark-inspector": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 1046,
+        "y": 0,
+        "width": 320,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "desktop-light": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 1404,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 1404,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 967.40625,
+        "width": 1404,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "desktop-light-collapsed": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 60,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 60,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 66,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 73,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 384,
+        "y": 0,
+        "width": 1536,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 384,
+        "y": 58,
+        "width": 1536,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 384,
+        "y": 967.40625,
+        "width": 1536,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "desktop-light-inspector": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 1124,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 1124,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 967.40625,
+        "width": 1124,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 1640,
+        "y": 0,
+        "width": 280,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "desktop-dark": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 1404,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 1404,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 967.40625,
+        "width": 1404,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "desktop-dark-collapsed": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 60,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 60,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 66,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 73,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 384,
+        "y": 0,
+        "width": 1536,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 384,
+        "y": 58,
+        "width": 1536,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 384,
+        "y": 967.40625,
+        "width": 1536,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "desktop-dark-inspector": {
+      "width": 1920,
+      "height": 1080,
+      "documentWidth": 1920,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 934.375,
+        "bottom": 1051.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 311,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 15,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 1124,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 1124,
+        "height": 909.40625,
+        "bottom": 967.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 967.40625,
+        "width": 1124,
+        "height": 112.59375,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 1640,
+        "y": 0,
+        "width": 280,
+        "height": 1080,
+        "bottom": 1080,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "laptop-light-composer": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 198,
+        "y": 121,
+        "width": 296,
+        "height": 53.671875,
+        "bottom": 174.671875,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 205,
+        "y": 132.828125,
+        "width": 30,
+        "height": 30,
+        "bottom": 162.828125,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 514.875,
+        "bottom": 572.875,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 572.875,
+        "width": 850,
+        "height": 195.125,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "state-empty": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": null,
+      "avatar": null,
+      "count": 0,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "state-loading": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": null,
+      "avatar": null,
+      "count": 0,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "state-error": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "header": {
+        "x": 192,
+        "y": 0,
+        "width": 323,
+        "height": 117,
+        "bottom": 117,
+        "overflow": 0
+      },
+      "list": {
+        "x": 192,
+        "y": 117,
+        "width": 323,
+        "height": 622.375,
+        "bottom": 739.375,
+        "overflow": 0
+      },
+      "row": null,
+      "avatar": null,
+      "count": 0,
+      "conversation": {
+        "x": 516,
+        "y": 0,
+        "width": 850,
+        "height": 768,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 516,
+        "y": 58,
+        "width": 850,
+        "height": 597.40625,
+        "bottom": 655.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 516,
+        "y": 655.40625,
+        "width": 850,
+        "height": 112.59375,
+        "bottom": 768,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-320-light-inbox": {
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "nav": null,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 154,
+        "bottom": 154,
+        "overflow": 0
+      },
+      "list": {
+        "x": 0,
+        "y": 154,
+        "width": 320,
+        "height": 457.375,
+        "bottom": 611.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 6,
+        "y": 158,
+        "width": 293,
+        "height": 54,
+        "bottom": 212,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 13,
+        "y": 170,
+        "width": 30,
+        "height": 30,
+        "bottom": 200,
+        "overflow": 0
+      },
+      "count": 8,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-320-light-conversation": {
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640,
+        "bottom": 640,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 320,
+        "height": 457.40625,
+        "bottom": 515.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 515.40625,
+        "width": 320,
+        "height": 124.59375,
+        "bottom": 640,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-320-dark-inbox": {
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "nav": null,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 154,
+        "bottom": 154,
+        "overflow": 0
+      },
+      "list": {
+        "x": 0,
+        "y": 154,
+        "width": 320,
+        "height": 457.375,
+        "bottom": 611.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 6,
+        "y": 158,
+        "width": 293,
+        "height": 54,
+        "bottom": 212,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 13,
+        "y": 170,
+        "width": 30,
+        "height": 30,
+        "bottom": 200,
+        "overflow": 0
+      },
+      "count": 8,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-320-dark-conversation": {
+      "width": 320,
+      "height": 640,
+      "documentWidth": 320,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640,
+        "bottom": 640,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 320,
+        "height": 457.40625,
+        "bottom": 515.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 515.40625,
+        "width": 320,
+        "height": 124.59375,
+        "bottom": 640,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-390-light-inbox": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 154,
+        "bottom": 154,
+        "overflow": 0
+      },
+      "list": {
+        "x": 0,
+        "y": 154,
+        "width": 390,
+        "height": 661.375,
+        "bottom": 815.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 6,
+        "y": 158,
+        "width": 363,
+        "height": 54,
+        "bottom": 212,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 13,
+        "y": 170,
+        "width": 30,
+        "height": 30,
+        "bottom": 200,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-390-light-conversation": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 390,
+        "height": 661.40625,
+        "bottom": 719.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 719.40625,
+        "width": 390,
+        "height": 124.59375,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-390-light-inspector": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 390,
+        "height": 661.40625,
+        "bottom": 719.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 719.40625,
+        "width": 390,
+        "height": 124.59375,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 70,
+        "y": 0,
+        "width": 320,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "phone-390-dark-inbox": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 154,
+        "bottom": 154,
+        "overflow": 0
+      },
+      "list": {
+        "x": 0,
+        "y": 154,
+        "width": 390,
+        "height": 661.375,
+        "bottom": 815.375,
+        "overflow": 0
+      },
+      "row": {
+        "x": 6,
+        "y": 158,
+        "width": 363,
+        "height": 54,
+        "bottom": 212,
+        "overflow": 0
+      },
+      "avatar": {
+        "x": 13,
+        "y": 170,
+        "width": 30,
+        "height": 30,
+        "bottom": 200,
+        "overflow": 0
+      },
+      "count": 11,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-390-dark-conversation": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 390,
+        "height": 661.40625,
+        "bottom": 719.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 719.40625,
+        "width": 390,
+        "height": 124.59375,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "inspector": null,
+      "login": null,
+      "outside": []
+    },
+    "phone-390-dark-inspector": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "transcript": {
+        "x": 0,
+        "y": 58,
+        "width": 390,
+        "height": 661.40625,
+        "bottom": 719.40625,
+        "overflow": 0
+      },
+      "composer": {
+        "x": 0,
+        "y": 719.40625,
+        "width": 390,
+        "height": 124.59375,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "inspector": {
+        "x": 70,
+        "y": 0,
+        "width": 320,
+        "height": 844,
+        "bottom": 844,
+        "overflow": 0
+      },
+      "login": null,
+      "outside": []
+    },
+    "login-light": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": {
+        "x": 756,
+        "y": 224.140625,
+        "width": 400,
+        "height": 335.0625,
+        "bottom": 559.203125,
+        "overflow": 0
+      },
+      "outside": []
+    },
+    "phone-390-login-light": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": {
+        "x": 19.5,
+        "y": 358.421875,
+        "width": 351,
+        "height": 313.0625,
+        "bottom": 671.484375,
+        "overflow": 0
+      },
+      "outside": []
+    },
+    "login-dark": {
+      "width": 1366,
+      "height": 768,
+      "documentWidth": 1366,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": {
+        "x": 756,
+        "y": 224.140625,
+        "width": 400,
+        "height": 335.0625,
+        "bottom": 559.203125,
+        "overflow": 0
+      },
+      "outside": []
+    },
+    "phone-390-login-dark": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": {
+        "x": 19.5,
+        "y": 358.421875,
+        "width": 351,
+        "height": 313.0625,
+        "bottom": 671.484375,
+        "overflow": 0
+      },
+      "outside": []
+    },
+    "brand-marks": {
+      "width": 1024,
+      "height": 500,
+      "documentWidth": 1024,
+      "nav": null,
+      "header": null,
+      "list": null,
+      "row": null,
+      "avatar": null,
+      "count": null,
+      "conversation": null,
+      "transcript": null,
+      "composer": null,
+      "inspector": null,
+      "login": null,
+      "outside": []
+    }
+  },
+  "contrast": {
+    "light": [
+      {
+        "fg": "fg",
+        "bg": "surface",
+        "min": 4.5,
+        "ratio": 15.776133826778695
+      },
+      {
+        "fg": "muted",
+        "bg": "surface",
+        "min": 4.5,
+        "ratio": 6.157894134644538
+      },
+      {
+        "fg": "accent",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 6.446208047355174
+      },
+      {
+        "fg": "fg",
+        "bg": "canvas",
+        "min": 4.5,
+        "ratio": 14.708115081211357
+      },
+      {
+        "fg": "muted",
+        "bg": "canvas",
+        "min": 4.5,
+        "ratio": 5.741014660799302
+      },
+      {
+        "fg": "accent",
+        "bg": "canvas",
+        "min": 3,
+        "ratio": 6.009810187905213
+      },
+      {
+        "fg": "fg",
+        "bg": "sidebar",
+        "min": 4.5,
+        "ratio": 14.074730122262661
+      },
+      {
+        "fg": "muted",
+        "bg": "sidebar",
+        "min": 4.5,
+        "ratio": 5.493785677671523
+      },
+      {
+        "fg": "accent",
+        "bg": "sidebar",
+        "min": 3,
+        "ratio": 5.751005891220155
+      },
+      {
+        "fg": "fg",
+        "bg": "hover",
+        "min": 4.5,
+        "ratio": 13.809093961552717
+      },
+      {
+        "fg": "muted",
+        "bg": "hover",
+        "min": 4.5,
+        "ratio": 5.390099985476857
+      },
+      {
+        "fg": "accent",
+        "bg": "hover",
+        "min": 3,
+        "ratio": 5.64246561287069
+      },
+      {
+        "fg": "fg",
+        "bg": "selected",
+        "min": 4.5,
+        "ratio": 13.063988959570922
+      },
+      {
+        "fg": "muted",
+        "bg": "selected",
+        "min": 4.5,
+        "ratio": 5.0992633475668905
+      },
+      {
+        "fg": "accent",
+        "bg": "selected",
+        "min": 3,
+        "ratio": 5.338011941734434
+      },
+      {
+        "fg": "fg",
+        "bg": "out",
+        "min": 4.5,
+        "ratio": 13.403842047810231
+      },
+      {
+        "fg": "fg",
+        "bg": "avatar",
+        "min": 4.5,
+        "ratio": 12.937764988366693
+      },
+      {
+        "fg": "on-accent",
+        "bg": "accent",
+        "min": 4.5,
+        "ratio": 6.446208047355174
+      },
+      {
+        "fg": "control",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 3.6761518625026413
+      },
+      {
+        "fg": "control",
+        "bg": "canvas",
+        "min": 3,
+        "ratio": 3.4272823267967065
+      },
+      {
+        "fg": "danger",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 6.863228399652433
+      }
+    ],
+    "dark": [
+      {
+        "fg": "fg",
+        "bg": "surface",
+        "min": 4.5,
+        "ratio": 15.291906037249078
+      },
+      {
+        "fg": "muted",
+        "bg": "surface",
+        "min": 4.5,
+        "ratio": 6.296256740518404
+      },
+      {
+        "fg": "accent",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 7.359277316099429
+      },
+      {
+        "fg": "fg",
+        "bg": "canvas",
+        "min": 4.5,
+        "ratio": 16.27269943798423
+      },
+      {
+        "fg": "muted",
+        "bg": "canvas",
+        "min": 4.5,
+        "ratio": 6.700086521148259
+      },
+      {
+        "fg": "accent",
+        "bg": "canvas",
+        "min": 3,
+        "ratio": 7.831287189049752
+      },
+      {
+        "fg": "fg",
+        "bg": "sidebar",
+        "min": 4.5,
+        "ratio": 15.737985667560235
+      },
+      {
+        "fg": "muted",
+        "bg": "sidebar",
+        "min": 4.5,
+        "ratio": 6.479924615034054
+      },
+      {
+        "fg": "accent",
+        "bg": "sidebar",
+        "min": 3,
+        "ratio": 7.573954524848057
+      },
+      {
+        "fg": "fg",
+        "bg": "hover",
+        "min": 4.5,
+        "ratio": 13.221858988018178
+      },
+      {
+        "fg": "muted",
+        "bg": "hover",
+        "min": 4.5,
+        "ratio": 5.443939988429928
+      },
+      {
+        "fg": "accent",
+        "bg": "hover",
+        "min": 3,
+        "ratio": 6.363060738809759
+      },
+      {
+        "fg": "fg",
+        "bg": "selected",
+        "min": 4.5,
+        "ratio": 11.736030423517514
+      },
+      {
+        "fg": "muted",
+        "bg": "selected",
+        "min": 4.5,
+        "ratio": 4.8321681078217065
+      },
+      {
+        "fg": "accent",
+        "bg": "selected",
+        "min": 3,
+        "ratio": 5.648001123369603
+      },
+      {
+        "fg": "fg",
+        "bg": "out",
+        "min": 4.5,
+        "ratio": 10.561698350787713
+      },
+      {
+        "fg": "fg",
+        "bg": "avatar",
+        "min": 4.5,
+        "ratio": 11.107176812552872
+      },
+      {
+        "fg": "on-accent",
+        "bg": "accent",
+        "min": 4.5,
+        "ratio": 7.831287189049752
+      },
+      {
+        "fg": "control",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 3.467914906975237
+      },
+      {
+        "fg": "control",
+        "bg": "canvas",
+        "min": 3,
+        "ratio": 3.690340289840344
+      },
+      {
+        "fg": "danger",
+        "bg": "surface",
+        "min": 3,
+        "ratio": 9.162414341184132
+      }
+    ]
+  },
+  "exercised": [
+    "expanded/collapsed navigation",
+    "compact heading",
+    "neutral and outgoing bubbles",
+    "tight transcript",
+    "integrated composer",
+    "contact inspector",
+    "both switchable themes",
+    "selection/unread/hover/keyboard focus",
+    "consistent initials",
+    "only active conversations accept replies",
+    "active/queue/resolved/search and queue filter",
+    "conversation header",
+    "quote and attachment preview",
+    "success/error toasts with retry",
+    "multiline replies and Inbox order",
+    "empty/loading/error list states",
+    "phone notice leaves Inbox controls available",
+    "one-pane phone inbox/conversation and return focus",
+    "inspector reflow with focus",
+    "attachment preview reflow with focus",
+    "long quote keeps a usable transcript",
+    "login concept",
+    "operator navigation and drawer theme focus",
+    "three original marks at favicon scale"
+  ],
+  "network": {
+    "unexpected": [],
+    "blockedPage": [],
+    "browserErrors": []
+  }
+}

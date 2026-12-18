@@ -2,7 +2,7 @@ import { unlink } from "fs";
 import { join } from "path";
 import { promisify } from "util";
 import AppError from "../../errors/AppError";
-import { getIO } from "../../libs/socket";
+import { publishMessageEvent } from "../../libs/socket";
 import { getWbot } from "../../libs/wbot-baileys";
 import Message from "../../models/Message";
 import Ticket from "../../models/Ticket";
@@ -70,7 +70,9 @@ const RetryFailedMediaService = async (messageId: string, profile: string): Prom
       throw err;
     }
     await record.destroy().catch(err => logger.error({ err, messageId }, "Failed to remove repaired media recovery data"));
-    const repaired = await Message.findByPk(messageId, { include: ["contact", "quotedMsg"] }).catch(err => {
+    const repaired = await Message.findByPk(messageId, {
+      include: ["contact", { model: Message, as: "quotedMsg", where: { ticketId: ticket.id }, required: false }]
+    }).catch(err => {
       logger.error({ err, messageId }, "Failed to reload repaired media message");
       return null;
     });
@@ -79,8 +81,7 @@ const RetryFailedMediaService = async (messageId: string, profile: string): Prom
       message.setDataValue("body", body);
     }
     try {
-      const room = ticket.id.toString();
-      getIO().to(room).emit("appMessage", { action: "update", message: repaired || message }, [room]);
+      await publishMessageEvent(repaired || message, "update");
     } catch (err) {
       logger.error({ err, messageId }, "Failed to notify repaired media message");
     }

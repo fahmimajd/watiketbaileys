@@ -1,10 +1,20 @@
 import { Request, Response } from "express";
 
-import { getIO } from "../libs/socket";
+import { publishAdminEvent } from "../libs/socket";
 import AppError from "../errors/AppError";
 
 import UpdateSettingService from "../services/SettingServices/UpdateSettingService";
 import ListSettingsService from "../services/SettingServices/ListSettingsService";
+
+const synchronizedSettings = [
+  "userCreation",
+  "outOfHours",
+  "outOfHoursMessage",
+  "businessHoursStart",
+  "businessHoursEnd",
+  "businessDays",
+  "businessTzOffsetMin"
+];
 
 export const index = async (req: Request, res: Response): Promise<Response> => {
   if (req.user.profile !== "admin") {
@@ -31,11 +41,9 @@ export const update = async (
     value
   });
 
-  const io = getIO();
-  io.emit("settings", {
-    action: "update",
-    setting
-  });
+  if (setting && synchronizedSettings.includes(setting.key)) {
+    await publishAdminEvent("settings", { action: "update", setting });
+  }
 
   return res.status(200).json(setting);
 };

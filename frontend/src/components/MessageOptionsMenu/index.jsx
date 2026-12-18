@@ -8,10 +8,12 @@ import ConfirmationModal from "../ConfirmationModal";
 import { Menu } from "@material-ui/core";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { ReplyMessageContext } from "../../context/ReplyingMessage/ReplyingMessageContext";
+import useNoticePopover from "../../hooks/useNoticePopover";
 import toastError from "../../errors/toastError";
 
 const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl }) => {
   const { setReplyingMessage } = useContext(ReplyMessageContext);
+  const noticeMenu = useNoticePopover();
   const { user } = useContext(AuthContext);
   const [confirmationOpen, setConfirmationOpen] = useState(false);
   const [retrying, setRetrying] = useState(false);
@@ -57,6 +59,7 @@ const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl }) => {
         {i18n.t("messageOptionsMenu.confirmationModal.message")}
       </ConfirmationModal>
       <Menu
+        {...noticeMenu}
         anchorEl={anchorEl}
         getContentAnchorEl={null}
         anchorOrigin={{

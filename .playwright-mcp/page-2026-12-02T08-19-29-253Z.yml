@@ -1,0 +1,22 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - heading "Login" [level=1] [ref=e8]
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic:
+          - text: Email
+          - generic [aria-hidden]: "*"
+        - generic [ref=e11]:
+          - textbox "Email" [active] [ref=e12]
+          - group [aria-hidden]
+      - generic [ref=e13]:
+        - generic:
+          - text: Password
+          - generic [aria-hidden]: "*"
+        - generic [ref=e14]:
+          - textbox "Password" [ref=e15]
+          - button "toggle password visibility" [ref=e17] [cursor=pointer]
+          - group [aria-hidden]
+      - button "Enter" [ref=e21] [cursor=pointer]
+      - link "Don't have an account? Register!" [ref=e25] [cursor=pointer]:
+        - /url: /signup

@@ -1,0 +1,5 @@
+Inspector: exact 52 REST record multiset, ordered 27 Socket.IO events, edit payloads and cross-agent proof.
+Raw REST changes (1-based): [[3,"GET /whatsapp","GET /users/21"],[4,"GET /users/21","GET /whatsapp"],[9,"GET /tickets/101","POST /messages/101/read"],[10,"POST /messages/101/read","GET /tickets/101"],[23,"GET /tickets/104","POST /messages/104/read"],[24,"POST /messages/104/read","GET /tickets/104"]]
+Both media and presentation cycles had 0 REST / 0 Socket.IO. Anchor displacement: 0px before / 0px after.
+Inspector voice POST: one simulated 400 per build; oscillator multipart sizes 21517 before and 22285 after.
+Final revision: disabled Cancel text/border, disabled Save and spinner verified in browser.

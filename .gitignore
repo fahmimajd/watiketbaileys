@@ -34,4 +34,7 @@ frontend/node_modules/
 
 # Docker/containers
 .docker/
+!/.docker/
+/.docker/*
+!/.docker/init-roles.sh
 .tmp/

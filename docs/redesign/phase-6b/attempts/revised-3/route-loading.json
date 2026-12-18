@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "denied": [
+    "/static/Contacts-y2eXC6xJ.js",
+    "/static/TableRow-BP5gisK2.js",
+    "/static/ManagementList-BVwRw4hb.js"
+  ],
+  "attempts": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh_token",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/contacts",
+      "status": 200
+    }
+  ],
+  "pendingLocalized": true,
+  "pendingShellStable": true,
+  "failureLocalized": true,
+  "inboxVisible": true,
+  "alertCleared": true,
+  "shellStable": true,
+  "browser": "Edg/158.0.4370.61",
+  "unauthorizedAssets": [
+    "/static/index-zhBO_6jX.js"
+  ],
+  "interceptionByStep": {
+    "unauthenticated redirect": 0,
+    "first Inbox": 0,
+    "rejected chunk": 0,
+    "returned Inbox": 0,
+    "before reload": 0,
+    "reloaded Contacts": 0
+  },
+  "interceptionFaults": []
+}

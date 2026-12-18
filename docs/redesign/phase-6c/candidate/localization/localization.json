@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "preferences": [
+    {
+      "path": "/login",
+      "lang": "id",
+      "heading": "Masuk"
+    },
+    {
+      "path": "/login?probe=reload",
+      "lang": "id",
+      "heading": "Masuk"
+    },
+    {
+      "path": "/login?lng=pt-BR",
+      "lang": "pt",
+      "heading": "Login"
+    },
+    {
+      "path": "/login?probe=cookie",
+      "lang": "es",
+      "heading": "Inicio de Sesión"
+    },
+    {
+      "path": "/login?lng=fr-FR",
+      "lang": "en",
+      "heading": "Login"
+    },
+    {
+      "path": "/login?probe=session",
+      "lang": "pt",
+      "heading": "Login"
+    },
+    {
+      "path": "/login?probe=stale",
+      "lang": "id",
+      "heading": "Masuk"
+    }
+  ],
+  "screenshots": [
+    "login-390-id.png",
+    "login-error-390-id-light.png",
+    "login-error-390-id-dark.png",
+    "connections-1366-id.png",
+    "contact-validation-320-id-dark.png"
+  ],
+  "toasts": {
+    "light": {
+      "text": "Gagal masuk. Coba lagi.",
+      "close": "Tutup pemberitahuan",
+      "width": 252,
+      "height": 46,
+      "inView": true,
+      "alert": true,
+      "submitAvailable": true,
+      "closeAvailable": true,
+      "closeWidth": 44,
+      "closeHeight": 44,
+      "color": "rgb(32, 35, 39)",
+      "background": "rgb(255, 255, 255)",
+      "contrast": 15.776133826778695
+    },
+    "dark": {
+      "text": "Gagal masuk. Coba lagi.",
+      "close": "Tutup pemberitahuan",
+      "width": 252,
+      "height": 46,
+      "inView": true,
+      "alert": true,
+      "submitAvailable": true,
+      "closeAvailable": true,
+      "closeWidth": 44,
+      "closeHeight": 44,
+      "color": "rgb(237, 238, 240)",
+      "background": "rgb(23, 24, 27)",
+      "contrast": 15.291906037249078
+    }
+  },
+  "management": {
+    "phone": {
+      "viewport": 320,
+      "inset": 12,
+      "aligned": true,
+      "focusable": true,
+      "described": true,
+      "contained": true,
+      "hint": "Geser ke samping untuk melihat kolom lainnya.",
+      "horizontal": 226
+    },
+    "desktop": {
+      "viewport": 1366,
+      "inset": 20,
+      "aligned": true,
+      "focusable": true,
+      "described": true,
+      "contained": true,
+      "horizontal": 0
+    }
+  },
+  "nav": [
+    "Dasbor",
+    "Koneksi",
+    "Percakapan",
+    "Kontak",
+    "Balasan Cepat",
+    "Pengguna",
+    "Antrean",
+    "Pengaturan"
+  ]
+}

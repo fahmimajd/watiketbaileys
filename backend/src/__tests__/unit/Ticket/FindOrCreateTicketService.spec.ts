@@ -4,10 +4,12 @@ import FindOrCreateTicketService from "../../../services/TicketServices/FindOrCr
 import ShowTicketService from "../../../services/TicketServices/ShowTicketService";
 
 jest.mock("../../../models/Contact", () => ({ __esModule: true, default: { findByPk: jest.fn() } }));
+jest.mock("../../../models/Whatsapp", () => ({ __esModule: true, default: { findByPk: jest.fn().mockResolvedValue({ id: 3 }) } }));
 jest.mock("../../../models/Ticket", () => ({ __esModule: true, default: {
   findOne: jest.fn(), create: jest.fn(), sequelize: { transaction: jest.fn() }
 } }));
 jest.mock("../../../services/TicketServices/ShowTicketService");
+jest.mock("../../../libs/socket", () => ({ publishTicketUpdate: jest.fn() }));
 
 type StoredTicket = {
   id: number;
@@ -23,8 +25,8 @@ test("simultaneous photos from one contact reuse the same open ticket", async ()
   let releaseLock: (() => void) | undefined;
   let previous = Promise.resolve();
 
-  (Ticket.sequelize!.transaction as jest.Mock).mockImplementation(async (fn: (transaction: unknown) => Promise<number>) => {
-    const context = { LOCK: { UPDATE: "UPDATE" }, acquire: async () => {
+  (Ticket.sequelize!.transaction as jest.Mock).mockImplementation(async (_options: unknown, fn: (transaction: unknown) => Promise<unknown>) => {
+    const context = { LOCK: { UPDATE: "UPDATE", SHARE: "SHARE" }, acquire: async () => {
       const ahead = previous;
       let release!: () => void;
       previous = new Promise<void>(resolve => { release = resolve; });

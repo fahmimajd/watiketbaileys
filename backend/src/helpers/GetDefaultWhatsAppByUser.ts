@@ -1,11 +1,13 @@
+import { Transaction } from "sequelize";
 import User from "../models/User";
 import Whatsapp from "../models/Whatsapp";
 import { logger } from "../utils/logger";
 
 const GetDefaultWhatsAppByUser = async (
-  userId: number
+  userId: number,
+  transaction?: Transaction
 ): Promise<Whatsapp | null> => {
-  const user = await User.findByPk(userId, {include: ["whatsapp"]});
+  const user = await User.findByPk(userId, { include: ["whatsapp"], transaction });
   if( user === null ) {
     return null;
   }

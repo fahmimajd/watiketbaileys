@@ -1,0 +1,3 @@
+PASS: omitted role persists as operator; explicit admin provisioning works
+PASS: signup denied when disabled, missing or unknown; enabled signup persists an operator
+PASS: seed refuses missing credentials; explicit admin credential is persisted and verifies

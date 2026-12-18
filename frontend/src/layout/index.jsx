@@ -1,22 +1,6 @@
-import React, { useState, useContext, useEffect } from "react";
-import clsx from "clsx";
-import {
-  makeStyles,
-  Drawer,
-  AppBar,
-  Toolbar,
-  List,
-  Typography,
-  Divider,
-  MenuItem,
-  IconButton,
-  Menu,
-  Switch,
-} from "@material-ui/core";
-import MenuIcon from "@material-ui/icons/Menu";
-import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import AccountCircle from "@material-ui/icons/AccountCircle";
-import Brightness4Icon from "@material-ui/icons/Brightness4";
+import React, { useState, useContext } from "react";
+import { makeStyles, Typography, MenuItem, IconButton, Menu, Switch, useMediaQuery } from "@material-ui/core";
+import { CircleUserRound, LogOut, Moon, Sun, UserRound } from "lucide-react";
 
 import MainListItems from "./MainListItems";
 import NotificationsPopOver from "../components/NotificationsPopOver";
@@ -24,137 +8,83 @@ import UserModal from "../components/UserModal";
 import { AuthContext } from "../context/Auth/AuthContext";
 import BackdropLoading from "../components/BackdropLoading";
 import { i18n } from "../translate/i18n";
+import useNoticePopover from "../hooks/useNoticePopover";
 import { useThemeContext } from "../context/DarkMode";
 
-const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
   root: {
-    display: "flex",
+    display: "grid",
+    gridTemplate: "48px minmax(0, 1fr) / var(--workspace-rail-width) minmax(0, 1fr)",
     height: "100vh",
-    [theme.breakpoints.down("sm")]: {
-      height: "calc(100vh - 56px)",
+    "@supports (height: 100dvh)": { height: "100dvh" },
+    [`@media ${theme.workspace.compact}`]: {
+      height: "100%",
+      gridTemplate: "44px 44px minmax(0, 1fr) / minmax(0, 1fr)",
     },
   },
   toolbar: {
-    paddingRight: 24,
-  },
-  toolbarIcon: {
+    gridColumn: 2,
+    gridRow: 1,
     display: "flex",
     alignItems: "center",
-    justifyContent: "flex-end",
-    padding: "0 8px",
-    minHeight: "48px",
-  },
-  appBar: {
-    zIndex: theme.zIndex.drawer + 1,
-    transition: theme.transitions.create(["width", "margin"], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen,
-    }),
-    backgroundColor: theme.palette.background.paper,
+    gap: theme.spacing(1),
+    padding: theme.spacing(0, 3),
+    background: theme.palette.background.paper,
     borderBottom: `1px solid ${theme.palette.divider}`,
-    boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-  },
-  appBarShift: {
-    marginLeft: drawerWidth,
-    width: `calc(100% - ${drawerWidth}px)`,
-    transition: theme.transitions.create(["width", "margin"], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-  },
-  menuButton: {
-    marginRight: 36,
-    color: theme.palette.text.primary,
-  },
-  menuButtonHidden: {
-    display: "none",
-  },
-  title: {
-    flexGrow: 1,
-    color: theme.palette.text.primary,
-    fontWeight: 600,
-  },
-  drawerPaper: {
-    position: "relative",
-    whiteSpace: "nowrap",
-    width: drawerWidth,
-    transition: theme.transitions.create("width", {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-    backgroundColor: theme.palette.background.paper,
-    borderRight: `1px solid ${theme.palette.divider}`,
-  },
-  drawerPaperClose: {
-    overflowX: "hidden",
-    transition: theme.transitions.create("width", {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen,
-    }),
-    width: theme.spacing(7),
-    [theme.breakpoints.up("sm")]: {
-      width: theme.spacing(9),
+    [`@media ${theme.workspace.compact}`]: {
+      gridColumn: 1,
+      padding: theme.spacing(0, 2),
+      "& .MuiIconButton-root": { minWidth: 44, minHeight: 44 },
     },
   },
-  appBarSpacer: {
-    minHeight: "48px",
+  title: {
+    flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: theme.spacing(2),
+    "& img": { flexShrink: 0, padding: 2, borderRadius: 5, background: "#F6F7F8" },
+    "& span": { fontWeight: 700, lineHeight: 1.45 },
   },
+  themeSwitch: {
+    display: "flex", alignItems: "center", color: theme.palette.text.secondary,
+    [`@media ${theme.workspace.compact}`]: {
+      "& .MuiSwitch-root": { width: 44, height: 44, padding: "17px 9px" },
+      "& .MuiSwitch-switchBase": { top: 10, left: 2 },
+      "& .MuiSwitch-input": { top: -10, height: "calc(100% + 20px)" },
+    },
+  },
+  accountAction: { gap: theme.spacing(2) },
   content: {
-    flex: 1,
+    gridColumn: 2,
+    gridRow: 2,
+    minWidth: 0,
+    minHeight: 0,
     overflow: "auto",
     background: theme.palette.background.default,
+    [`@media ${theme.workspace.compact}`]: { gridColumn: 1, gridRow: 3 },
   },
-  container: {
-    paddingTop: theme.spacing(4),
-    paddingBottom: theme.spacing(4),
-  },
-  paper: {
-    padding: theme.spacing(2),
-    display: "flex",
-    overflow: "auto",
-    flexDirection: "column",
-  },
-  switch: {
-    transform: "scale(0.8)",
-  },
-  iconButton: {
+  skip: {
+    position: "fixed",
+    left: theme.spacing(2),
+    top: theme.spacing(2),
+    zIndex: theme.zIndex.tooltip,
+    padding: theme.spacing(2, 3),
+    borderRadius: theme.shape.borderRadius,
+    background: theme.palette.background.paper,
     color: theme.palette.text.primary,
-  },
-  themeSwitchContainer: {
-    display: "flex",
-    alignItems: "center",
-  },
-  themeIcon: {
-    color: theme.palette.text.primary,
+    "&:not(:focus)": { clipPath: "inset(50%)" },
   },
 }));
 
 const LoggedInLayout = ({ children }) => {
   const classes = useStyles();
+  const narrow = useMediaQuery("(max-width: 1279.95px)", { noSsr: true });
+  const [sidebarExpanded, setSidebarExpanded] = useState(null);
+  const expanded = sidebarExpanded ?? !narrow;
   const [userModalOpen, setUserModalOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { handleLogout, loading } = useContext(AuthContext);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerVariant, setDrawerVariant] = useState("permanent");
-  const { user } = useContext(AuthContext);
+  const noticeMenu = useNoticePopover();
+  const { handleLogout, loading, user } = useContext(AuthContext);
   const { darkMode, toggleTheme } = useThemeContext();
-
-  useEffect(() => {
-    if (document.body.offsetWidth > 600) {
-      setDrawerOpen(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (document.body.offsetWidth < 600) {
-      setDrawerVariant("temporary");
-    } else {
-      setDrawerVariant("permanent");
-    }
-  }, [drawerOpen]);
 
   const handleMenu = (event) => {
     setAnchorEl(event.currentTarget);
@@ -176,95 +106,47 @@ const LoggedInLayout = ({ children }) => {
     handleLogout();
   };
 
-  const drawerClose = () => {
-    if (document.body.offsetWidth < 600) {
-      setDrawerOpen(false);
-    }
-  };
-
   if (loading) {
     return <BackdropLoading />;
   }
 
   return (
-    <div className={classes.root}>
-      <Drawer
-        variant={drawerVariant}
-        className={drawerOpen ? classes.drawerPaper : classes.drawerPaperClose}
-        classes={{
-          paper: clsx(
-            classes.drawerPaper,
-            !drawerOpen && classes.drawerPaperClose
-          ),
-        }}
-        open={drawerOpen}
-      >
-        <div className={classes.toolbarIcon}>
-          <IconButton onClick={() => setDrawerOpen(!drawerOpen)}>
-            <ChevronLeftIcon />
-          </IconButton>
-        </div>
-        <Divider />
-        <List>
-          <MainListItems drawerClose={drawerClose} />
-        </List>
-        <Divider />
-      </Drawer>
+    <div className={classes.root} style={{ "--workspace-rail-width": expanded ? "192px" : "60px" }}>
+      <a className={classes.skip} href="#workspace-content">{i18n.t("mainDrawer.skip")}</a>
       <UserModal
         open={userModalOpen}
         onClose={() => setUserModalOpen(false)}
         userId={user?.id}
       />
-      <AppBar
-        position="absolute"
-        className={clsx(classes.appBar, drawerOpen && classes.appBarShift)}
-      >
-        <Toolbar variant="dense" className={classes.toolbar}>
-          <IconButton
-            edge="start"
-            aria-label="open drawer"
-            onClick={() => setDrawerOpen(!drawerOpen)}
-            className={clsx(
-              classes.menuButton,
-              drawerOpen && classes.menuButtonHidden
-            )}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography
-            component="h1"
-            variant="h6"
-            noWrap
-            className={classes.title}
-          >
-            WhaTicket
-          </Typography>
-
-          <div className={classes.themeSwitchContainer}>
-            <Brightness4Icon className={classes.themeIcon} />
-            <Switch
-              checked={darkMode}
-              onChange={toggleTheme}
-              color="default"
-              className={classes.switch}
-            />
-          </div>
-
-          {user.id && (
-            <NotificationsPopOver className={classes.iconButton} />
-          )}
+      <header className={classes.toolbar}>
+        <div className={classes.title}>
+          <img src="/sapuan.svg" width="24" height="24" alt="" />
+          <Typography component="span" noWrap color="inherit">Lawet Kebumen</Typography>
+        </div>
+        <div className={classes.themeSwitch}>
+          {darkMode ? <Sun size={16} strokeWidth={1.75} aria-hidden="true" /> : <Moon size={16} strokeWidth={1.75} aria-hidden="true" />}
+          <Switch
+            checked={darkMode}
+            onChange={toggleTheme}
+            color="primary"
+            size="small"
+            inputProps={{ "aria-label": i18n.t("mainDrawer.appBar.darkMode"), role: "switch" }}
+          />
+        </div>
+        {user.id && <NotificationsPopOver />}
 
           <div>
             <IconButton
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
+              aria-label={i18n.t("mainDrawer.appBar.account")}
+              aria-controls={menuOpen ? "menu-appbar" : undefined}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
               onClick={handleMenu}
-              className={classes.iconButton}
             >
-              <AccountCircle />
+              <CircleUserRound size={16} strokeWidth={1.75} aria-hidden="true" />
             </IconButton>
             <Menu
+              {...noticeMenu}
               id="menu-appbar"
               anchorEl={anchorEl}
               getContentAnchorEl={null}
@@ -279,19 +161,20 @@ const LoggedInLayout = ({ children }) => {
               open={menuOpen}
               onClose={handleCloseMenu}
             >
-              <MenuItem onClick={handleOpenUserModal}>
+              <MenuItem className={classes.accountAction} onClick={handleOpenUserModal}>
+                <UserRound size={16} strokeWidth={1.75} aria-hidden="true" />
                 {i18n.t("mainDrawer.appBar.user.profile")}
               </MenuItem>
-              <MenuItem onClick={handleClickLogout}>
+              <MenuItem className={classes.accountAction} onClick={handleClickLogout}>
+                <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
                 {i18n.t("mainDrawer.appBar.user.logout")}
               </MenuItem>
             </Menu>
           </div>
-        </Toolbar>
-      </AppBar>
-      <main className={classes.content}>
-        <div className={classes.appBarSpacer} />
-        {children ? children : null}
+      </header>
+      <MainListItems expanded={expanded} onToggle={() => setSidebarExpanded(!expanded)} />
+      <main className={classes.content} id="workspace-content" tabIndex={-1}>
+        {children}
       </main>
     </div>
   );

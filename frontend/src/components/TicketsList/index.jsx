@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useReducer, useContext } from "react";
+import React, { useState, useEffect, useReducer, useContext, useCallback } from "react";
 import { subscribe } from "../../services/socket-io";
 
 import { makeStyles } from "@material-ui/core/styles";
@@ -14,61 +14,41 @@ import { AuthContext } from "../../context/Auth/AuthContext";
 
 const useStyles = makeStyles(theme => ({
 	ticketsListWrapper: {
-		position: "relative",
 		display: "flex",
-		height: "100%",
+		flex: 1,
+		minHeight: 0,
 		flexDirection: "column",
 		overflow: "hidden",
-		borderTopRightRadius: 0,
-		borderBottomRightRadius: 0,
 	},
 
 	ticketsList: {
 		flex: 1,
-		overflowY: "scroll",
+		overflowY: "auto",
+		scrollbarGutter: "stable",
 		...theme.scrollbarStyles,
-		borderTop: "2px solid rgba(0, 0, 0, 0.12)",
-	},
-
-	ticketsListHeader: {
-		color: "rgb(67, 83, 105)",
-		zIndex: 2,
-		backgroundColor: "white",
-		borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-		display: "flex",
-		alignItems: "center",
-		justifyContent: "space-between",
-	},
-
-	ticketsCount: {
-		fontWeight: "normal",
-		color: "rgb(104, 121, 146)",
-		marginLeft: "8px",
-		fontSize: "14px",
 	},
 
 	noTicketsText: {
 		textAlign: "center",
-		color: "rgb(104, 121, 146)",
-		fontSize: "14px",
+		color: theme.palette.text.secondary,
 		lineHeight: "1.4",
 	},
 
 	noTicketsTitle: {
 		textAlign: "center",
-		fontSize: "16px",
-		fontWeight: "600",
-		margin: "0px",
+		fontSize: "0.875rem",
+		fontWeight: 600,
+		margin: 0,
 	},
 
 	noTicketsDiv: {
 		display: "flex",
-		height: "100px",
-		margin: 40,
+		padding: theme.spacing(8, 5),
 		flexDirection: "column",
 		alignItems: "center",
 		justifyContent: "center",
 	},
+	list: { padding: 0 },
 }));
 
 const reducer = (state, action) => {
@@ -109,6 +89,16 @@ const reducer = (state, action) => {
 		state.unshift(ticket);
 
 		return [...state];
+	}
+
+	if (action.type === "PATCH_SEARCH_TICKET") {
+		const { ticketId, patch } = action;
+		const index = state.findIndex(ticket => ticket.id === ticketId);
+		if (index === -1) return state;
+		const next = state.slice();
+		if (patch === null) next.splice(index, 1);
+		else next[index] = { ...state[index], ...patch };
+		return next;
 	}
 
 	if (action.type === "UPDATE_TICKET_UNREAD_MESSAGES") {
@@ -154,63 +144,79 @@ const reducer = (state, action) => {
 	const classes = useStyles();
 	const [pageNumber, setPageNumber] = useState(1);
 	const [ticketsList, dispatch] = useReducer(reducer, []);
-	const { user } = useContext(AuthContext);
+	const { user: { id: userId, profile } } = useContext(AuthContext);
+	const onSnapshot = useCallback(tickets => dispatch({ type: "LOAD_TICKETS", payload: tickets }), []);
 
 	useEffect(() => {
 		dispatch({ type: "RESET" });
-		setPageNumber(1);
-	}, [status, searchParam, dispatch, showAll, selectedQueueIds]);
+	}, [status, showAll, selectedQueueIds]);
 
-	const { tickets, hasMore, loading } = useTickets({
+	useEffect(() => {
+		setPageNumber(1);
+	}, [status, searchParam, showAll, selectedQueueIds]);
+
+	const { hasMore, loading, recordTicketChange } = useTickets({
 		pageNumber,
 		searchParam,
 		status,
 		showAll,
 		queueIds: JSON.stringify(selectedQueueIds),
+		errorClassName: "inbox-ticket-error",
+		onSnapshot,
 	});
 
 	useEffect(() => {
-		if (!status && !searchParam) return;
-		dispatch({
-			type: "LOAD_TICKETS",
-			payload: tickets,
-		});
-	}, [tickets, status, searchParam]);
+		const matchesQueue = ticket => !selectedQueueIds.length || !ticket.queueId || selectedQueueIds.includes(ticket.queueId);
+		const matchesList = ticket => ticket.status === status && matchesQueue(ticket) &&
+			(profile !== "admin" || showAll || ticket.status === "pending" || ticket.userId === userId);
 
-	useEffect(() => {
-		const shouldUpdateTicket = ticket => !searchParam &&
-			(!ticket.userId || ticket.userId === user?.id || showAll) &&
-			(!ticket.queueId || selectedQueueIds.indexOf(ticket.queueId) > -1);
-
-		const notBelongsToUserQueues = ticket =>
-			ticket.queueId && selectedQueueIds.indexOf(ticket.queueId) === -1;
+		const patchSearchTicket = (ticketId, patch) => {
+			recordTicketChange(ticketId, patch);
+			dispatch({ type: "PATCH_SEARCH_TICKET", ticketId, patch: patch || null });
+		};
 
 		const onTicket = data => {
+			if (!status) {
+				if (data.action === "update") {
+					patchSearchTicket(data.ticket.id, matchesQueue(data.ticket) && data.ticket);
+				} else if (data.action === "archive") {
+					const { ticketId, queueId, queue, unreadMessages } = data;
+					patchSearchTicket(ticketId, matchesQueue(data) && { status: "closed", queueId, queue, unreadMessages });
+				} else if (data.action === "delete" || data.action === "remove") {
+					patchSearchTicket(data.ticketId, null);
+				} else if (data.action === "updateUnread") {
+					patchSearchTicket(data.ticketId, { unreadMessages: 0 });
+				}
+				return;
+			}
+
 			if (data.action === "updateUnread") {
+				recordTicketChange(data.ticketId, { unreadMessages: 0 });
 				dispatch({
 					type: "RESET_UNREAD",
 					payload: data.ticketId,
 				});
 			}
 
-			if (data.action === "update" && shouldUpdateTicket(data.ticket)) {
-				dispatch({
-					type: "UPDATE_TICKET",
-					payload: data.ticket,
-				});
+			if (data.action === "update") {
+				const matches = matchesList(data.ticket);
+				recordTicketChange(data.ticket.id, matches && data.ticket);
+				if (matches) {
+					dispatch({ type: "UPDATE_TICKET", payload: data.ticket });
+				} else {
+					dispatch({ type: "DELETE_TICKET", payload: data.ticket.id });
+				}
 			}
 
-			if (data.action === "update" && notBelongsToUserQueues(data.ticket)) {
-				dispatch({ type: "DELETE_TICKET", payload: data.ticket.id });
-			}
-
-			if (data.action === "delete") {
+			if (data.action === "delete" || data.action === "remove") {
+				recordTicketChange(data.ticketId, null);
 				dispatch({ type: "DELETE_TICKET", payload: data.ticketId });
 			}
 		};
 
 		const onMessage = data => {
-			if (data.action === "create" && shouldUpdateTicket(data.ticket)) {
+			if (data.action === "create" && !searchParam && matchesList(data.ticket)) {
+				recordTicketChange(data.ticket.id, data.ticket);
 				dispatch({
 					type: "UPDATE_TICKET_UNREAD_MESSAGES",
 					payload: data.ticket,
@@ -228,7 +234,7 @@ const reducer = (state, action) => {
 		};
 
 		return subscribe({ ticket: onTicket, appMessage: onMessage, contact: onContact }, status || "notification");
-	}, [status, searchParam, showAll, user, selectedQueueIds]);
+	}, [status, searchParam, showAll, profile, userId, selectedQueueIds, recordTicketChange]);
 
 	useEffect(() => {
     if (typeof updateCount === "function") {
@@ -252,8 +258,10 @@ const reducer = (state, action) => {
 		}
 	};
 
+	const empty = status ? "noTickets" : searchParam ? "noResults" : "noSearch";
+	const showRows = (status || searchParam) && ticketsList.length > 0;
 	return (
-    <Paper className={classes.ticketsListWrapper} style={style}>
+    <Paper square elevation={0} className={classes.ticketsListWrapper} style={style}>
 			<Paper
 				square
 				name="closed"
@@ -261,20 +269,20 @@ const reducer = (state, action) => {
 				className={classes.ticketsList}
 				onScroll={handleScroll}
 			>
-				<List style={{ paddingTop: 0 }}>
-					{ticketsList.length === 0 && !loading ? (
-						<div className={classes.noTicketsDiv}>
+				<List className={classes.list} aria-busy={loading} aria-label={loading ? i18n.t("ticketsList.loading") : undefined}>
+					{!showRows && !loading ? (
+						<li className={classes.noTicketsDiv} role="status">
 							<span className={classes.noTicketsTitle}>
-								{i18n.t("ticketsList.noTicketsTitle")}
+								{i18n.t(`ticketsList.${empty}Title`)}
 							</span>
 							<p className={classes.noTicketsText}>
-								{i18n.t("ticketsList.noTicketsMessage")}
+								{i18n.t(`ticketsList.${empty}Message`)}
 							</p>
-						</div>
+						</li>
 					) : (
 						<>
-							{ticketsList.map(ticket => (
-								<TicketListItem ticket={ticket} key={ticket.id} />
+							{showRows && ticketsList.map(ticket => (
+								<TicketListItem ticket={ticket} key={ticket.id} inbox />
 							))}
 						</>
 					)}

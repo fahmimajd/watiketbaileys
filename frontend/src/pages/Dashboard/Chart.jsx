@@ -1,26 +1,32 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useTheme } from "@material-ui/core/styles";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
+import Typography from "@material-ui/core/Typography";
 import {
 	BarChart,
 	CartesianGrid,
 	Bar,
 	XAxis,
 	YAxis,
-	Label,
 	ResponsiveContainer,
 } from "recharts";
 import { startOfHour, parseISO, format } from "date-fns";
 
 import { i18n } from "../../translate/i18n";
 
-import Title from "./Title";
 import useTickets from "../../hooks/useTickets";
+
+const useStyles = makeStyles(theme => ({
+	plot: { padding: theme.spacing(0, 2, 2), fontVariantNumeric: "tabular-nums" },
+	state: { margin: 0, padding: theme.spacing(0, 4, 4), color: theme.palette.text.secondary },
+	failed: { color: theme.workspace.error },
+}));
 
 const Chart = () => {
 	const theme = useTheme();
+	const classes = useStyles();
 
 	const date = useRef(new Date().toISOString());
-	const { tickets } = useTickets({ date: date.current });
+	const { tickets, loading, failed } = useTickets({ date: date.current });
 
 	const [chartData, setChartData] = useState([
 		{ time: "08:00", amount: 0 },
@@ -52,43 +58,31 @@ const Chart = () => {
 		});
 	}, [tickets]);
 
+	const state = loading ? "chartLoading" : failed ? "chartError" : tickets.length ? null : "chartEmpty";
+	const title = i18n.t("dashboard.charts.perDay.title");
+	const color = theme.palette.text.secondary;
 	return (
-		<React.Fragment>
-			<Title>{`${i18n.t("dashboard.charts.perDay.title")}${
-				tickets.length
-			}`}</Title>
-			<ResponsiveContainer>
-				<BarChart
-					data={chartData}
-					barSize={40}
-					width={730}
-					height={250}
-					margin={{
-						top: 16,
-						right: 16,
-						bottom: 0,
-						left: 24,
-					}}
-				>
-					<CartesianGrid strokeDasharray="3 3" />
-					<XAxis dataKey="time" stroke={theme.palette.text.secondary} />
-					<YAxis
-						type="number"
-						allowDecimals={false}
-						stroke={theme.palette.text.secondary}
-					>
-						<Label
-							angle={270}
-							position="left"
-							style={{ textAnchor: "middle", fill: theme.palette.text.primary }}
-						>
-							Tickets
-						</Label>
-					</YAxis>
-					<Bar dataKey="amount" fill={theme.palette.primary.main} />
-				</BarChart>
-			</ResponsiveContainer>
-		</React.Fragment>
+		<>
+			<Typography component="h2" id="dashboard-hourly-title">
+				{loading || failed ? title.trimEnd().replace(/:$/, "") : `${title}${tickets.length}`}
+			</Typography>
+			{state ? (
+				<p role="status" className={`${classes.state} ${failed ? classes.failed : ""}`}>
+					{i18n.t(`dashboard.states.${state}`)}
+				</p>
+			) : (
+				<div className={classes.plot} role="img" aria-label={`${i18n.t("dashboard.charts.hourly")}: ${chartData.map(({ time, amount }) => `${time}, ${amount}`).join("; ")}`}>
+					<ResponsiveContainer height={220}>
+						<BarChart data={chartData} margin={{ top: 8, right: 12, bottom: 4, left: 0 }} maxBarSize={32}>
+							<CartesianGrid vertical={false} stroke={theme.palette.divider} />
+							<XAxis dataKey="time" tick={{ fill: color, fontSize: 12 }} minTickGap={12} axisLine={false} tickLine={false} />
+							<YAxis width={48} allowDecimals={false} tick={{ fill: color, fontSize: 12 }} axisLine={false} tickLine={false} />
+							<Bar dataKey="amount" fill={theme.palette.primary.main} isAnimationActive={false} />
+						</BarChart>
+					</ResponsiveContainer>
+				</div>
+			)}
+		</>
 	);
 };
 

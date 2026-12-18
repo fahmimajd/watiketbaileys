@@ -1,0 +1,15 @@
+pass: network isolation
+pass: protected route and operator login fallback
+pass: deep link refresh and initial transcript
+pass: layout-only thread resize, theme, inspector and screenshot matrix
+pass: older transcript and failed then successful send
+pass: current and off-thread incoming, outgoing suppression and read cleanup
+pass: open, pending and resolved tabs; ticket switching and cleanup
+pass: staged attachment, rapid switches and ticket lifecycle
+pass: ticket list pagination
+pass: operator queue filter, REST 403 retry, reconnect and logout
+pass: phone back restores ticket row focus
+pass: admin permissions, queue management and failed session refresh
+17 PNGs; 12/12 scenarios; <phase-6a-scratch>\candidate-1\evidence\parity\browser-parity.json
+1 captures; 0 checks passed; 1 failed
+journey: Timed out: header [role=switch]

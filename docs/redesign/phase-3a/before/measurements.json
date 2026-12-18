@@ -1,0 +1,1981 @@
+{
+  "motion": "no-preference",
+  "screenshots": {
+    "laptop-light-expanded": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 850,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 850,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2830,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-light-rail": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2830,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-dark-expanded": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 850,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 850,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2830,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(27, 117, 93)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        }
+      ]
+    },
+    "laptop-dark-rail": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2830,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(74, 184, 153)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        }
+      ]
+    },
+    "desktop-light-expanded": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "documentOverflow": 0,
+      "panel": 1404,
+      "shell": 53.953125,
+      "transcript": 921.046875,
+      "lane": 1404,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2518,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 8,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(72, 181, 150)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "desktop-light-rail": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "documentOverflow": 0,
+      "panel": 1536,
+      "shell": 53.953125,
+      "transcript": 921.046875,
+      "lane": 1536,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2518,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 8,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 111, 86)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "desktop-dark-expanded": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "documentOverflow": 0,
+      "panel": 1404,
+      "shell": 53.953125,
+      "transcript": 921.046875,
+      "lane": 1404,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2518,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 8,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(27, 117, 93)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        }
+      ]
+    },
+    "desktop-dark-rail": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "documentOverflow": 0,
+      "panel": 1536,
+      "shell": 53.953125,
+      "transcript": 921.046875,
+      "lane": 1536,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2518,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 8,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(74, 183, 152)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        }
+      ]
+    },
+    "desktop-dark-inspector": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "documentOverflow": 0,
+      "panel": 1536,
+      "shell": 53.953125,
+      "transcript": 921.046875,
+      "lane": 1236,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2518,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 8,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(237, 238, 240)",
+          "background": "rgb(23, 24, 27)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(16, 17, 19)",
+          "background": "rgb(75, 185, 154)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(23, 24, 27)"
+        }
+      ]
+    },
+    "laptop-light-long-quote": {
+      "role": "operator",
+      "anchor": "I’ll use the updated reference.",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 1642,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 1,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(72, 181, 150)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-light-media": {
+      "role": "operator",
+      "anchor": "Gate walkthrough",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2312,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 3,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(24, 113, 89)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-light-message-menu": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2830,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "phone-390-conversation": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentOverflow": 0,
+      "panel": 390,
+      "shell": 93.953125,
+      "transcript": 557.03125,
+      "lane": 390,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 3054,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 5,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "phone-390-ticket-actions": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentOverflow": 0,
+      "panel": 390,
+      "shell": 93.953125,
+      "transcript": 557.03125,
+      "lane": 390,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 3054,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 5,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "phone-320-conversation": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        320,
+        720
+      ],
+      "documentOverflow": 0,
+      "panel": 320,
+      "shell": 93.953125,
+      "transcript": 413.015625,
+      "lane": 320,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 3431,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 5,
+      "bubbleOverflow": 1,
+      "mediaOverflow": 1,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "phone-320-ticket-actions": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        320,
+        720
+      ],
+      "documentOverflow": 0,
+      "panel": 320,
+      "shell": 93.953125,
+      "transcript": 413.015625,
+      "lane": 320,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 3431,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 5,
+      "bubbleOverflow": 1,
+      "mediaOverflow": 1,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-light-transfer": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 561.03125,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 2878,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 6,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Avery #101",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Return",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Resolve",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        },
+        {
+          "label": "Ticket options",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    },
+    "laptop-light-pending": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 49,
+      "transcript": 614,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 0,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 2,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Casey #103",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Accept",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(20, 107, 83)"
+        }
+      ]
+    },
+    "laptop-light-resolved": {
+      "role": "operator",
+      "anchor": "bottom",
+      "viewport": [
+        1366,
+        768
+      ],
+      "documentOverflow": 0,
+      "panel": 982,
+      "shell": 53.953125,
+      "transcript": 609.046875,
+      "lane": 982,
+      "laneInsets": [
+        0,
+        0
+      ],
+      "scrollTop": 0,
+      "scrollOwner": "auto",
+      "transcriptOverflow": 0,
+      "wholeMessages": 2,
+      "bubbleOverflow": 0,
+      "mediaOverflow": 0,
+      "headerOverflow": [],
+      "titleEllipsis": false,
+      "messageGaps": [
+        18
+      ],
+      "colors": [
+        {
+          "body": {
+            "foreground": "rgb(30, 41, 59)",
+            "background": "rgb(255, 255, 255)"
+          },
+          "timestamp": "rgb(30, 41, 59)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        },
+        {
+          "body": {
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgb(99, 102, 241)"
+          },
+          "timestamp": "rgb(255, 255, 255)",
+          "timestampSize": "11px",
+          "ack": null,
+          "size": "14px"
+        }
+      ],
+      "controls": [
+        {
+          "label": "Back to inbox",
+          "foreground": "rgba(0, 0, 0, 0.54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Contact details: Fixture Drew #104",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "label": "Reopen",
+          "foreground": "rgb(32, 35, 39)",
+          "background": "rgb(255, 255, 255)"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "narrowMenuFocus": {
+      "320": true,
+      "390": true
+    },
+    "layout": {
+      "rest": [],
+      "socket": [],
+      "retainedDraft": true,
+      "retainedQuote": true,
+      "retainedScrollOwner": true
+    },
+    "admin": {
+      "connectionField": true,
+      "ticketDeleteVisible": true,
+      "messageRetry": true
+    }
+  },
+  "browser": "Edg/158.0.4370.45",
+  "operator": {
+    "rest": [
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "query": {},
+        "body": {
+          "email": "[redacted]",
+          "password": "[redacted]"
+        },
+        "authorization": "none",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/contact",
+        "query": {},
+        "body": {
+          "name": "[redacted]",
+          "number": "[redacted]",
+          "email": "[redacted]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/103/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/103",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/103",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/103/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/53",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/104/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/104",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/104",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/104/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/54",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      }
+    ],
+    "socket": [
+      {
+        "connection": 1,
+        "event": "connect"
+      },
+      {
+        "connection": 1,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 1,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 1,
+        "event": "joinChatBox",
+        "room": "103"
+      },
+      {
+        "connection": 1,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "connection": 1,
+        "event": "joinChatBox",
+        "room": "104"
+      },
+      {
+        "connection": 1,
+        "event": "leaveRoom",
+        "room": "103"
+      },
+      {
+        "connection": 1,
+        "event": "disconnect"
+      }
+    ],
+    "media": [
+      "bay.png",
+      "bay.png",
+      "note.ogg",
+      "gate.webm",
+      "bay.png"
+    ],
+    "unexpected": [],
+    "errors": [],
+    "blockedPage": [],
+    "fault": []
+  },
+  "admin": {
+    "rest": [
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "query": {},
+        "body": {
+          "email": "[redacted]",
+          "password": "[redacted]"
+        },
+        "authorization": "none",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/22",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11,12]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "true",
+          "queueIds": "[11,12]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/contact",
+        "query": {},
+        "body": {
+          "name": "[redacted]",
+          "number": "[redacted]",
+          "email": "[redacted]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users",
+        "query": {
+          "searchParam": "[redacted]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      }
+    ],
+    "socket": [
+      {
+        "connection": 1,
+        "event": "connect"
+      },
+      {
+        "connection": 1,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 1,
+        "event": "joinChatBox",
+        "room": "101"
+      }
+    ],
+    "media": [
+      "bay.png",
+      "bay.png",
+      "note.ogg",
+      "gate.webm",
+      "bay.png"
+    ],
+    "unexpected": [],
+    "errors": [],
+    "blockedPage": [],
+    "fault": []
+  }
+}

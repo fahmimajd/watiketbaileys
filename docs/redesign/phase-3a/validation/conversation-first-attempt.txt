@@ -1,0 +1,26 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    mediaOutside: 0,
+    overflow: 0,
++   scrollWidth: 252,
+-   scrollWidth: 246,
+    width: 252
+  }
+
+    at run (file:///D:/app/watiket/frontend/parity/conversation.mjs:255:16)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:481:43 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { width: 252, scrollWidth: 252, overflow: 0, mediaOutside: 0 },
+  expected: { width: 252, scrollWidth: 246, overflow: 0, mediaOutside: 0 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

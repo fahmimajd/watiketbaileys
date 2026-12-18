@@ -1,0 +1,10 @@
+{
+  "fixedNow": "2025-01-15T13:00:00.000Z",
+  "browserTimezone": "UTC",
+  "contracts": {},
+  "geometry": {},
+  "states": {},
+  "diagnostics": {},
+  "browser": "Edg/158.0.4370.45",
+  "failure": "Held requests must say what is loading instead of showing zero.\n+ actual - expected\n\n  [\n+   false,\n+   false,\n+   false\n-   true,\n-   true,\n-   true\n  ]\n"
+}

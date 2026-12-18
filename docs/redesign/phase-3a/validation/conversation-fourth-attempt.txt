@@ -1,0 +1,26 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     method: 'GET',
++     path: '[unhandled fixture path]'
++   }
++ ]
+- []
+
+    at run (file:///D:/app/watiket/frontend/parity/conversation.mjs:484:12)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:495:43 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ { method: 'GET', path: '[unhandled fixture path]' } ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

@@ -1,0 +1,401 @@
+PASS operator: anonymous exact
+PASS operator: timezone exact
+PASS operator: arrivals exact
+PASS operator: dashboard exact
+PASS operator: rest exact
+PASS operator: socket exact
+PASS admin-zoom: anonymous exact
+PASS admin-zoom: timezone exact
+PASS admin-zoom: arrivals exact
+PASS admin-zoom: dashboard exact
+PASS admin-zoom: rest exact
+PASS admin-zoom: socket exact
+PASS empty: anonymous exact
+PASS empty: timezone exact
+PASS empty: arrivals exact
+PASS empty: dashboard exact
+PASS empty: rest exact
+PASS empty: socket exact
+PASS held-error: anonymous exact
+PASS held-error: timezone exact
+PASS held-error: arrivals exact
+PASS held-error: dashboard exact
+PASS held-error: rest exact
+PASS held-error: socket exact
+PASS stable rendered values, layout-only silence, empty zero and legacy failure toast
+before Edg/158.0.4370.45 {
+  table: false,
+  tag: 'BUTTON',
+  name: null,
+  visible: true,
+  color: 'rgb(20, 107, 83)',
+  width: '2px',
+  background: 'rgba(0, 0, 0, 0)',
+  reduced: true
+} {
+  loading: {
+    loading: [ false, false, false ],
+    errors: [ false, false, false ],
+    chartShowsZero: true
+  },
+  error: {
+    loading: [ false, false, false ],
+    errors: [ false, false, false ],
+    chartShowsZero: true
+  },
+  toast: true
+} { counts: [ 0, 0, 0 ], chart: true, tableRows: 0 }
+desktop-light 1600x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+laptop-light 1366x768 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+tablet-light 820x1000 1 overflow 0 0 139 ticks 12 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+phone-light 390x844 1 overflow 0 0 516 ticks 6 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+narrow-light 320x740 1 overflow 0 0 586 ticks 4 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+compact-edge-light 767x900 1 overflow 0 0 132 ticks 12 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+wide-edge-light 768x900 1 overflow 0 0 191 ticks 12 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+desktop-dark 1600x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+laptop-dark 1366x768 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+tablet-dark 820x1000 1 overflow 0 0 139 ticks 12 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+phone-dark 390x844 1 overflow 0 0 516 ticks 6 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+narrow-dark 320x740 1 overflow 0 0 586 ticks 4 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+compact-edge-dark 767x900 1 overflow 0 0 132 ticks 12 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+wide-edge-dark 768x900 1 overflow 0 0 191 ticks 12 false ratios {
+  heading: 7.36,
+  status: 7.36,
+  numeric: 15.29,
+  operator: 15.29,
+  email: 6.3,
+  column: 1.11,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+zoom200 320x610 2 overflow 0 0 578 ticks 4 false ratios {
+  heading: 6.45,
+  status: 6.45,
+  numeric: 15.78,
+  operator: 15.78,
+  email: 6.16,
+  column: 15.08,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+after Edg/158.0.4370.45 {
+  table: true,
+  tag: 'DIV',
+  name: 'dashboard-operators-title',
+  visible: true,
+  color: 'rgb(20, 107, 83)',
+  width: '2px',
+  background: 'rgb(255, 255, 255)',
+  reduced: true,
+  contrast: 6.446208047355174,
+  keyboardScroll: 40
+} {
+  loading: {
+    loading: [ true, true, true ],
+    errors: [ false, false, false ],
+    chartShowsZero: false
+  },
+  error: {
+    loading: [ false, false, false ],
+    errors: [ true, true, true ],
+    chartShowsZero: false
+  },
+  toast: true
+} { counts: [ 0, 0, 0 ], chart: false, tableRows: 0 }
+desktop-light 1600x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+laptop-light 1366x768 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+tablet-light 820x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+phone-light 390x844 1 overflow 0 0 291 ticks 6 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+narrow-light 320x740 1 overflow 0 0 361 ticks 4 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+compact-edge-light 767x900 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+wide-edge-light 768x900 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}
+desktop-dark 1600x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+laptop-dark 1366x768 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+tablet-dark 820x1000 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+phone-dark 390x844 1 overflow 0 0 291 ticks 6 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+narrow-dark 320x740 1 overflow 0 0 361 ticks 4 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+compact-edge-dark 767x900 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+wide-edge-dark 768x900 1 overflow 0 0 0 ticks 12 false ratios {
+  heading: 15.29,
+  status: 6.3,
+  numeric: 16.27,
+  operator: 15.29,
+  email: 6.3,
+  column: 6.3,
+  lastActive: 6.3,
+  axis: 6.3,
+  bar: 7.36
+}
+zoom200 320x610 2 overflow 0 0 353 ticks 4 false ratios {
+  heading: 15.78,
+  status: 6.16,
+  numeric: 14.71,
+  operator: 15.78,
+  email: 6.16,
+  column: 6.16,
+  lastActive: 6.16,
+  axis: 6.16,
+  bar: 6.45
+}

@@ -1,0 +1,29 @@
+{
+  "before": {
+    "sameOwner": true,
+    "retainedBubble": true,
+    "offset": 56.71875,
+    "visible": true,
+    "height": 3449,
+    "top": 1,
+    "inert": true
+  },
+  "after": {
+    "sameOwner": true,
+    "retainedBubble": true,
+    "offset": 57.03125,
+    "visible": true,
+    "height": 4107,
+    "top": 658,
+    "inert": true
+  },
+  "afterThumbnail": {
+    "sameOwner": true,
+    "retainedBubble": true,
+    "offset": 79.6875,
+    "visible": true,
+    "height": 4129,
+    "top": 658,
+    "inert": true
+  }
+}

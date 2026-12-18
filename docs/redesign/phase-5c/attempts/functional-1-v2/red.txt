@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Management table must live in a focusable named region
+    at file:///D:/app/watiket/frontend/parity/management.mjs:133:9
+    at async visit (file:///D:/app/watiket/frontend/parity/management.mjs:105:5)
+    at async lists (file:///D:/app/watiket/frontend/parity/management.mjs:119:3)
+    at async file:///D:/app/watiket/frontend/parity/management.mjs:237:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

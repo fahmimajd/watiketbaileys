@@ -7,9 +7,9 @@ import Skeleton from "@material-ui/lab/Skeleton";
 const useStyles = makeStyles(theme => ({
 	ticketHeader: {
 		display: "flex",
-		backgroundColor: "#eee",
 		flex: "none",
-		borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+		borderBottom: `1px solid ${theme.palette.divider}`,
+		"& .MuiCardHeader-root": { padding: theme.spacing(2) },
 	},
 }));
 
@@ -17,13 +17,13 @@ const TicketHeaderSkeleton = () => {
 	const classes = useStyles();
 
 	return (
-		<Card square className={classes.ticketHeader}>
+		<Card square elevation={0} className={classes.ticketHeader}>
 			<CardHeader
 				titleTypographyProps={{ noWrap: true }}
 				subheaderTypographyProps={{ noWrap: true }}
 				avatar={
 					<Skeleton animation="wave" variant="circle">
-						<Avatar alt="contact_image" />
+						<Avatar />
 					</Skeleton>
 				}
 				title={<Skeleton animation="wave" width={80} />}

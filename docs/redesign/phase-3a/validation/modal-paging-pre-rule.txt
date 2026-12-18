@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: paging moved the original first message from 56.71875px to 60.4375px under the inspector
+    at run (file:///D:/app/watiket/frontend/parity/conversation.mjs:374:9)
+    at async file:///D:/app/watiket/frontend/parity/conversation.mjs:535:43 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.0

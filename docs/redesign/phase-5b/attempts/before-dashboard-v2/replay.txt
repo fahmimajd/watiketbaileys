@@ -1,0 +1,10 @@
+file:///D:/app/watiket/frontend/parity/browser.mjs:18
+  throw new Error(`Timed out: ${label}`);
+        ^
+
+Error: Timed out: #workspace-navigation a[href="/"]
+    at until (file:///D:/app/watiket/frontend/parity/browser.mjs:18:9)
+    at async visit (file:///D:/app/watiket/frontend/parity/dashboard.mjs:100:5)
+    at async file:///D:/app/watiket/frontend/parity/dashboard.mjs:263:5
+
+Node.js v24.13.0

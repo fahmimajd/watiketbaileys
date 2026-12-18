@@ -1,0 +1,2519 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "scenarios": [
+    {
+      "name": "network isolation",
+      "status": "pass",
+      "observed": {
+        "nonFixtureFetchRejected": true
+      },
+      "restCounts": {},
+      "socketCounts": {}
+    },
+    {
+      "name": "protected route and operator login fallback",
+      "status": "pass",
+      "observed": {
+        "signedInPath": "/tickets",
+        "showAll": false,
+        "adminNav": false,
+        "otherQueueRow": false
+      },
+      "restCounts": {
+        "GET /tickets": 3,
+        "GET /users/21": 1,
+        "GET /whatsapp": 2,
+        "POST /auth/login": 1
+      },
+      "socketCounts": {
+        "connect": 1,
+        "joinNotification notification": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1
+      }
+    },
+    {
+      "name": "deep link refresh and initial transcript",
+      "status": "pass",
+      "observed": {
+        "rooms": [
+          [
+            "notification",
+            "open",
+            "pending"
+          ],
+          [
+            "101",
+            "notification",
+            "open",
+            "pending"
+          ]
+        ]
+      },
+      "restCounts": {
+        "GET /contacts/51": 1,
+        "GET /messages/101": 1,
+        "GET /queue": 1,
+        "GET /tickets": 3,
+        "GET /tickets/101": 1,
+        "GET /users/21": 1,
+        "GET /whatsapp": 3,
+        "POST /auth/refresh_token": 1,
+        "POST /messages/101/read": 1
+      },
+      "socketCounts": {
+        "connect": 1,
+        "joinChatBox 101": 1,
+        "joinNotification notification": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1
+      }
+    },
+    {
+      "name": "layout-only thread resize, theme, inspector and screenshot matrix",
+      "status": "pass",
+      "observed": {
+        "draftRetained": true,
+        "quoteRetained": true,
+        "scrollBefore": 679,
+        "scrollAfter": 679,
+        "escapeRestoresFocus": true
+      },
+      "restCounts": {},
+      "socketCounts": {}
+    },
+    {
+      "name": "older transcript and failed then successful send",
+      "status": "pass",
+      "observed": {
+        "failedDraftRetained": true,
+        "failedQuoteTarget": {
+          "id": "101-19"
+        },
+        "paging": {
+          "before": {
+            "top": 679,
+            "height": 1384,
+            "viewport": 685,
+            "draft": true,
+            "quote": true
+          },
+          "after": {
+            "top": 573,
+            "height": 1955,
+            "viewport": 685,
+            "draft": true,
+            "quote": true
+          }
+        }
+      },
+      "restCounts": {
+        "GET /messages/101": 1,
+        "POST /messages/101": 2,
+        "POST /messages/101/read": 2
+      },
+      "socketCounts": {
+        "appMessage": 1
+      }
+    },
+    {
+      "name": "current and off-thread incoming, outgoing suppression and read cleanup",
+      "status": "pass",
+      "observed": {
+        "desktop": [
+          {
+            "event": "show",
+            "ticketId": 101
+          },
+          {
+            "event": "close",
+            "ticketId": 101
+          },
+          {
+            "event": "show",
+            "ticketId": 102
+          },
+          {
+            "event": "close",
+            "ticketId": 102
+          }
+        ],
+        "rooms": [
+          [
+            "102",
+            "notification",
+            "open",
+            "pending"
+          ]
+        ]
+      },
+      "restCounts": {
+        "GET /contacts/52": 1,
+        "GET /messages/102": 1,
+        "GET /queue": 1,
+        "GET /tickets/102": 1,
+        "GET /whatsapp": 1,
+        "POST /messages/101/read": 2,
+        "POST /messages/102/read": 1
+      },
+      "socketCounts": {
+        "appMessage": 3,
+        "disconnect": 1,
+        "joinChatBox 102": 1,
+        "leaveRoom 101": 1,
+        "ticket": 3
+      }
+    },
+    {
+      "name": "open, pending and resolved tabs; ticket switching and cleanup",
+      "status": "pass",
+      "observed": {
+        "rooms": [
+          [
+            "notification",
+            "open",
+            "pending"
+          ]
+        ]
+      },
+      "restCounts": {
+        "GET /contacts/51": 1,
+        "GET /contacts/52": 1,
+        "GET /contacts/54": 1,
+        "GET /messages/101": 1,
+        "GET /messages/102": 1,
+        "GET /messages/104": 1,
+        "GET /queue": 2,
+        "GET /tickets": 3,
+        "GET /tickets/101": 1,
+        "GET /tickets/102": 1,
+        "GET /tickets/104": 1,
+        "GET /whatsapp": 2,
+        "POST /messages/101/read": 1,
+        "POST /messages/102/read": 1,
+        "POST /messages/104/read": 1
+      },
+      "socketCounts": {
+        "joinChatBox 101": 1,
+        "joinChatBox 102": 1,
+        "joinChatBox 104": 1,
+        "joinTickets closed": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1,
+        "leaveRoom 101": 1,
+        "leaveRoom 102": 2,
+        "leaveRoom 104": 1,
+        "leaveRoom closed": 1,
+        "leaveRoom open": 1,
+        "leaveRoom pending": 1
+      }
+    },
+    {
+      "name": "staged attachment, rapid switches and ticket lifecycle",
+      "status": "pass",
+      "observed": {
+        "attachmentStagingRetainedOnThemeChange": true,
+        "threadRooms": [
+          [
+            "joinChatBox",
+            "102"
+          ],
+          [
+            "leaveRoom",
+            "101"
+          ],
+          [
+            "joinChatBox",
+            "101"
+          ],
+          [
+            "leaveRoom",
+            "102"
+          ],
+          [
+            "joinChatBox",
+            "102"
+          ],
+          [
+            "leaveRoom",
+            "101"
+          ],
+          [
+            "leaveRoom",
+            "102"
+          ],
+          [
+            "joinChatBox",
+            "102"
+          ]
+        ],
+        "resolvedAndReopened": 102
+      },
+      "restCounts": {
+        "GET /contacts/51": 1,
+        "GET /contacts/52": 2,
+        "GET /messages/101": 1,
+        "GET /messages/102": 2,
+        "GET /queue": 3,
+        "GET /tickets": 1,
+        "GET /tickets/101": 1,
+        "GET /tickets/102": 2,
+        "GET /whatsapp": 3,
+        "POST /messages/101/read": 1,
+        "POST /messages/102/read": 2,
+        "PUT /tickets/102": 2
+      },
+      "socketCounts": {
+        "joinChatBox 101": 2,
+        "joinChatBox 102": 3,
+        "joinTickets closed": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1,
+        "leaveRoom 101": 2,
+        "leaveRoom 102": 2,
+        "leaveRoom closed": 1,
+        "leaveRoom open": 1,
+        "leaveRoom pending": 1,
+        "ticket": 4
+      }
+    },
+    {
+      "name": "ticket list pagination",
+      "status": "pass",
+      "observed": {
+        "receivedSecondPage": true,
+        "retainedFirstPage": true
+      },
+      "restCounts": {
+        "GET /tickets": 3
+      },
+      "socketCounts": {
+        "joinTickets closed": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1,
+        "leaveRoom 102": 1,
+        "leaveRoom closed": 1,
+        "leaveRoom open": 1,
+        "leaveRoom pending": 1
+      }
+    },
+    {
+      "name": "operator queue filter, REST 403 retry, reconnect and logout",
+      "status": "pass",
+      "observed": {
+        "replay": [
+          "101",
+          "notification",
+          "open",
+          "pending"
+        ],
+        "activeConnections": 0
+      },
+      "restCounts": {
+        "DELETE /auth/logout": 1,
+        "GET /contacts/51": 1,
+        "GET /messages/101": 1,
+        "GET /queue": 1,
+        "GET /tickets": 3,
+        "GET /tickets/101": 1,
+        "GET /whatsapp": 1,
+        "POST /auth/refresh_token": 1,
+        "POST /messages/101/read": 1
+      },
+      "socketCounts": {
+        "connect": 1,
+        "disconnect": 2,
+        "joinChatBox 101": 2,
+        "joinNotification notification": 1,
+        "joinTickets open": 2,
+        "joinTickets pending": 2,
+        "leaveRoom 101": 1,
+        "leaveRoom notification": 1,
+        "leaveRoom open": 2,
+        "leaveRoom pending": 2
+      }
+    },
+    {
+      "name": "phone back restores ticket row focus",
+      "status": "pass",
+      "observed": {
+        "backRestoresRowFocus": true,
+        "themePersistedAfterReload": [
+          "dark",
+          "light"
+        ]
+      },
+      "restCounts": {
+        "DELETE /auth/logout": 1,
+        "GET /contacts/51": 1,
+        "GET /messages/101": 1,
+        "GET /queue": 1,
+        "GET /tickets": 3,
+        "GET /tickets/101": 1,
+        "GET /users/21": 3,
+        "GET /whatsapp": 7,
+        "POST /auth/login": 1,
+        "POST /auth/refresh_token": 2,
+        "POST /messages/101/read": 1
+      },
+      "socketCounts": {
+        "connect": 3,
+        "disconnect": 3,
+        "joinChatBox 101": 1,
+        "joinNotification notification": 3,
+        "joinTickets open": 3,
+        "joinTickets pending": 3,
+        "leaveRoom 101": 1,
+        "leaveRoom notification": 1,
+        "leaveRoom open": 1,
+        "leaveRoom pending": 1
+      }
+    },
+    {
+      "name": "admin permissions, queue management and failed session refresh",
+      "status": "pass",
+      "observed": {
+        "showAll": true,
+        "adminNav": true,
+        "refreshClearedToken": true
+      },
+      "restCounts": {
+        "GET /queue": 1,
+        "GET /tickets": 3,
+        "GET /users/22": 1,
+        "GET /whatsapp": 2,
+        "POST /auth/login": 1,
+        "POST /auth/refresh_token": 1
+      },
+      "socketCounts": {
+        "connect": 1,
+        "joinNotification notification": 1,
+        "joinTickets open": 1,
+        "joinTickets pending": 1,
+        "leaveRoom open": 1,
+        "leaveRoom pending": 1
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "light-1920.png",
+      "mode": "light",
+      "width": 1920,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "bodyWidth": 1920,
+      "mainWidth": 1728,
+      "mainScrollWidth": 1728,
+      "transcriptWidth": 1398,
+      "transcriptScrollWidth": 1398,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-1440.png",
+      "mode": "light",
+      "width": 1440,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "mainWidth": 1248,
+      "mainScrollWidth": 1248,
+      "transcriptWidth": 918,
+      "transcriptScrollWidth": 918,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-1366.png",
+      "mode": "light",
+      "width": 1366,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "bodyWidth": 1366,
+      "mainWidth": 1174,
+      "mainScrollWidth": 1174,
+      "transcriptWidth": 844,
+      "transcriptScrollWidth": 844,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-1024.png",
+      "mode": "light",
+      "width": 1024,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "mainWidth": 964,
+      "mainScrollWidth": 964,
+      "transcriptWidth": 634,
+      "transcriptScrollWidth": 634,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-768.png",
+      "mode": "light",
+      "width": 768,
+      "height": 900,
+      "view": "thread",
+      "viewport": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "mainWidth": 708,
+      "mainScrollWidth": 708,
+      "transcriptWidth": 378,
+      "transcriptScrollWidth": 378,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-390.png",
+      "mode": "light",
+      "width": 390,
+      "height": 844,
+      "view": "thread",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "mainWidth": 390,
+      "mainScrollWidth": 390,
+      "transcriptWidth": 384,
+      "transcriptScrollWidth": 384,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-1920.png",
+      "mode": "dark",
+      "width": 1920,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "bodyWidth": 1920,
+      "mainWidth": 1728,
+      "mainScrollWidth": 1728,
+      "transcriptWidth": 1398,
+      "transcriptScrollWidth": 1398,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-1440.png",
+      "mode": "dark",
+      "width": 1440,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "mainWidth": 1248,
+      "mainScrollWidth": 1248,
+      "transcriptWidth": 918,
+      "transcriptScrollWidth": 918,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-1366.png",
+      "mode": "dark",
+      "width": 1366,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "bodyWidth": 1366,
+      "mainWidth": 1174,
+      "mainScrollWidth": 1174,
+      "transcriptWidth": 844,
+      "transcriptScrollWidth": 844,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-1024.png",
+      "mode": "dark",
+      "width": 1024,
+      "height": 900,
+      "view": "thread",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "mainWidth": 964,
+      "mainScrollWidth": 964,
+      "transcriptWidth": 634,
+      "transcriptScrollWidth": 634,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-768.png",
+      "mode": "dark",
+      "width": 768,
+      "height": 900,
+      "view": "thread",
+      "viewport": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "mainWidth": 708,
+      "mainScrollWidth": 708,
+      "transcriptWidth": 378,
+      "transcriptScrollWidth": 378,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "dark-390.png",
+      "mode": "dark",
+      "width": 390,
+      "height": 844,
+      "view": "thread",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "mainWidth": 390,
+      "mainScrollWidth": 390,
+      "transcriptWidth": 384,
+      "transcriptScrollWidth": 384,
+      "bodyBackground": "rgb(16, 17, 19)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-1920-inspector.png",
+      "mode": "light",
+      "width": 1920,
+      "height": 900,
+      "view": "inspector",
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "bodyWidth": 1920,
+      "mainWidth": 1728,
+      "mainScrollWidth": 1728,
+      "transcriptWidth": 1098,
+      "transcriptScrollWidth": 1098,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-1366-inspector.png",
+      "mode": "light",
+      "width": 1366,
+      "height": 900,
+      "view": "inspector",
+      "viewport": 1366,
+      "documentWidth": 1366,
+      "bodyWidth": 1366,
+      "mainWidth": 1174,
+      "mainScrollWidth": 1174,
+      "transcriptWidth": 844,
+      "transcriptScrollWidth": 844,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-768-inspector.png",
+      "mode": "light",
+      "width": 768,
+      "height": 900,
+      "view": "inspector",
+      "viewport": 768,
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "mainWidth": 708,
+      "mainScrollWidth": 708,
+      "transcriptWidth": 378,
+      "transcriptScrollWidth": 378,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-390-inspector.png",
+      "mode": "light",
+      "width": 390,
+      "height": 844,
+      "view": "inspector",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "mainWidth": 390,
+      "mainScrollWidth": 390,
+      "transcriptWidth": 384,
+      "transcriptScrollWidth": 384,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    {
+      "file": "light-390-inbox.png",
+      "mode": "light",
+      "width": 390,
+      "height": 844,
+      "view": "inbox",
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "mainWidth": 390,
+      "mainScrollWidth": 390,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    }
+  ],
+  "layoutOnly": {
+    "before": {
+      "top": 679,
+      "height": 1384,
+      "viewport": 685,
+      "draft": true,
+      "quote": true
+    },
+    "after": {
+      "top": 679,
+      "height": 1384,
+      "viewport": 685,
+      "draft": true,
+      "quote": true
+    },
+    "inspector": {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "mainWidth": 1248,
+      "mainScrollWidth": 1248,
+      "transcriptWidth": 618,
+      "transcriptScrollWidth": 618,
+      "bodyBackground": "rgb(246, 247, 248)",
+      "offscreenControls": []
+    },
+    "rest": [],
+    "socket": [],
+    "anchor": {
+      "sameOwner": true,
+      "sameLatest": true,
+      "latestVisible": true,
+      "messages": 20,
+      "scrolling": true
+    }
+  },
+  "pagingAnchor": {
+    "sameOwner": true,
+    "sameLatest": true,
+    "latestVisible": false,
+    "messages": 28,
+    "scrolling": true
+  },
+  "errors": {
+    "security: Connecting to 'https://fixture-isolation.invalid/never' violates the following Content Security Policy directive: \"connect-src 'self' <fixture-socket>\". The action has been blocked.": 1,
+    "javascript: Fetch API cannot load https://fixture-isolation.invalid/never. Refused to connect because it violates the document's Content Security Policy.": 1,
+    "network: Failed to load resource: the server responded with a status of 400 (Bad Request)": 1,
+    "network: Failed to load resource: the server responded with a status of 403 (Forbidden)": 1,
+    "network: Failed to load resource: the server responded with a status of 401 (Unauthorized)": 1
+  },
+  "blockedOrigins": {
+    "http://edge.microsoft.com": 1,
+    "CONNECT://edge.microsoft.com:443": 15,
+    "CONNECT://www.bing.com:443": 60,
+    "CONNECT://arc.msn.com:443": 1,
+    "CONNECT://mss.office.com:443": 2,
+    "CONNECT://substrate.office.com:443": 5,
+    "CONNECT://prod.rewardsplatform.microsoft.com:443": 1,
+    "CONNECT://turing-writingassistance.edge.microsoft.com:443": 3
+  },
+  "interceptionErrors": [],
+  "rest": {
+    "counts": {
+      "DELETE /auth/logout": 2,
+      "GET /contacts/51": 5,
+      "GET /contacts/52": 4,
+      "GET /contacts/54": 1,
+      "GET /messages/101": 6,
+      "GET /messages/102": 4,
+      "GET /messages/104": 1,
+      "GET /queue": 10,
+      "GET /tickets": 22,
+      "GET /tickets/101": 5,
+      "GET /tickets/102": 4,
+      "GET /tickets/104": 1,
+      "GET /users/21": 5,
+      "GET /users/22": 1,
+      "GET /whatsapp": 21,
+      "POST /auth/login": 3,
+      "POST /auth/refresh_token": 5,
+      "POST /messages/101": 2,
+      "POST /messages/101/read": 9,
+      "POST /messages/102/read": 4,
+      "POST /messages/104/read": 1,
+      "PUT /tickets/102": 2
+    },
+    "events": [
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "query": {},
+        "body": {
+          "email": "[redacted]",
+          "password": "[redacted]"
+        },
+        "authorization": "none",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh_token",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "2"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101",
+        "query": {},
+        "body": {
+          "read": 1,
+          "fromMe": true,
+          "mediaUrl": "",
+          "body": "[redacted]",
+          "quotedMsg": {
+            "id": "101-19"
+          }
+        },
+        "authorization": "synthetic-bearer",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101",
+        "query": {},
+        "body": {
+          "read": 1,
+          "fromMe": true,
+          "mediaUrl": "",
+          "body": "[redacted]",
+          "quotedMsg": null
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/102",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/102",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/102/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/52",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "closed",
+          "showAll": "true",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/104",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/104",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/104/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/54",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/102",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/102",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/102/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/52",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/102",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/102",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/102/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/52",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/tickets/102",
+        "query": {},
+        "body": {
+          "status": "closed",
+          "userId": 21
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "closed",
+          "showAll": "true",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/102",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/102",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/102/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/52",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/tickets/102",
+        "query": {},
+        "body": {
+          "status": "open",
+          "userId": 21
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "2",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 403
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh_token",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/auth/logout",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "query": {},
+        "body": {
+          "email": "[redacted]",
+          "password": "[redacted]"
+        },
+        "authorization": "none",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "false",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/messages/101",
+        "query": {
+          "pageNumber": "1"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets/101",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/messages/101/read",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/contacts/51",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh_token",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh_token",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/21",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/auth/logout",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "query": {},
+        "body": {
+          "email": "[redacted]",
+          "password": "[redacted]"
+        },
+        "authorization": "none",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/whatsapp",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/22",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "withUnreadMessages": "true"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "pending",
+          "queueIds": "[11,12]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tickets",
+        "query": {
+          "pageNumber": "1",
+          "status": "open",
+          "showAll": "true",
+          "queueIds": "[11,12]"
+        },
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/queue",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/auth/refresh_token",
+        "query": {},
+        "authorization": "synthetic-bearer",
+        "status": 401
+      }
+    ]
+  },
+  "socket": {
+    "counts": {
+      "appMessage": 4,
+      "connect": 7,
+      "disconnect": 7,
+      "joinChatBox 101": 7,
+      "joinChatBox 102": 5,
+      "joinChatBox 104": 1,
+      "joinNotification notification": 7,
+      "joinTickets closed": 3,
+      "joinTickets open": 11,
+      "joinTickets pending": 11,
+      "leaveRoom 101": 6,
+      "leaveRoom 102": 5,
+      "leaveRoom 104": 1,
+      "leaveRoom closed": 3,
+      "leaveRoom notification": 2,
+      "leaveRoom open": 7,
+      "leaveRoom pending": 7,
+      "ticket": 7
+    },
+    "events": [
+      {
+        "connection": 1,
+        "event": "connect"
+      },
+      {
+        "connection": 1,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 1,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "connect"
+      },
+      {
+        "connection": 2,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "event": "appMessage",
+        "action": "create",
+        "ticketId": 101,
+        "fromMe": true,
+        "read": true,
+        "targets": [
+          "101",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "event": "appMessage",
+        "action": "create",
+        "ticketId": 101,
+        "fromMe": false,
+        "read": false,
+        "targets": [
+          "101",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "event": "ticket",
+        "action": "updateUnread",
+        "ticketId": 101,
+        "targets": [
+          "101",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "event": "appMessage",
+        "action": "create",
+        "ticketId": 101,
+        "fromMe": false,
+        "read": false,
+        "targets": [
+          "101",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "event": "ticket",
+        "action": "updateUnread",
+        "ticketId": 101,
+        "targets": [
+          "101",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "event": "appMessage",
+        "action": "create",
+        "ticketId": 102,
+        "fromMe": false,
+        "read": false,
+        "targets": [
+          "102",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "event": "ticket",
+        "action": "updateUnread",
+        "ticketId": 102,
+        "targets": [
+          "102",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "connection": 1,
+        "event": "disconnect"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "104"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "104"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "event": "ticket",
+        "action": "delete",
+        "ticketId": 102,
+        "targets": [
+          "open"
+        ]
+      },
+      {
+        "event": "ticket",
+        "action": "update",
+        "ticketId": 102,
+        "targets": [
+          "102",
+          "closed",
+          "notification"
+        ]
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "102"
+      },
+      {
+        "event": "ticket",
+        "action": "delete",
+        "ticketId": 102,
+        "targets": [
+          "closed"
+        ]
+      },
+      {
+        "event": "ticket",
+        "action": "update",
+        "ticketId": 102,
+        "targets": [
+          "102",
+          "open",
+          "notification"
+        ]
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "102"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "closed"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 2,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 2,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 2,
+        "event": "disconnect"
+      },
+      {
+        "connection": 3,
+        "event": "connect"
+      },
+      {
+        "connection": 3,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 3,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 3,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 3,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 3,
+        "event": "leaveRoom",
+        "room": "notification"
+      },
+      {
+        "connection": 3,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 3,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 3,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "connection": 3,
+        "event": "disconnect"
+      },
+      {
+        "connection": 4,
+        "event": "connect"
+      },
+      {
+        "connection": 4,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 4,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 4,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 4,
+        "event": "joinChatBox",
+        "room": "101"
+      },
+      {
+        "connection": 4,
+        "event": "leaveRoom",
+        "room": "101"
+      },
+      {
+        "connection": 4,
+        "event": "disconnect"
+      },
+      {
+        "connection": 5,
+        "event": "connect"
+      },
+      {
+        "connection": 5,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 5,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 5,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 5,
+        "event": "disconnect"
+      },
+      {
+        "connection": 6,
+        "event": "connect"
+      },
+      {
+        "connection": 6,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 6,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 6,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 6,
+        "event": "leaveRoom",
+        "room": "notification"
+      },
+      {
+        "connection": 6,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 6,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 6,
+        "event": "disconnect"
+      },
+      {
+        "connection": 7,
+        "event": "connect"
+      },
+      {
+        "connection": 7,
+        "event": "joinNotification",
+        "room": "notification"
+      },
+      {
+        "connection": 7,
+        "event": "joinTickets",
+        "room": "pending"
+      },
+      {
+        "connection": 7,
+        "event": "joinTickets",
+        "room": "open"
+      },
+      {
+        "connection": 7,
+        "event": "leaveRoom",
+        "room": "open"
+      },
+      {
+        "connection": 7,
+        "event": "leaveRoom",
+        "room": "pending"
+      },
+      {
+        "connection": 7,
+        "event": "disconnect"
+      }
+    ]
+  },
+  "unexpected": [],
+  "comparison": {
+    "sharedHttpEventMultisetMatches": false,
+    "sharedSocketEventMultisetMatches": true,
+    "layout": [
+      {
+        "file": "light-1920.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-1440.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-1366.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-1024.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-768.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-390.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-1920.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-1440.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-1366.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-1024.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-768.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "dark-390.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-1920-inspector.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-1366-inspector.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-768-inspector.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-390-inspector.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      },
+      {
+        "file": "light-390-inbox.png",
+        "baselineOverflow": 0,
+        "currentOverflow": 0,
+        "baselineOffscreenControls": 0,
+        "currentOffscreenControls": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "network isolation",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "protected route and operator login fallback",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "deep link refresh and initial transcript",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "layout-only thread resize, theme, inspector and screenshot matrix",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "older transcript and failed then successful send",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "current and off-thread incoming, outgoing suppression and read cleanup",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": false,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "open, pending and resolved tabs; ticket switching and cleanup",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": false,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "staged attachment, rapid switches and ticket lifecycle",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": false,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "ticket list pagination",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "operator queue filter, REST 403 retry, reconnect and logout",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "phone back restores ticket row focus",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      },
+      {
+        "name": "admin permissions, queue management and failed session refresh",
+        "baseline": "pass",
+        "current": "pass",
+        "restCountsMatch": true,
+        "socketCountsMatch": true
+      }
+    ]
+  }
+}

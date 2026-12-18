@@ -1,0 +1,44 @@
+{
+  "mode": "baseline",
+  "browser": "Edg/158.0.4370.45",
+  "before": {
+    "offset": 76,
+    "fullyVisible": true,
+    "sameOwner": true,
+    "sameMessage": true,
+    "top": 1,
+    "height": 3611,
+    "viewport": 588,
+    "overflowAnchor": "auto",
+    "inert": true
+  },
+  "after": {
+    "offset": 92.015625,
+    "fullyVisible": true,
+    "sameOwner": true,
+    "sameMessage": true,
+    "top": 577,
+    "height": 4204,
+    "viewport": 588,
+    "overflowAnchor": "auto",
+    "inert": true
+  },
+  "traffic": [
+    {
+      "method": "GET",
+      "path": "/messages/101",
+      "query": {
+        "pageNumber": "2"
+      },
+      "authorization": "synthetic-bearer",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/messages/101/read",
+      "query": {},
+      "authorization": "synthetic-bearer",
+      "status": 200
+    }
+  ]
+}

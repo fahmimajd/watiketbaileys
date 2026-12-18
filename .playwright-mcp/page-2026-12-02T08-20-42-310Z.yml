@@ -1,0 +1,70 @@
+- generic [ref=e1]:
+  - generic [ref=e26]:
+    - generic [ref=e28]:
+      - button [ref=e30] [cursor=pointer]
+      - separator [ref=e34]
+      - list [ref=e35]:
+        - generic [ref=e36]:
+          - listitem [ref=e37]:
+            - button [ref=e315] [cursor=pointer]:
+              - generic [ref=e42]: Dashboard
+          - listitem [ref=e44]:
+            - button [ref=e316] [cursor=pointer]:
+              - generic [ref=e46]: "!"
+              - generic [ref=e50]: Connections
+          - listitem [ref=e52]:
+            - button [ref=e318] [cursor=pointer]:
+              - generic [ref=e57]: Tickets
+          - listitem [ref=e59]:
+            - button [ref=e319] [cursor=pointer]:
+              - generic [ref=e64]: Contacts
+          - listitem [ref=e66]:
+            - button [ref=e320] [cursor=pointer]:
+              - generic [ref=e71]: Quick Answers
+          - separator [ref=e73]
+          - listitem [ref=e74]: Administration
+          - listitem [ref=e75]:
+            - button [ref=e321] [cursor=pointer]:
+              - generic [ref=e80]: Users
+          - listitem [ref=e82]:
+            - button [ref=e322] [cursor=pointer]:
+              - generic [ref=e87]: Queues
+          - listitem [ref=e89]:
+            - button [ref=e323] [cursor=pointer]:
+              - generic [ref=e94]: Settings
+      - separator [ref=e96]
+    - banner [ref=e97]:
+      - generic [ref=e98]:
+        - heading [level=1] [ref=e324]: WhaTicket
+        - checkbox [ref=e106] [cursor=pointer]
+        - button [ref=e325] [cursor=pointer]
+        - button [ref=e326] [cursor=pointer]
+    - main [ref=e119]:
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - heading [level=5] [ref=e327]: Connections
+          - button [ref=e328] [cursor=pointer]:
+            - generic [ref=e192]: Add WhatsApp
+        - table [ref=e194]:
+          - rowgroup [ref=e195]:
+            - row [ref=e329]:
+              - columnheader [ref=e330]: Name
+              - columnheader [ref=e331]: Status
+              - columnheader [ref=e332]: Session
+              - columnheader [ref=e333]: Last Update
+              - columnheader [ref=e334]: Default
+              - columnheader [ref=e335]: Actions
+          - rowgroup [ref=e279]:
+            - row [ref=e336]:
+              - cell [ref=e337]: Tes Baileys 7
+              - cell [ref=e282]
+              - cell [ref=e338]:
+                - button [ref=e339] [cursor=pointer]:
+                  - generic [ref=e314]: QR CODE
+              - cell [ref=e340]: 02/12/26 15:20
+              - cell [ref=e289]
+              - cell [ref=e293]:
+                - button [ref=e294] [cursor=pointer]
+                - button [ref=e298] [cursor=pointer]
+  - dialog [ref=e343]:
+    - paragraph [ref=e346]: Read QrCode to start the session

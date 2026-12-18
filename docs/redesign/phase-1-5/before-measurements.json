@@ -1,0 +1,1473 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "role": "operator",
+  "language": "en-US",
+  "scale": 1,
+  "autoCloseHours": 0,
+  "captures": {
+    "desktop-light": {
+      "route": "/tickets/101",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        1080
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": [
+        800,
+        122,
+        1119,
+        838
+      ],
+      "inspector": null,
+      "input": [
+        1013.8,
+        1038,
+        837.2,
+        19
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        241,
+        235,
+        552,
+        60
+      ],
+      "rows": [
+        13,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 844,
+        "content": 2449,
+        "width": 552,
+        "contentWidth": 552,
+        "outlineWidth": 558,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "messageScroll": {
+        "top": 582,
+        "height": 838,
+        "content": 1420,
+        "width": 1113,
+        "contentWidth": 1113,
+        "outlineWidth": 1119,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            1800,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            1848,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            241,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            427,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "Search",
+          [
+            613,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "New",
+          [
+            249,
+            134.8,
+            65.9,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            241,
+            185,
+            279,
+            48
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            520,
+            185,
+            279,
+            48
+          ]
+        ],
+        [
+          "Accept",
+          [
+            257,
+            1095.6,
+            75,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            800,
+            49,
+            64,
+            72
+          ]
+        ],
+        [
+          "Return",
+          [
+            1651.5,
+            69.6,
+            90.4,
+            30.8
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1757.9,
+            69.6,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            1857,
+            61,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            1013.8,
+            1038,
+            837.2,
+            19
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgba(0, 0, 0, 0.08)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgba(0, 0, 0, 0.54)",
+          "bg": "rgba(0, 0, 0, 0.08)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "activeNav": null,
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "input": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgb(248, 250, 252)",
+          "size": "16px",
+          "weight": "400",
+          "line": "19.0016px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "desktop-dark": {
+      "route": "/tickets/101",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "document": [
+        1920,
+        1080
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        1080
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": [
+        800,
+        122,
+        1119,
+        838
+      ],
+      "inspector": null,
+      "input": [
+        1013.8,
+        1038,
+        837.2,
+        19
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        241,
+        235,
+        552,
+        60
+      ],
+      "rows": [
+        13,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 844,
+        "content": 2449,
+        "width": 552,
+        "contentWidth": 552,
+        "outlineWidth": 558,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(71, 85, 105)"
+      },
+      "messageScroll": {
+        "top": 582,
+        "height": 838,
+        "content": 1420,
+        "width": 1113,
+        "contentWidth": 1113,
+        "outlineWidth": 1119,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(71, 85, 105)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            1800,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            1848,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            241,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            427,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "Search",
+          [
+            613,
+            49,
+            186,
+            72
+          ]
+        ],
+        [
+          "New",
+          [
+            249,
+            134.8,
+            65.9,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            241,
+            185,
+            279,
+            48
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            520,
+            185,
+            279,
+            48
+          ]
+        ],
+        [
+          "Accept",
+          [
+            257,
+            1095.6,
+            75,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            800,
+            49,
+            64,
+            72
+          ]
+        ],
+        [
+          "Return",
+          [
+            1651.5,
+            69.6,
+            90.4,
+            30.8
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1757.9,
+            69.6,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            1857,
+            61,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            1013.8,
+            1038,
+            837.2,
+            19
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgba(255, 255, 255, 0.16)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(148, 163, 184)",
+          "bg": "rgba(255, 255, 255, 0.16)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "activeNav": null,
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "input": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "size": "16px",
+          "weight": "400",
+          "line": "19.0016px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "laptop-light": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        768
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": [
+        615.3,
+        122,
+        749.7,
+        526
+      ],
+      "inspector": null,
+      "input": [
+        829.1,
+        726,
+        467.9,
+        19
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        241,
+        235,
+        367.3,
+        60
+      ],
+      "rows": [
+        8,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 532,
+        "content": 2449,
+        "width": 367,
+        "contentWidth": 367,
+        "outlineWidth": 373,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "messageScroll": {
+        "top": 894,
+        "height": 526,
+        "content": 1420,
+        "width": 744,
+        "contentWidth": 744,
+        "outlineWidth": 750,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            1246,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            1294,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            241,
+            49,
+            124.4,
+            72
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            365.4,
+            49,
+            124.5,
+            72
+          ]
+        ],
+        [
+          "Search",
+          [
+            489.9,
+            49,
+            124.4,
+            72
+          ]
+        ],
+        [
+          "New",
+          [
+            249,
+            134.8,
+            65.9,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            241,
+            185,
+            186.7,
+            48
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            427.7,
+            185,
+            186.7,
+            48
+          ]
+        ],
+        [
+          "Accept",
+          [
+            257,
+            783.6,
+            75,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            615.3,
+            49,
+            64,
+            72
+          ]
+        ],
+        [
+          "Return",
+          [
+            1097.5,
+            69.6,
+            90.4,
+            30.8
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1203.9,
+            69.6,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            1303,
+            61,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            829.1,
+            726,
+            467.9,
+            19
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgba(0, 0, 0, 0.08)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgba(0, 0, 0, 0.54)",
+          "bg": "rgba(0, 0, 0, 0.08)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "activeNav": null,
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "input": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgb(248, 250, 252)",
+          "size": "16px",
+          "weight": "400",
+          "line": "19.0016px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "laptop-dark": {
+      "route": "/tickets/101",
+      "viewport": [
+        1366,
+        768
+      ],
+      "document": [
+        1366,
+        768
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        768
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": [
+        615.3,
+        122,
+        749.7,
+        526
+      ],
+      "inspector": null,
+      "input": [
+        829.1,
+        726,
+        467.9,
+        19
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": [
+        241,
+        235,
+        367.3,
+        60
+      ],
+      "rows": [
+        8,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 532,
+        "content": 2449,
+        "width": 367,
+        "contentWidth": 367,
+        "outlineWidth": 373,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(71, 85, 105)"
+      },
+      "messageScroll": {
+        "top": 894,
+        "height": 526,
+        "content": 1420,
+        "width": 744,
+        "contentWidth": 744,
+        "outlineWidth": 750,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(71, 85, 105)"
+      },
+      "offscreen": [],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            1246,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            1294,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            241,
+            49,
+            124.4,
+            72
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            365.4,
+            49,
+            124.5,
+            72
+          ]
+        ],
+        [
+          "Search",
+          [
+            489.9,
+            49,
+            124.4,
+            72
+          ]
+        ],
+        [
+          "New",
+          [
+            249,
+            134.8,
+            65.9,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            241,
+            185,
+            186.7,
+            48
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            427.7,
+            185,
+            186.7,
+            48
+          ]
+        ],
+        [
+          "Accept",
+          [
+            257,
+            783.6,
+            75,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            615.3,
+            49,
+            64,
+            72
+          ]
+        ],
+        [
+          "Return",
+          [
+            1097.5,
+            69.6,
+            90.4,
+            30.8
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            1203.9,
+            69.6,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            1303,
+            61,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            829.1,
+            726,
+            467.9,
+            19
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgba(255, 255, 255, 0.16)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedDate": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedPreview": {
+          "fg": "rgb(148, 163, 184)",
+          "bg": "rgba(255, 255, 255, 0.16)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "activeNav": null,
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "input": {
+          "fg": "rgb(226, 232, 240)",
+          "bg": "rgb(248, 250, 252)",
+          "size": "16px",
+          "weight": "400",
+          "line": "19.0016px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "mobile-conversation": {
+      "route": "/tickets/101",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        434,
+        829
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        788
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": [
+        240,
+        227,
+        149,
+        560
+      ],
+      "inspector": null,
+      "input": [
+        311,
+        788,
+        251,
+        19
+      ],
+      "draft": "Synthetic layout draft",
+      "quote": true,
+      "row": null,
+      "rows": [
+        0,
+        0,
+        0
+      ],
+      "listScroll": null,
+      "messageScroll": {
+        "top": 14928,
+        "height": 554,
+        "content": 15482,
+        "width": 143,
+        "contentWidth": 160,
+        "outlineWidth": 149,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "offscreen": [
+        [
+          "account of current user",
+          [
+            386,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            354.4,
+            173.7,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            453.5,
+            165,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            311,
+            788,
+            251,
+            19
+          ]
+        ]
+      ],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            338,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            386,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "button",
+          [
+            240,
+            49,
+            64,
+            36
+          ]
+        ],
+        [
+          "Return",
+          [
+            248,
+            173.7,
+            90.4,
+            30.8
+          ]
+        ],
+        [
+          "Resolve",
+          [
+            354.4,
+            173.7,
+            83.1,
+            30.8
+          ]
+        ],
+        [
+          "button",
+          [
+            453.5,
+            165,
+            48,
+            48
+          ]
+        ],
+        [
+          "button",
+          [
+            247,
+            774,
+            48,
+            48
+          ]
+        ],
+        [
+          "Synthetic layout draft",
+          [
+            311,
+            788,
+            251,
+            19
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": null,
+        "selectedDate": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgba(99, 102, 241, 0.1)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedPreview": null,
+        "activeNav": null,
+        "resolve": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "13px",
+          "weight": "500",
+          "line": "22.75px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "input": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgb(248, 250, 252)",
+          "size": "16px",
+          "weight": "400",
+          "line": "19.0016px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message20": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "message19": {
+          "fg": "rgb(30, 41, 59)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "time": {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(99, 102, 241)",
+          "size": "11px",
+          "weight": "400",
+          "line": "15.73px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "mobile-navigation": {
+      "route": "/tickets",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        434,
+        844
+      ],
+      "rail": [
+        0,
+        0,
+        240,
+        844
+      ],
+      "inbox": null,
+      "conversation": null,
+      "header": null,
+      "transcript": null,
+      "inspector": null,
+      "input": null,
+      "draft": null,
+      "quote": false,
+      "row": [
+        1,
+        235,
+        382,
+        60
+      ],
+      "rows": [
+        9,
+        1,
+        40
+      ],
+      "listScroll": {
+        "top": 0,
+        "height": 552,
+        "content": 2449,
+        "width": 382,
+        "contentWidth": 382,
+        "outlineWidth": 388,
+        "vertical": "scroll",
+        "scrollbar": "6px",
+        "thumb": "rgb(193, 193, 193)"
+      },
+      "messageScroll": null,
+      "offscreen": [
+        [
+          "account of current user",
+          [
+            386,
+            0,
+            48,
+            48
+          ]
+        ]
+      ],
+      "target": [
+        [
+          "Open Notifications",
+          [
+            338,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "account of current user",
+          [
+            386,
+            0,
+            48,
+            48
+          ]
+        ],
+        [
+          "Inbox",
+          [
+            1,
+            49,
+            129.3,
+            72
+          ]
+        ],
+        [
+          "Resolved",
+          [
+            130.3,
+            49,
+            129.3,
+            72
+          ]
+        ],
+        [
+          "Search",
+          [
+            259.7,
+            49,
+            129.3,
+            72
+          ]
+        ],
+        [
+          "New",
+          [
+            9,
+            134.8,
+            65.9,
+            36.5
+          ]
+        ],
+        [
+          "Working on40",
+          [
+            1,
+            185,
+            194,
+            48
+          ]
+        ],
+        [
+          "Queue1",
+          [
+            195,
+            185,
+            194,
+            48
+          ]
+        ],
+        [
+          "Accept",
+          [
+            17,
+            803.6,
+            75,
+            30.8
+          ]
+        ]
+      ],
+      "styles": {
+        "selectedName": {
+          "fg": "rgba(0, 0, 0, 0.87)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "selectedDate": null,
+        "selectedPreview": {
+          "fg": "rgba(0, 0, 0, 0.54)",
+          "bg": "rgb(255, 255, 255)",
+          "size": "14px",
+          "weight": "400",
+          "line": "20.02px",
+          "family": "Roboto, Helvetica, Arial, sans-serif"
+        },
+        "activeNav": null,
+        "resolve": null,
+        "input": null,
+        "message20": null,
+        "message19": null,
+        "time": null
+      }
+    }
+  },
+  "checks": {
+    "mobileDrawer": {
+      "toggleWidth": 48,
+      "links": []
+    },
+    "fixture": {
+      "unexpected": [],
+      "fault": [],
+      "errors": [
+        "security: Loading the stylesheet 'https://fonts.googleapis.com/css2' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has bee"
+      ],
+      "blocked": [
+        "http://edge.microsoft.com",
+        "CONNECT://www.bing.com:443",
+        "CONNECT://edge.microsoft.com:443",
+        "CONNECT://arc.msn.com:443",
+        "CONNECT://mss.office.com:443",
+        "CONNECT://substrate.office.com:443",
+        "CONNECT://prod.rewardsplatform.microsoft.com:443",
+        "CONNECT://turing-writingassistance.edge.microsoft.com:443"
+      ]
+    }
+  }
+}

@@ -5,6 +5,7 @@ import MenuItem from "@material-ui/core/MenuItem";
 import FormControl from "@material-ui/core/FormControl";
 import Select from "@material-ui/core/Select";
 import Chip from "@material-ui/core/Chip";
+import useNoticePopover from "../../hooks/useNoticePopover";
 import toastError from "../../errors/toastError";
 import api from "../../services/api";
 import { i18n } from "../../translate/i18n";
@@ -22,6 +23,7 @@ const useStyles = makeStyles(theme => ({
 const QueueSelect = ({ selectedQueueIds, onChange }) => {
 	const classes = useStyles();
 	const [queues, setQueues] = useState([]);
+	const noticeMenu = useNoticePopover();
 
 	useEffect(() => {
 		(async () => {
@@ -48,6 +50,7 @@ const QueueSelect = ({ selectedQueueIds, onChange }) => {
 					value={selectedQueueIds}
 					onChange={handleChange}
 					MenuProps={{
+						...noticeMenu,
 						anchorOrigin: {
 							vertical: "bottom",
 							horizontal: "left",

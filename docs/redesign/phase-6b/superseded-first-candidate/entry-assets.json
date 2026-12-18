@@ -1,0 +1,93 @@
+[
+  {
+    "file": "static/Connections-lGhLC3pH.js",
+    "initial": false,
+    "raw": 30499,
+    "gzip": 10481,
+    "sha256": "8cc6db6aa4ae4ab37d63d983b280076988db33358e541378e5d27dc979188c6f"
+  },
+  {
+    "file": "static/Contacts-BrDHwrNy.js",
+    "initial": false,
+    "raw": 4781,
+    "gzip": 1890,
+    "sha256": "1ed1c35ec0f3f5ae7ddbdb9c646b0549a3109526d85f10b7e1eacd9d5a552449"
+  },
+  {
+    "file": "static/Dashboard-NqGXvE4F.js",
+    "initial": false,
+    "raw": 374010,
+    "gzip": 98190,
+    "sha256": "5c041b1acb8f2d1c6628a2fe3507a3ab3d083c754c78f6a9978dfc0f5982e087"
+  },
+  {
+    "file": "static/howler-A65Gs38W.js",
+    "initial": false,
+    "raw": 35912,
+    "gzip": 9521,
+    "sha256": "545927559e5fd623950de9f9c98c382c896a0e69531056924a439175775a761a"
+  },
+  {
+    "file": "static/index-Db1_athx.js",
+    "initial": true,
+    "raw": 1749570,
+    "gzip": 440095,
+    "sha256": "735b731993484e1653548997296d06b50d44e77c8cd868fd0b8be76c24bb45b4"
+  },
+  {
+    "file": "static/index-K4Ut7HWN.css",
+    "initial": true,
+    "raw": 14821,
+    "gzip": 3089,
+    "sha256": "965069f93bd4f2ed9aa45a1196cc4e9e78c8ea453741019c617bcea4712f4c7a"
+  },
+  {
+    "file": "static/isPlainObject-B2g_Lfyb.js",
+    "initial": false,
+    "raw": 1156,
+    "gzip": 580,
+    "sha256": "5541085f493338f65f910256ca8b432ac703314b53fbcdfd5b28a5261b7759aa"
+  },
+  {
+    "file": "static/ManagementList-DnL0PGDE.js",
+    "initial": false,
+    "raw": 5265,
+    "gzip": 2111,
+    "sha256": "7ae254dd2a401ecdb7dc03b5fe3295f5698f955772dde88dec1075e6798b57e8"
+  },
+  {
+    "file": "static/Queues-B1v-QpsD.js",
+    "initial": false,
+    "raw": 121047,
+    "gzip": 31790,
+    "sha256": "f705b546bb0c838724f779688f2f553fa063d01dbf28e819e6946f1e54c8b70a"
+  },
+  {
+    "file": "static/QuickAnswers-S0t5q_6b.js",
+    "initial": false,
+    "raw": 6214,
+    "gzip": 2321,
+    "sha256": "8716d714e558c67209a9cec4589d1d543a64411db8f196b1f6b05018892b5319"
+  },
+  {
+    "file": "static/Settings-DknDswpZ.js",
+    "initial": false,
+    "raw": 2930,
+    "gzip": 1306,
+    "sha256": "6bff298963ef9da430cc41460eaccd4766645c361a37d869469a3d0dd2eaa44d"
+  },
+  {
+    "file": "static/TableRow-DJQYk5E2.js",
+    "initial": false,
+    "raw": 4368,
+    "gzip": 1655,
+    "sha256": "44f5631178cc56e0a2a58fb5e5872e04a826dec602a5ce1e2ffb2ac6f3fa5605"
+  },
+  {
+    "file": "static/Users-CkviFVF2.js",
+    "initial": false,
+    "raw": 3819,
+    "gzip": 1526,
+    "sha256": "53fd20c966ca88bf7a5e2ac28178ad706bee0bbc83b62a9df5018947cb98720a"
+  }
+]

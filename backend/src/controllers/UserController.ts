@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getIO } from "../libs/socket";
+import { publishAdminEvent } from "../libs/socket";
 
 import CheckSettingsHelper from "../helpers/CheckSettings";
 import AppError from "../errors/AppError";
@@ -9,6 +9,9 @@ import ListUsersService from "../services/UserServices/ListUsersService";
 import UpdateUserService from "../services/UserServices/UpdateUserService";
 import ShowUserService from "../services/UserServices/ShowUserService";
 import DeleteUserService from "../services/UserServices/DeleteUserService";
+import { loadTicketActor } from "../services/TicketServices/TicketAccess";
+import { assertAdmin } from "../middleware/requireAdmin";
+import { SerializeUser } from "../helpers/SerializeUser";
 
 type IndexQuery = {
   searchParam: string;
@@ -17,8 +20,10 @@ type IndexQuery = {
 
 export const index = async (req: Request, res: Response): Promise<Response> => {
   const { searchParam, pageNumber } = req.query as IndexQuery;
+  const actor = await loadTicketActor(req.user.id);
 
   const { users, count, hasMore } = await ListUsersService({
+    routingOnly: actor.profile !== "admin",
     searchParam,
     pageNumber
   });
@@ -26,17 +31,21 @@ export const index = async (req: Request, res: Response): Promise<Response> => {
   return res.json({ users, count, hasMore });
 };
 
-export const store = async (req: Request, res: Response): Promise<Response> => {
-  const { email, password, name, profile, queueIds, whatsappId } = req.body;
-
-  if (
-    req.url === "/signup" &&
-    (await CheckSettingsHelper("userCreation")) === "disabled"
-  ) {
+export const signup = async (req: Request, res: Response): Promise<Response> => {
+  if ((await CheckSettingsHelper("userCreation")) !== "enabled") {
     throw new AppError("ERR_USER_CREATION_DISABLED", 403);
-  } else if (req.url !== "/signup" && req.user.profile !== "admin") {
-    throw new AppError("ERR_NO_PERMISSION", 403);
   }
+
+  const { email, password, name } = req.body;
+  const user = await CreateUserService({ email, password, name });
+  await publishAdminEvent("user", { action: "create", user });
+  return res.status(200).json(user);
+};
+
+export const store = async (req: Request, res: Response): Promise<Response> => {
+  await assertAdmin(req.user.id);
+
+  const { email, password, name, profile, queueIds, whatsappId } = req.body;
 
   const user = await CreateUserService({
     email,
@@ -47,41 +56,33 @@ export const store = async (req: Request, res: Response): Promise<Response> => {
     whatsappId
   });
 
-  const io = getIO();
-  io.emit("user", {
-    action: "create",
-    user
-  });
+  await publishAdminEvent("user", { action: "create", user });
 
   return res.status(200).json(user);
 };
 
 export const show = async (req: Request, res: Response): Promise<Response> => {
   const { userId } = req.params;
+  const actor = await loadTicketActor(req.user.id);
+  if (actor.profile !== "admin" && String(actor.id) !== userId) throw new AppError("ERR_NO_USER_FOUND", 404);
 
   const user = await ShowUserService(userId);
 
-  return res.status(200).json(user);
+  return res.status(200).json(SerializeUser(user));
 };
 
 export const update = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  if (req.user.profile !== "admin") {
-    throw new AppError("ERR_NO_PERMISSION", 403);
-  }
+  await assertAdmin(req.user.id);
 
   const { userId } = req.params;
   const userData = req.body;
 
   const user = await UpdateUserService({ userData, userId });
 
-  const io = getIO();
-  io.emit("user", {
-    action: "update",
-    user
-  });
+  await publishAdminEvent("user", { action: "update", user });
 
   return res.status(200).json(user);
 };
@@ -92,17 +93,11 @@ export const remove = async (
 ): Promise<Response> => {
   const { userId } = req.params;
 
-  if (req.user.profile !== "admin") {
-    throw new AppError("ERR_NO_PERMISSION", 403);
-  }
+  await assertAdmin(req.user.id);
 
   await DeleteUserService(userId);
 
-  const io = getIO();
-  io.emit("user", {
-    action: "delete",
-    userId
-  });
+  await publishAdminEvent("user", { action: "delete", userId });
 
   return res.status(200).json({ message: "User deleted" });
 };

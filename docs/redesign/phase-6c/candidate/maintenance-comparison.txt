@@ -1,0 +1,7 @@
+PASS: phase-1-6/maintenance.json
+PASS: phase-2/maintenance.json
+PASS: phase-2-6/final/maintenance.json
+PASS: phase-3a/validation/maintenance.json
+PASS: phase-3b/validation/maintenance.json
+PASS: phase-3c/after-validation/maintenance.json
+PASS: phase-4/after/maintenance.json

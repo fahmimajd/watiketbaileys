@@ -2,6 +2,7 @@ import { Dialog } from "@material-ui/core";
 import React, { useState } from "react";
 
 import { GithubPicker } from "react-color";
+import { i18n } from "../../translate/i18n";
 
 const ColorPicker = ({ onChange, currentColor, handleClose, open }) => {
   const [selectedColor, setSelectedColor] = useState(currentColor);
@@ -67,7 +68,7 @@ const ColorPicker = ({ onChange, currentColor, handleClose, open }) => {
   return (
     <Dialog
       onClose={handleClose}
-      aria-labelledby="simple-dialog-title"
+      PaperProps={{ "aria-label": i18n.t("queueModal.form.color") }}
       open={open}
       maxWidth="xs"
       paperFullWidth
