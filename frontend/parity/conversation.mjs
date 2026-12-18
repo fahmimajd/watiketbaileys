@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { openBrowser, until } from './browser.mjs';
 import { checkRedaction, createFixture } from './fixture.mjs';
 
-const [build, output, mediaDir, mode, authorizationMode] = process.argv.slice(2);
+const [build, output, mediaDir, mode, option] = process.argv.slice(2);
 assert(build && output && mediaDir && ['before', 'after'].includes(mode) &&
-  (authorizationMode === undefined || (mode === 'after' && authorizationMode === '--phase-6c1')),
-  'Usage: node frontend/parity/conversation.mjs <build> <output> <local media> before|after [--phase-6c1]');
+  (option === undefined || (mode === 'after' && ['--phase-6c1', '--image-preview'].includes(option))),
+  'Usage: node frontend/parity/conversation.mjs <build> <output> <local media> before|after [--phase-6c1|--image-preview]');
 const after = mode === 'after';
+const imagePreviewOnly = option === '--image-preview';
 const media = new Map(await Promise.all(Object.entries({
   'bay.png': 'image/png', 'note.ogg': 'audio/ogg', 'gate.webm': 'video/webm', 'note.txt': 'text/plain',
 }).map(async ([name, type]) => [`/conversation-media/${name}`, { type, bytes: await readFile(join(mediaDir, name)) }])));
@@ -58,8 +59,8 @@ async function run(role) {
   const see = (s, text) => until(() => find(s, text), `${s} ${text ?? ''}`);
   const act = (s, text = null, action = 'click') => until(() => find(s, text, action), `${action} ${s} ${text ?? ''}`);
   const hidden = (s, text) => until(async () => !await find(s, text), `hidden ${s} ${text ?? ''}`);
-  const press = async key => {
-    const event = { key, code: key, windowsVirtualKeyCode: { Escape: 27, Enter: 13, Tab: 9 }[key] };
+  const press = async (key, modifiers = 0) => {
+    const event = { key, code: key, modifiers, windowsVirtualKeyCode: { Escape: 27, Enter: 13, Tab: 9, ArrowDown: 40 }[key] };
     await cdp('Input.dispatchKeyEvent', { type: key === 'Enter' ? 'keyDown' : 'rawKeyDown', ...event, ...(key === 'Enter' && { text: '\r' }) });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
   };
@@ -107,6 +108,152 @@ async function run(role) {
     for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
   };
   const request = (method, path, from) => until(() => fixture.requests.slice(from).find(r => r.method === method && r.path === path), `${method} ${path}`);
+  const checkImagePreview = async () => {
+    const opener = `${list} button[aria-label="Open image preview"]`;
+    const preview = `${dialog}[aria-label="Image preview"]`;
+    const image = `${preview} img`;
+    const buttons = `${preview} button`;
+    const inspectImage = () => page(selector => {
+      const img = document.querySelector(selector);
+      if (!img?.naturalWidth || getComputedStyle(img).visibility !== 'visible') return null;
+      const { left, right, top, bottom } = img.getBoundingClientRect();
+      const stage = img.parentElement.parentElement.getBoundingClientRect();
+      const { a, b } = new DOMMatrix(getComputedStyle(img).transform);
+      return { rotation: [Math.round(a), Math.round(b)], x: (left + right) / 2, y: (top + bottom) / 2,
+        height: bottom - top, stageTop: stage.top,
+        fits: left >= stage.left - 1 && right <= stage.right + 1 && top >= stage.top - 1 && bottom <= stage.bottom + 1 };
+    }, image);
+    await viewport(320, 720);
+    await theme(true);
+    await until(() => page(() => !document.querySelector('.Toastify__toast')), 'login toast clears before preview keyboard check');
+    await mouse(`${list} img[alt=image]`);
+    await see(preview);
+    const phoneTargetsFit = () => page(selector => [...document.querySelectorAll(selector)].every(control => {
+      const { width, height, left, right, top, bottom } = control.getBoundingClientRect();
+      return width >= 44 && height >= 44 && left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight;
+    }), `${preview} button, ${preview} a[download]`);
+    assert(await phoneTargetsFit(), 'phone controls have room for 44px targets');
+    const inspect = () => until(inspectImage, 'loaded preview image');
+    const original = await inspect();
+    assert.deepEqual(original.rotation, [1, 0]);
+    assert.equal(await find(buttons, 'Download rotated image'), false, 'no rotated download before turning');
+    await press('Tab');
+    assert.deepEqual(await page(() => {
+      const el = document.activeElement;
+      return [el.textContent.trim().slice(0, 80), getComputedStyle(el).outlineStyle];
+    }), ['Rotate left', 'solid'], 'first rotation control has visible keyboard focus');
+    await press('Enter');
+    const turned = await inspect();
+    assert.deepEqual(turned.rotation, [0, -1]);
+    assert.equal(turned.fits, true, 'rotated image fits a 320px phone');
+    await browser.screenshot(join(output, 'image-preview-320-dark.png'), 320, 720);
+    await viewport(320, 400);
+    assert.equal((await inspect()).fits, true, 'rotated image stays inside a short preview stage');
+    assert(await phoneTargetsFit(), 'rotated preview actions fit on a short phone');
+    await viewport(320, 720);
+    for (const rotation of [[-1, 0], [0, 1], [1, 0], [0, -1]]) {
+      await mouse(buttons, 'Rotate left');
+      assert.deepEqual((await inspect()).rotation, rotation);
+    }
+    await mouse(buttons, 'Rotate right');
+    assert.deepEqual((await inspect()).rotation, [1, 0]);
+    assert.equal(await find(buttons, 'Download rotated image'), false, 'returning to zero hides rotated download');
+    await mouse(buttons, 'Rotate right');
+    await viewport(320, 400);
+    const fitted = await inspect();
+    assert.deepEqual(fitted.rotation, [0, 1]);
+    assert.equal(fitted.fits, true);
+    await mouse(buttons, 'Zoom in');
+    const zoomed = await inspect();
+    assert(zoomed.height > fitted.height, 'zoom enlarges the rotated image');
+    assert(Math.abs(zoomed.y - fitted.y) <= 2, 'zoom keeps the same center');
+    await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', x: zoomed.x, y: zoomed.y, button: 'left', buttons: 1, clickCount: 1 });
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: zoomed.x, y: zoomed.y + 32, button: 'left', buttons: 1 });
+    await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: zoomed.x, y: zoomed.y + 32, button: 'left', clickCount: 1 });
+    const panned = await inspect();
+    assert(panned.y > zoomed.y, 'drag pans the rotated, zoomed image');
+    await act(buttons, 'Zoom out', 'focus');
+    for (let i = 0; i < 3; i++) await press('Tab', 8);
+    assert(await page(selector => document.activeElement.contains(document.querySelector(selector)) &&
+      document.activeElement.tabIndex === 0, image), 'zoomed stage is in the tab order');
+    await press('ArrowDown');
+    await until(async () => (await inspect()).y < panned.y, 'keyboard pans the zoomed image');
+    await mouse(buttons, 'Zoom out');
+    assert.equal((await inspect()).fits, true);
+    await mouse(buttons, 'Zoom in');
+    const downloadImage = async (selector, label, capture) => {
+      const folder = await mkdtemp(resolve(output, `${capture}-`));
+      await cdp('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: folder });
+      await mouse(selector, label);
+      return until(async () => {
+        const file = (await readdir(folder)).find(name => !name.endsWith('.crdownload') && !name.startsWith('.'));
+        if (!file) return false;
+        const bytes = await readFile(join(folder, file)).catch(error => {
+          if (error.code === 'ENOENT') return null;
+          throw error;
+        });
+        return bytes?.subarray(-12).toString('hex') === '0000000049454e44ae426082' && bytes;
+      }, `${label}: ${capture}`);
+    };
+    const source = media.get('/conversation-media/bay.png').bytes;
+    for (const angle of [90, 180, 270]) {
+      if (angle !== 90) await mouse(buttons, 'Rotate right');
+      const rotated = await downloadImage(buttons, 'Download rotated image', `rotation-${angle}`);
+      const actual = await page(async (source, rotated, angle) => {
+        const pixels = async data => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${data}`;
+          await img.decode();
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          return ctx.getImageData(0, 0, canvas.width, canvas.height);
+        };
+        const a = await pixels(source);
+        const b = await pixels(rotated);
+        const match = b.data.every((value, i) => {
+          const x = Math.floor(i / 4) % b.width;
+          const y = Math.floor(i / 4 / b.width);
+          const [sx, sy] = angle === 90 ? [y, a.height - 1 - x] :
+            angle === 180 ? [a.width - 1 - x, a.height - 1 - y] : [a.width - 1 - y, x];
+          return value === a.data[(sy * a.width + sx) * 4 + i % 4];
+        });
+        return [b.width, b.height, match];
+      }, source.toString('base64'), rotated.toString('base64'), angle);
+      assert.deepEqual(actual, angle === 180 ? [320, 180, true] : [180, 320, true], `${angle}° download retains the full rotated image`);
+    }
+    assert.deepEqual(await downloadImage(`${preview} a[download]`, 'Download original', 'original'), source);
+    await press('Escape');
+    await hidden(preview);
+    await focusIs(opener);
+    await viewport(1366, 768);
+    await theme(false);
+    await act(opener, null, 'focus');
+    await press('Enter');
+    await see(preview);
+    const reopened = await inspect();
+    assert.deepEqual(reopened.rotation, [1, 0], 'reopening resets orientation');
+    await see(buttons, 'Zoom in');
+    assert.equal(await find(buttons, 'Download rotated image'), false, 'reopening restores the original download state');
+    await browser.screenshot(join(output, 'image-preview-1366-light.png'), 1366, 768);
+    await mouse(buttons, 'Rotate right');
+    assert.equal((await inspect()).fits, true, 'rotated image fits a desktop preview');
+    await browser.screenshot(join(output, 'image-preview-1366-light-rotated.png'), 1366, 768);
+    for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x: reopened.x, y: reopened.stageTop + 8, button: 'left', clickCount: 1 });
+    await hidden(preview);
+    await focusIs(opener);
+    await press('Enter');
+    await see(preview);
+    for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x: 2, y: 2, button: 'left', clickCount: 1 });
+    await hidden(preview);
+    await focusIs(opener);
+    await press('Enter');
+    await mouse(buttons, 'Close');
+    await hidden(preview);
+    report.checks.imagePreview = true;
+  };
   const capture = async (name, width, height, anchor) => {
     await until(() => page(() => !document.querySelector('.Toastify__toast')), 'transient toasts clear before capture');
     if (anchor) await message(anchor, 'center');
@@ -177,6 +324,14 @@ async function run(role) {
     await until(() => fixture.rooms().some(rooms => rooms.includes('open') && rooms.includes('pending')), 'inbox rooms');
     await startTicket(101);
     await message(latest);
+    if (imagePreviewOnly) {
+      await checkImagePreview();
+      checkRedaction(fixture);
+      assert.deepEqual(fixture.unexpected, []);
+      assert.deepEqual([...browser.blockedPage], []);
+      assert.deepEqual(browser.fault, []);
+      return;
+    }
     await until(() => mediaHits.includes('gate.webm') && mediaHits.includes('note.ogg'), 'loopback playable media');
     await until(() => fixture.requests.some(r => r.path === '/contact'), 'vCard contact resolved');
     await until(() => page(() => [...document.querySelectorAll('#messagesList audio, #messagesList video')].every(el => el.readyState >= 1)), 'native media metadata');
@@ -461,9 +616,10 @@ async function run(role) {
         assert.deepEqual(await download('sticker.png', 'sticker.png'), media.get('/conversation-media/bay.png').bytes);
         assert(mediaHits.slice(hitIndex).includes('note.txt'));
         await act(`${list} img[alt=image]`);
-        await see('#react-modal-image-img');
+        const previewImage = '[role=dialog][aria-label="Image preview"] img, #react-modal-image-img';
+        await see(previewImage);
         await press('Escape');
-        await hidden('#react-modal-image-img');
+        await hidden(previewImage);
         await act(`${list} button:enabled`, await find(`${list} button`, 'Start chat') ? 'Start chat' : 'Conversar');
         assert.deepEqual((await request('POST', '/tickets', mediaIndex)).body, { contactId: 70, userId: 21, status: 'open' });
         await pathIs(102);
@@ -488,7 +644,7 @@ async function run(role) {
         await act('[role=option]', 'Fixture Sales');
         await act(`${dialog} button`, 'Transfer');
         const expectedTransfer = { queueId: 11, status: 'pending', userId: null };
-        if (authorizationMode !== '--phase-6c1') expectedTransfer.whatsappId = 31;
+        if (option !== '--phase-6c1') expectedTransfer.whatsappId = 31;
         assert.deepEqual((await request('PUT', '/tickets/101', queueTransfer)).body, expectedTransfer);
         await pathIs();
         report.checks.queueTransferWithoutSelectedUser = true;
@@ -540,7 +696,7 @@ async function run(role) {
         await startTicket(105);
         await see(`${list} [data-message-bubble] > span`, 'Fixture Ellis');
         report.checks.groupSender = true;
-        if (authorizationMode === '--phase-6c1') {
+        if (option === '--phase-6c1') {
           const resolveIndex = fixture.requests.length;
           await act(`${header} button`, 'Resolve');
           assert.deepEqual((await request('PUT', '/tickets/105', resolveIndex)).body, { status: 'closed' });
@@ -572,5 +728,10 @@ async function run(role) {
   }
 }
 
-for (const role of ['operator', 'admin']) await run(role);
-console.log(`Conversation ${mode}: ${Object.keys(report.screenshots).length} native PNGs; operator and admin passed`);
+if (imagePreviewOnly) {
+  await run('operator');
+  console.log('Image preview: mobile fit, zoom, keyboard close, original bytes, and 90°/180°/270° PNG downloads passed');
+} else {
+  for (const role of ['operator', 'admin']) await run(role);
+  console.log(`Conversation ${mode}: ${Object.keys(report.screenshots).length} native PNGs; operator and admin passed`);
+}
