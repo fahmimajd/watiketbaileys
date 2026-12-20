@@ -38,3 +38,4 @@ frontend/node_modules/
 /.docker/*
 !/.docker/init-roles.sh
 .tmp/
+/.phase-*/
