@@ -1,15 +1,12 @@
 import React, { useContext, useRef, useState } from "react";
-import { useHistory } from "react-router-dom";
 
 import { makeStyles } from "@material-ui/core/styles";
 import { Button, Typography } from "@material-ui/core";
 import { CornerUpLeft, ArrowRightLeft } from "lucide-react";
 
 import { i18n } from "../../translate/i18n";
-import api from "../../services/api";
 import TicketOptionsMenu from "../TicketOptionsMenu";
 import ButtonWithSpinner from "../ButtonWithSpinner";
-import toastError from "../../errors/toastError";
 import { AuthContext } from "../../context/Auth/AuthContext";
 import { WideTicketHeaderContext } from "../TicketHeader";
 import TransferTicketModal from "../TransferTicketModal";
@@ -35,14 +32,12 @@ const useStyles = makeStyles(theme => ({
 	primary: theme.palette.type === "dark" ? { "&.MuiButton-containedPrimary:hover": { backgroundColor: theme.palette.primary.light } } : {},
 }));
 
-const TicketActionButtons = ({ ticket }) => {
+const TicketActionButtons = ({ ticket, loading, onUpdateStatus }) => {
 	const classes = useStyles();
-	const history = useHistory();
 	const wide = useContext(WideTicketHeaderContext);
 	const transferButtonRef = useRef(null);
 	const actionsButtonRef = useRef(null);
 	const [transferOpen, setTransferOpen] = useState(false);
-	const [loading, setLoading] = useState(false);
 	const isOpen = ticket.status === "open";
 	const { user } = useContext(AuthContext);
 
@@ -50,26 +45,7 @@ const TicketActionButtons = ({ ticket }) => {
 	const openTransfer = () => setTransferOpen(true);
 	const restoreTransferFocus = () => (transferButtonRef.current || actionsButtonRef.current)?.focus();
 
-	const handleUpdateTicketStatus = async (status, userId) => {
-		setLoading(true);
-		try {
-			await api.put(`/tickets/${ticket.id}`, {
-				status: status,
-				userId,
-			});
-
-			setLoading(false);
-			if (status === "open") {
-				history.push(`/tickets/${ticket.id}`);
-			} else {
-				history.push("/tickets");
-			}
-		} catch (err) {
-			setLoading(false);
-			toastError(err);
-		}
-	};
-	const returnTicket = () => handleUpdateTicketStatus("pending", null);
+	const returnTicket = () => onUpdateStatus("pending", null);
 
 	if (!primaryAction) return null;
 
@@ -114,7 +90,7 @@ const TicketActionButtons = ({ ticket }) => {
 				variant="contained"
 				className={classes.primary}
 				color="primary"
-				onClick={() => handleUpdateTicketStatus(isOpen ? "closed" : "open", isOpen && user?.profile === "admin" ? undefined : user?.id)}
+				onClick={() => onUpdateStatus(isOpen ? "closed" : "open", isOpen && user?.profile === "admin" ? undefined : user?.id)}
 			>
 				{i18n.t(`messagesList.header.buttons.${primaryAction}`)}
 			</ButtonWithSpinner>

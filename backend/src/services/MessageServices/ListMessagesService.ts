@@ -2,7 +2,7 @@ import { Transaction } from "sequelize";
 import Message from "../../models/Message";
 import Ticket from "../../models/Ticket";
 import ShowTicketService from "../TicketServices/ShowTicketService";
-import { loadTicketActor, TicketActor } from "../TicketServices/TicketAccess";
+import { loadTicketActor } from "../TicketServices/TicketAccess";
 
 interface Request {
   ticketId: string;
@@ -15,7 +15,6 @@ interface Response {
   ticket: Ticket;
   count: number;
   hasMore: boolean;
-  actor: TicketActor;
 }
 
 const ListMessagesService = async ({
@@ -55,8 +54,7 @@ const ListMessagesService = async ({
     messages: messages.reverse(),
     ticket,
     count,
-    hasMore,
-    actor
+    hasMore
   };
 });
 

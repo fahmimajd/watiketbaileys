@@ -181,6 +181,11 @@ const useStyles = makeStyles((theme) => ({
     color: theme.palette.primary.main,
   },
 
+  directReadAck: {
+    color: theme.workspace.directReadAck,
+    strokeWidth: 2.75,
+  },
+
   downloadMedia: {
     display: "flex",
     alignItems: "center",
@@ -251,11 +256,13 @@ function measureCompactViewport(scroller, viewport, committed = false) {
   Object.assign(viewport, { width, height, max });
 }
 
-const MessagesList = ({ ticketId, isGroup }) => {
+const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
   const classes = useStyles();
   const compact = useMediaQuery(useTheme().workspace.compact);
 
   const [messagesList, dispatch] = useReducer(reducer, []);
+  const [transcriptGroup, setTranscriptGroup] = useState(null);
+  const isGroup = ticketIsGroup ?? (transcriptGroup?.ticketId === ticketId ? transcriptGroup.isGroup : undefined);
   const [loading, setLoading] = useState(false);
   const scrollerRef = useRef(null);
   const compactViewport = useRef(null);
@@ -277,6 +284,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
         if (visitRef.current !== visit) return;
         const scroller = scrollerRef.current;
         if (pageNumber === 1) {
+          setTranscriptGroup({ ticketId, isGroup: data.ticket?.isGroup });
           scrollIntent.current = { bottom: true };
         } else {
           const bounds = scroller.getBoundingClientRect();
@@ -309,6 +317,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
     const visit = { page: 0, hasMore: false };
     visitRef.current = visit;
     scrollIntent.current = null;
+    setTranscriptGroup(null);
     setAnchorEl(null);
     dispatch({ type: "RESET" });
     loadPage(visit, 1);
@@ -512,7 +521,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
         break;
       case 3:
       case 4:
-        Icon = Eye;
+        Icon = isGroup === false ? CheckCheck : Eye;
         status = "read";
         break;
       default:
@@ -524,7 +533,7 @@ const MessagesList = ({ ticketId, isGroup }) => {
         strokeWidth={1.75}
         role="img"
         aria-label={i18n.t(`messagesList.ack.${status}`)}
-        className={status === "read" ? classes.readAck : undefined}
+        className={status === "read" ? (isGroup === false ? classes.directReadAck : classes.readAck) : undefined}
       />
     );
   };

@@ -26,10 +26,8 @@ const useStyles = makeStyles((theme) => ({
   },
   title: { flex: "1 0 auto", fontSize: "1.0625rem", lineHeight: 1.25 },
   tabBar: {
-    minHeight: 28,
     flexShrink: 0,
     borderBottom: `1px solid ${theme.palette.divider}`,
-    [`@media ${theme.workspace.compact}`]: { minHeight: 45 },
   },
   subTabs: {
     backgroundColor: theme.palette.background.default,
@@ -38,14 +36,14 @@ const useStyles = makeStyles((theme) => ({
   },
   tab: {
     minWidth: 0,
-    minHeight: 27,
-    padding: theme.spacing(0, 2),
-    fontSize: "0.8125rem",
+    minHeight: 40,
+    padding: theme.spacing(1, 2),
+    fontSize: "0.875rem",
     lineHeight: 1.45,
     textTransform: "none",
-    "& .MuiTab-wrapper": { flexDirection: "row", gap: theme.spacing(1.5) },
+    "& .MuiTab-wrapper": { flexDirection: "row", flexWrap: "wrap", gap: theme.spacing(0, 1) },
     "&.Mui-selected": { color: theme.palette.text.primary, fontWeight: 600 },
-    [`@media ${theme.workspace.compact}`]: { minHeight: 44 },
+    [`@media ${theme.workspace.compact}`]: { minHeight: 48 },
   },
   ticketOptionsBox: {
     display: "flex",
@@ -89,9 +87,14 @@ const useStyles = makeStyles((theme) => ({
     borderRadius: 4,
     background: theme.palette.action.selected,
     color: theme.palette.text.primary,
-    fontSize: "0.6875rem",
-    lineHeight: "18px",
+    fontSize: "0.75rem",
+    lineHeight: 1.5,
     fontVariantNumeric: "tabular-nums",
+  },
+  pendingCount: {
+    background: theme.palette.primary.main,
+    color: theme.palette.primary.contrastText,
+    fontWeight: 700,
   },
 }));
 
@@ -119,29 +122,17 @@ const TicketsManager = () => {
   useEffect(() => {
     if (tab === "search") {
       searchInputRef.current.focus();
-      setSearchParam("");
     }
   }, [tab]);
 
-  let searchTimeout;
-
   const handleSearch = (e) => {
-    const searchedTerm = e.target.value.toLowerCase();
-
-    clearTimeout(searchTimeout);
-
-    if (searchedTerm === "") {
-      setSearchParam(searchedTerm);
-      setTab("open");
-      return;
-    }
-
-    searchTimeout = setTimeout(() => {
-      setSearchParam(searchedTerm);
-    }, 500);
+    const value = e.target.value;
+    setSearchParam(value.trim().toLowerCase());
+    if (value === "") setTab("open");
   };
 
   const handleChangeTab = (e, newValue) => {
+    setSearchParam("");
     setTab(newValue);
   };
 
@@ -270,7 +261,7 @@ const TicketsManager = () => {
             label={
               <>
                 {i18n.t("ticketsList.pendingHeader")}
-                {pendingCount > 0 && <span className={classes.count}>{pendingCount}</span>}
+                {pendingCount > 0 && <span className={`${classes.count} ${classes.pendingCount}`}>{pendingCount}</span>}
               </>
             }
             value={"pending"}

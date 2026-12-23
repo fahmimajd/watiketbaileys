@@ -26,6 +26,14 @@ const overflow = `button[aria-label="${after ? 'Actions' : 'Ticket options'}"]`;
 const dialog = '[role=dialog]';
 const menu = '[role=menuitem]';
 
+const luminance = color => {
+  const [r, g, b] = color.match(/\d+/g).slice(0, 3).map(channel => {
+    const value = Number(channel) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
 async function run(role) {
   const fixture = createFixture({ conversation: true, olderLocation: after && role === 'operator' });
   const mediaHits = [];
@@ -90,9 +98,10 @@ async function run(role) {
   const paint = () => page(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   const bottom = () => page(s => { const el = document.querySelector(s); el.scrollTop = el.scrollHeight; }, list);
   const pathIs = id => until(() => page(id => location.pathname === `/tickets${id ? `/${id}` : ''}`, id), `ticket route ${id ?? 'inbox'}`);
-  const startTicket = async id => {
+  const startTicket = async (id, beforeHeader) => {
     await page(id => history.pushState(null, '', `/tickets/${id}`), id);
     await page(() => dispatchEvent(new PopStateEvent('popstate')));
+    await beforeHeader?.();
     await see(`${inspector}[aria-label$="#${id}"]`);
     await until(() => fixture.rooms().some(rooms => rooms.includes(String(id))), `room ${id}`);
     await until(() => fixture.requests.some(r => r.method === 'POST' && r.path === `/messages/${id}/read`), `read ${id}`);
@@ -343,8 +352,18 @@ async function run(role) {
           .find(el => el.textContent.includes(part)).querySelector('[role=img]')?.getAttribute('aria-label') ?? null;
         return [ack('Hello! Can you check the delivery window? [1]'), ack('Yes, it is SYN-101. Thanks for your help. [18]'), ack('Great, I will be available then. [20]')];
       }), [null, null, 'Read']);
-      assert(await page(() => document.querySelector('[aria-label="Acknowledged"]').innerHTML !== document.querySelector('[aria-label="Read"]').innerHTML),
-        'acknowledged and read indicators must differ without color');
+      assert.deepEqual(await page(() => {
+        const acknowledged = document.querySelector('[aria-label="Acknowledged"]');
+        const read = document.querySelector('[aria-label="Read"]');
+        const acknowledgedStyle = getComputedStyle(acknowledged);
+        const readStyle = getComputedStyle(read);
+        return {
+          sameDoubleCheck: acknowledged.innerHTML === read.innerHTML,
+          acknowledgedUnderlined: parseFloat(acknowledgedStyle.borderBottomWidth) > 0,
+          readUnderlined: parseFloat(readStyle.borderBottomWidth) > 0,
+          readThicker: parseFloat(readStyle.strokeWidth) > parseFloat(acknowledgedStyle.strokeWidth),
+        };
+      }), { sameDoubleCheck: true, acknowledgedUnderlined: false, readUnderlined: false, readThicker: true });
       const multiline = await page(() => {
         const reply = [...document.querySelectorAll('[data-message-bubble]')].find(el => el.textContent.includes('I’ll use the updated reference.'));
         return { content: reply.textContent.includes('I’ll use the updated reference.\nThe driver has the new arrival window.'),
@@ -364,6 +383,17 @@ async function run(role) {
         await viewport(width, height);
         for (const dark of [false, true]) {
           await theme(dark);
+          if (after && device === 'laptop') {
+            const [foreground, background] = await page(() => {
+              const read = document.querySelector('[aria-label="Read"]');
+              return [getComputedStyle(read).color, getComputedStyle(read.closest('[data-message-bubble]')).backgroundColor];
+            });
+            assert.equal(foreground, dark ? 'rgb(196, 226, 255)' : 'rgb(18, 67, 108)', 'read marker uses the approved blue');
+            const levels = [luminance(foreground), luminance(background)];
+            const contrast = (Math.max(...levels) + 0.05) / (Math.min(...levels) + 0.05);
+            assert(contrast >= (dark ? 9.1 : 8.7), `read marker contrast in ${dark ? 'dark' : 'light'} theme: ${contrast}`);
+            (report.checks.readMarkerContrast ??= {})[dark ? 'dark' : 'light'] = contrast;
+          }
           for (const rail of [false, true]) {
             const s = '[data-sidebar-toggle]';
             if (await page(s => document.querySelector(s).getAttribute('aria-expanded') === 'false', s) !== rail) await act(s);
@@ -693,9 +723,28 @@ async function run(role) {
         await act(`${dialog} button`, 'Ok');
         await request('DELETE', '/tickets/102', index);
         await pathIs();
-        await startTicket(105);
+        const rest = fixture.rest;
+        let releaseHeader;
+        const headerGate = new Promise(resolve => { releaseHeader = resolve; });
+        fixture.rest = async (req, res, url) => {
+          if (req.method === 'GET' && url.pathname === '/tickets/105') await headerGate;
+          return rest(req, res, url);
+        };
+        try {
+          await startTicket(105, async () => {
+            try {
+              const read = `${list} svg[role=img][aria-label="Read"]`;
+              await see(read);
+              assert(await find(`${read} circle`), 'group read status uses the eye before ticket details arrive');
+            } finally { releaseHeader(); }
+          });
+        } finally {
+          releaseHeader();
+          fixture.rest = rest;
+        }
         await see(`${list} [data-message-bubble] > span`, 'Fixture Ellis');
         report.checks.groupSender = true;
+        report.checks.groupReadBeforeHeader = true;
         if (option === '--phase-6c1') {
           const resolveIndex = fixture.requests.length;
           await act(`${header} button`, 'Resolve');

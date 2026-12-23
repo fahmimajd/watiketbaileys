@@ -41,6 +41,7 @@ const Ticket = () => {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
   const [contact, setContact] = useState({});
   const [ticket, setTicket] = useState({});
   const inspectorTrigger = useRef(null);
@@ -62,6 +63,7 @@ const Ticket = () => {
     const visit = { loaded: false };
     visitRef.current = visit;
     setLoading(true);
+    setUpdatingStatus(false);
     const delayDebounceFn = setTimeout(() => {
       const fetchTicket = async () => {
         try {
@@ -94,8 +96,8 @@ const Ticket = () => {
       ticket(data) {
         if (visitRef.current !== visit) return;
         if (data.action === "update" && String(data.ticket.id) === ticketId) {
+          visit.update = data.ticket;
           if (visit.loaded) setTicket(data.ticket);
-          else visit.update = data.ticket;
         }
 
         if (data.action === "delete" || (data.action === "remove" && String(data.ticketId) === ticketId)) {
@@ -115,6 +117,27 @@ const Ticket = () => {
       },
     }, ticketId);
   }, [ticketId, history]);
+
+  const ticketLoaded = !loading && visitRef.current?.loaded && String(ticket.id) === ticketId;
+  const updateTicketStatus = async (status, userId) => {
+    const visit = visitRef.current;
+    const previousUpdate = visit.update;
+    setUpdatingStatus(true);
+    try {
+      const { data } = await api.put(`/tickets/${ticketId}`, { status, userId });
+      if (visitRef.current !== visit) return;
+      setUpdatingStatus(false);
+      if (status === "closed" && data.id === ticket.id && data.status) {
+        if (visit.update === previousUpdate || visit.update.updatedAt <= data.updatedAt) setTicket(data);
+      } else {
+        history.push(status === "open" ? `/tickets/${ticketId}` : "/tickets");
+      }
+    } catch (err) {
+      if (visitRef.current !== visit) return;
+      setUpdatingStatus(false);
+      toastError(err);
+    }
+  };
 
   const handleDrawerOpen = () => {
     setDrawerOpen(true);
@@ -137,14 +160,14 @@ const Ticket = () => {
             triggerAction={inspectorTriggerAction}
             expanded={drawerOpen}
           />
-          <TicketActionButtons ticket={ticket} />
+          {ticketLoaded && <TicketActionButtons ticket={ticket} loading={updatingStatus} onUpdateStatus={updateTicketStatus} />}
         </TicketHeader>
         <ReplyMessageProvider>
           <MessagesList
             ticketId={ticketId}
-            isGroup={ticket.isGroup}
+            isGroup={String(ticket.id) === ticketId ? ticket.isGroup : undefined}
           ></MessagesList>
-          <MessageInput ticketStatus={!loading && visitRef.current?.loaded && String(ticket.id) === ticketId ? ticket.status : undefined} contact={contact} />
+          <MessageInput ticketStatus={ticketLoaded ? ticket.status : undefined} contact={contact} />
         </ReplyMessageProvider>
       </Paper>
       <ContactDrawer

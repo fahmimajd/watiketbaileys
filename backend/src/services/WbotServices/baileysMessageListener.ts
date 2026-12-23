@@ -77,6 +77,18 @@ const isPhoneNumberJid = (jid?: string): boolean => {
   return domain === "s.whatsapp.net" || domain === "c.us" || domain === "hosted";
 };
 
+const isDirectMessageJid = (jid?: string): boolean => {
+  const domain = getJidDomain(jid);
+  return isPhoneNumberJid(jid) || domain === "lid" || domain === "hosted.lid";
+};
+
+const directMessageAcks: Partial<Record<proto.WebMessageInfo.Status, number>> = {
+  2: 1, // SERVER_ACK
+  3: 2, // DELIVERY_ACK
+  4: 3, // READ
+  5: 4 // PLAYED
+};
+
 const preferPhoneNumberJid = (jid?: string, alt?: string): string | undefined => {
   if (isPhoneNumberJid(jid)) {
     return jid;
@@ -250,6 +262,28 @@ export const wireBaileysMessageListeners = (
       if (interrupt) transportWaits.delete(interrupt);
     }
   };
+
+  let pendingAck = Promise.resolve();
+  const serializeAck = <T>(handle: (updates: T) => Promise<void>) => (updates: T) => {
+    const work = pendingAck.then(() => handle(updates));
+    pendingAck = work.catch(() => undefined);
+    return work;
+  };
+  // shortcut: retain the latest 1024 unmatched receipts per session; use durable staging if imports outlast this buffer.
+  const earlyAcks = new Map<string, number>();
+  const saveDirectMessage = serializeAck(async ({ messageData, status }: {
+    messageData: Parameters<typeof CreateMessageService>[0]["messageData"] & { ack?: number };
+    status?: proto.WebMessageInfo.Status | null;
+  }) => {
+    const { id } = messageData;
+    const ack = Math.max(earlyAcks.get(id) ?? 0, status == null ? 0 : directMessageAcks[status] ?? 0);
+    if (ack > 0) {
+      const existing = await Message.findByPk(id, { attributes: ["ack"] });
+      if (ack > (existing?.ack ?? 0)) messageData.ack = ack;
+    }
+    await CreateMessageService({ messageData });
+    earlyAcks.delete(id);
+  });
 
   on("messages.upsert", async ({ messages }) => {
     for (const m of messages) {
@@ -466,7 +500,11 @@ export const wireBaileysMessageListeners = (
         };
 
         await ticket.update({ lastMessage: messageData.body });
-        await CreateMessageService({ messageData });
+        if (fromMe && m.key.id && isDirectMessageJid(remoteJid)) {
+          await saveDirectMessage({ messageData, status: m.status });
+        } else {
+          await CreateMessageService({ messageData });
+        }
         if (mediaInfo?.failed && !fromMe) {
           await SaveFailedMediaRecovery(incoming);
         }
@@ -591,7 +629,7 @@ export const wireBaileysMessageListeners = (
     }
   });
 
-  on("message-receipt.update", async (updates: { key: { id?: string | null }; update?: { type?: string }; type?: string }[]) => {
+  on("message-receipt.update", serializeAck(async (updates: { key: { id?: string | null }; update?: { type?: string }; type?: string }[]) => {
     for (const u of updates) {
       try {
         const id = u.key?.id;
@@ -621,35 +659,39 @@ export const wireBaileysMessageListeners = (
         logger.error(`Baileys ack update error: ${err}`);
       }
     }
-  });
+  }));
 
-  // Update ack via generic message status updates
-  on("messages.update", async updates => {
-    for (const u of updates) {
+  on("messages.update", serializeAck<BaileysEventMap["messages.update"]>(async updates => {
+    for (const { key, update } of updates) {
       try {
-        const id = u.key?.id;
-        const status = u.update?.status;
-        if (!id || status == null) continue;
-        const messageToUpdate = await Message.findByPk(id, {
+        if (!key.id || update.status == null) continue;
+        const direct = isDirectMessageJid(key.remoteJid || undefined);
+        if (direct && !key.fromMe) continue;
+        const ack = direct ? directMessageAcks[update.status] : Math.min(update.status, 2);
+        if (ack === undefined) continue;
+
+        const message = await Message.findByPk(key.id, {
           include: [
             "contact",
             { model: Message, as: "quotedMsg", include: ["contact"] }
           ]
         });
-        if (!messageToUpdate) continue;
-        if (!messageToUpdate.fromMe) continue;
-
-        const capped = Math.min(status, 2);
-        const nextAck = Math.max(messageToUpdate.ack, capped);
-        if (nextAck !== messageToUpdate.ack) {
-          await messageToUpdate.update({ ack: nextAck });
-          await publishMessageEvent(messageToUpdate, "update");
+        if (!message && direct) {
+          if (ack > (earlyAcks.get(key.id) ?? 0)) {
+            earlyAcks.delete(key.id);
+            earlyAcks.set(key.id, ack);
+            if (earlyAcks.size > 1024) earlyAcks.delete(earlyAcks.keys().next().value!);
+          }
+          continue;
         }
+        if (!message?.fromMe || ack <= message.ack) continue;
+        await message.update(direct && ack >= 3 ? { ack, read: true } : { ack });
+        await publishMessageEvent(message, "update");
       } catch (err) {
         logger.error(`Baileys messages.update ack error: ${err}`);
       }
     }
-  });
+  }));
 
   return () => {
     accepting = false;

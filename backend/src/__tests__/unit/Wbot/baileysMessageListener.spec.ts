@@ -9,12 +9,12 @@ import Message from "../../../models/Message";
 import Ticket from "../../../models/Ticket";
 import Queue from "../../../models/Queue";
 import { saveMediaToDisk } from "../../../services/WbotServices/baileysMessageListener";
-import type { WASocket, proto } from "@whiskeysockets/baileys";
+import type { BaileysEventMap, WASocket, proto } from "@whiskeysockets/baileys";
 import Whatsapp from "../../../models/Whatsapp";
 import Setting from "../../../models/Setting";
 import ShowWhatsAppService from "../../../services/WhatsappService/ShowWhatsAppService";
 import ShowTicketService from "../../../services/TicketServices/ShowTicketService";
-import { publishTicketUpdate } from "../../../libs/socket";
+import { publishMessageEvent, publishTicketUpdate } from "../../../libs/socket";
 
 jest.mock("../../../services/ContactServices/CreateOrUpdateContactService");
 jest.mock("../../../services/TicketServices/FindOrCreateTicketService");
@@ -23,7 +23,7 @@ jest.mock("../../../services/WbotServices/SaveFailedMediaRecovery");
 jest.mock("../../../libs/baileysLoader");
 jest.mock("../../../services/WhatsappService/ShowWhatsAppService");
 jest.mock("../../../services/TicketServices/ShowTicketService");
-jest.mock("../../../libs/socket", () => ({ publishTicketUpdate: jest.fn() }));
+jest.mock("../../../libs/socket", () => ({ publishMessageEvent: jest.fn(), publishTicketUpdate: jest.fn() }));
 jest.mock("../../../utils/logger", () => ({ logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn() } }));
 jest.mock("@sentry/node", () => ({ captureException: jest.fn() }));
 jest.mock("fs", () => ({
@@ -36,6 +36,7 @@ const contact = { id: 7, number: "6281234", profilePicUrl: "avatar" };
 const ticket = { id: 88, status: "pending", contactId: 7, isGroup: false, update: jest.fn() };
 const download = jest.fn();
 let onMessages: (event: { messages: proto.IWebMessageInfo[] }) => Promise<void>;
+let onMessageUpdates: (event: BaileysEventMap["messages.update"]) => Promise<void>;
 const sendMessage = jest.fn();
 
 beforeEach(() => {
@@ -52,8 +53,9 @@ beforeEach(() => {
   const sock = {
     user: { id: "6289999@s.whatsapp.net" },
     sendMessage,
-    ev: { on: (name: string, listener: any) => {
-      if (name === "messages.upsert") onMessages = listener;
+    ev: { on: (...event: ["messages.upsert", typeof onMessages] | ["messages.update", typeof onMessageUpdates]) => {
+      if (event[0] === "messages.upsert") onMessages = event[1];
+      if (event[0] === "messages.update") onMessageUpdates = event[1];
     } }
   };
   // The fixture supplies only the socket event and WhatsApp ID used by inbound messages.
@@ -61,6 +63,87 @@ beforeEach(() => {
 });
 
 afterEach(() => jest.restoreAllMocks());
+
+const saveAck = (fromMe = true) => {
+  const saved = { ack: 0, read: false };
+  jest.spyOn(Message, "findByPk").mockImplementation(async () => ({
+    fromMe,
+    ...saved,
+    update: async (values: Partial<typeof saved>) => { Object.assign(saved, values); }
+  }) as unknown as Message);
+  return saved;
+};
+
+const directKey = { id: "sent-message", remoteJid: "6281234@s.whatsapp.net", fromMe: true };
+
+const outgoing = (status?: proto.WebMessageInfo.Status): proto.IWebMessageInfo => ({
+  key: directKey,
+  status,
+  message: { conversation: "Synthetic outbound message" }
+});
+
+test("saves an outgoing read status already folded into the upsert", async () => {
+  jest.spyOn(Ticket, "findOne").mockResolvedValue(ticket as unknown as Ticket);
+  jest.spyOn(Message, "findByPk").mockResolvedValue(null);
+  await onMessages({ messages: [outgoing(4)] });
+  expect(CreateMessageService).toHaveBeenCalledWith({ messageData: expect.objectContaining({ ack: 3, read: true }) });
+});
+
+test("reconciles an early read receipt with a later delivery upsert", async () => {
+  jest.spyOn(Ticket, "findOne").mockResolvedValue(ticket as unknown as Ticket);
+  jest.spyOn(Message, "findByPk").mockResolvedValue(null);
+  await onMessageUpdates([{ key: directKey, update: { status: 4 } }]);
+  await onMessages({ messages: [outgoing(3)] });
+  expect(CreateMessageService).toHaveBeenCalledWith({ messageData: expect.objectContaining({ ack: 3, read: true }) });
+  expect(publishMessageEvent).not.toHaveBeenCalled();
+});
+
+test("does not overwrite a stored read with a replayed delivery upsert", async () => {
+  jest.spyOn(Ticket, "findOne").mockResolvedValue(ticket as unknown as Ticket);
+  jest.spyOn(Message, "findByPk").mockResolvedValue({ ack: 3 } as Message);
+  await onMessages({ messages: [outgoing(3)] });
+  expect((CreateMessageService as jest.Mock).mock.calls[0][0].messageData).not.toHaveProperty("ack");
+});
+
+test.each(["6281234@s.whatsapp.net", "123456@lid"])("preserves confirmed read state for %s despite late and duplicate receipts", async remoteJid => {
+  const saved = saveAck();
+  const key = { ...directKey, remoteJid };
+  const report = (status: proto.WebMessageInfo.Status) => onMessageUpdates([{ key, update: { status } }]);
+
+  await report(2);
+  expect(saved).toEqual({ ack: 1, read: false });
+  await report(3);
+  expect(saved).toEqual({ ack: 2, read: false });
+  await Promise.all([report(4), report(3), report(4)]);
+  expect(saved).toEqual({ ack: 3, read: true });
+  expect(publishMessageEvent).toHaveBeenCalledTimes(3);
+  await report(5);
+  expect(saved).toEqual({ ack: 4, read: true });
+  expect(publishMessageEvent).toHaveBeenLastCalledWith(expect.objectContaining({ fromMe: true }), "update");
+});
+
+test.each(["123@g.us", "status@broadcast"])("does not promote %s status updates to read", async remoteJid => {
+  const saved = saveAck();
+  await onMessageUpdates([{ key: { ...directKey, remoteJid }, update: { status: 4 } }]);
+  expect(saved).toEqual({ ack: 2, read: false });
+});
+
+test("ignores errors, pending states and unknown states", async () => {
+  const saved = saveAck();
+  await onMessageUpdates([0, 1, 6 as proto.WebMessageInfo.Status].map(status => ({
+    key: directKey,
+    update: { status }
+  })));
+  expect(saved).toEqual({ ack: 0, read: false });
+  expect(publishMessageEvent).not.toHaveBeenCalled();
+});
+
+test("ignores read updates for incoming messages", async () => {
+  const saved = saveAck(false);
+  await onMessageUpdates([{ key: { ...directKey, fromMe: false }, update: { status: 4 } }]);
+  expect(saved).toEqual({ ack: 0, read: false });
+  expect(publishMessageEvent).not.toHaveBeenCalled();
+});
 
 test.each([
   ["pending", null, null, true],

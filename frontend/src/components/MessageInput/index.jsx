@@ -153,7 +153,19 @@ const MessageInput = ({ ticketStatus, contact }) => {
   const staged = medias.length > 0;
   const canSend = ticketStatus === "open";
   const canSendRef = useRef(canSend);
-  useLayoutEffect(() => { canSendRef.current = canSend; }, [canSend]);
+  useLayoutEffect(() => {
+    canSendRef.current = canSend;
+    if (canSend) return;
+    if (pending.current?.startingRecording) {
+      pending.current = null;
+      setLoading(false);
+    }
+    if (recorder.current) {
+      recorder.current.stop();
+      recorder.current = null;
+      setRecording(false);
+    }
+  }, [canSend]);
   const disabled = loading || recording || Boolean(voice) || !canSend;
   const focusEditor = () => inputRef.current?.focus({ preventScroll: true });
 
@@ -236,9 +248,9 @@ const MessageInput = ({ ticketStatus, contact }) => {
     }
   };
 
-  const beginAction = () => {
+  const beginAction = (startingRecording = false) => {
     if (!canSend || pending.current) return;
-    const action = {};
+    const action = { startingRecording };
     pending.current = action;
     restoreEditor.current = true;
     setLoading(true);
@@ -298,7 +310,7 @@ const MessageInput = ({ ticketStatus, contact }) => {
   };
 
   const handleStartRecording = async () => {
-    const action = beginAction();
+    const action = beginAction(true);
     if (!action) return;
     const mic = new MicRecorder({ bitRate: 128 });
     try {

@@ -115,9 +115,13 @@ export const update = async (
     }
   }
 
-  const current = await Ticket.findByPk(ticket.id, { attributes: ["status", "userId", "queueId"] });
   const reader = await loadTicketActor(req.user.id);
-  return res.status(200).json(current && canReadTicket(reader, current) && canReadTicket(reader, ticket) ? ticket : { id: ticket.id });
+  if (!canReadTicket(reader, ticket)) return res.status(200).json({ id: ticket.id });
+  const current = await ShowTicketService(ticket.id, reader).catch(err => {
+    if (err instanceof AppError && err.statusCode === 404) return null;
+    throw err;
+  });
+  return res.status(200).json(current ?? { id: ticket.id });
 };
 
 export const remove = async (

@@ -7,6 +7,7 @@ import toastError from "../../errors/toastError";
 import api from "../../services/api";
 
 const useTickets = ({
+    enabled = true,
     searchParam,
     pageNumber,
     status,
@@ -18,7 +19,7 @@ const useTickets = ({
     onSnapshot,
 }) => {
     const { sessionId } = useContext(AuthContext);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(enabled);
     const [failed, setFailed] = useState(false);
     const [hasMore, setHasMore] = useState(false);
     const [tickets, setTickets] = useState([]);
@@ -34,6 +35,11 @@ const useTickets = ({
     }, []);
 
     useLayoutEffect(() => {
+        if (!enabled) {
+            setLoading(false);
+            setHasMore(false);
+            return;
+        }
         let active = true;
         const isCurrent = () => active && readSession().id === sessionId;
         setLoading(true);
@@ -110,6 +116,7 @@ const useTickets = ({
             clearTimeout(delayDebounceFn);
         };
     }, [
+        enabled,
         searchParam,
         pageNumber,
         status,

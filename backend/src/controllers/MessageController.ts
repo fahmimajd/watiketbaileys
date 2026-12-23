@@ -5,12 +5,12 @@ import AppError from "../errors/AppError";
 import SetTicketMessagesAsRead, { waitForReadReceiptDelay } from "../helpers/SetTicketMessagesAsRead";
 import { publishMessageEvent } from "../libs/socket";
 import Message from "../models/Message";
+import Ticket from "../models/Ticket";
 
 import ListMessagesService from "../services/MessageServices/ListMessagesService";
 import withTicketWork, { assertTicketWork } from "../services/TicketServices/WithTicketWork";
 import ShowTicketService from "../services/TicketServices/ShowTicketService";
 import { canReadTicket, canWorkTicket, loadTicketActor } from "../services/TicketServices/TicketAccess";
-import Ticket from "../models/Ticket";
 import DeleteWhatsAppMessage from "../services/WbotServices/DeleteWhatsAppMessage";
 import SendWhatsAppMedia from "../services/WbotServices/SendWhatsAppMedia";
 import SendWhatsAppMessage from "../services/WbotServices/SendWhatsAppMessage";
@@ -32,24 +32,37 @@ type MessageData = {
   quotedMsg?: Message;
 };
 
+const historyReceipts = new Map<string, Promise<void>>();
+const historyReceiptKey = (userId: string | number, ticketId: string | number): string => `${userId}:${Number(ticketId)}`;
+
 export const index = async (req: Request, res: Response): Promise<Response> => {
   const { ticketId } = req.params;
   const { pageNumber } = req.query as IndexQuery;
 
-  const { count, messages, ticket, hasMore, actor } = await ListMessagesService({
+  const { count, messages, ticket, hasMore } = await ListMessagesService({
     pageNumber,
     ticketId,
     userId: req.user.id
   });
 
-  if (ticket.status === "open" && ticket.unreadMessages && canWorkTicket(actor, ticket)) {
-    await waitForReadReceiptDelay();
-    await withTicketWork(req.user.id, ticket.id, async (current, transaction) => {
-      if (current.status === "open" && current.unreadMessages) await SetTicketMessagesAsRead(current, transaction);
-    });
-    const reader = await loadTicketActor(req.user.id);
-    const current = await Ticket.findByPk(ticket.id, { attributes: ["status", "userId", "queueId"] });
-    if (!current || !canReadTicket(reader, current)) throw new AppError("ERR_NO_TICKET_FOUND", 404);
+  const actor = await loadTicketActor(req.user.id);
+  const current = await Ticket.findByPk(ticket.id, { attributes: ["status", "userId", "queueId", "unreadMessages"] });
+  if (!current || !canReadTicket(actor, current)) throw new AppError("ERR_NO_TICKET_FOUND", 404);
+
+  if (current.status === "open" && current.unreadMessages && canWorkTicket(actor, current)) {
+    const key = historyReceiptKey(actor.id, ticket.id);
+    if (!historyReceipts.has(key)) {
+      const receipt = waitForReadReceiptDelay()
+        .then(() => withTicketWork(actor.id, ticket.id, async (latest, transaction) => {
+          if (latest.status === "open" && latest.unreadMessages) await SetTicketMessagesAsRead(latest, transaction);
+        }))
+        .catch(err => {
+          if (err instanceof AppError && (err.statusCode === 404 || err.statusCode === 403)) return;
+          logger.error({ err, ticketId: ticket.id }, "Could not mark ticket history as read");
+        })
+        .finally(() => { historyReceipts.delete(key); });
+      historyReceipts.set(key, receipt);
+    }
   }
 
   return res.json({ count, messages, ticket, hasMore });
@@ -126,6 +139,8 @@ export const remove = async (
 export const markAsRead = async (req: Request, res: Response): Promise<Response> => {
   const { ticketId } = req.params;
   
+  const pending = historyReceipts.get(historyReceiptKey(req.user.id, ticketId));
+  if (pending) await pending;
   await withTicketWork(req.user.id, ticketId, SendReadReceiptService);
   return res.status(200).json({ message: "Messages marked as read" });
 };

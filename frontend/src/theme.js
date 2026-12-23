@@ -19,6 +19,7 @@ const light = {
   error: "#A3313B",
   warning: "#805315",
   info: "#245A88",
+  directReadAck: "#12436C",
 };
 
 const dark = {
@@ -39,6 +40,7 @@ const dark = {
   error: "#FFA0A7",
   warning: "#E5B768",
   info: "#9BC8F4",
+  directReadAck: "#C4E2FF",
 };
 
 const compact = "(max-width: 767.95px)";
@@ -71,6 +73,7 @@ export const createWorkspaceTheme = (darkMode, language) => {
       error: colors.error,
       warning: colors.warning,
       info: colors.info,
+      directReadAck: colors.directReadAck,
       controlBorder: colors.controlBorder,
     },
     scrollbarStyles: {

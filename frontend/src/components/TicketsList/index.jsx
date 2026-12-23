@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useReducer, useContext, useCallback } from "react";
+import React, { useState, useEffect, useLayoutEffect, useReducer, useContext, useCallback } from "react";
 import { subscribe } from "../../services/socket-io";
 
 import { makeStyles } from "@material-ui/core/styles";
@@ -147,15 +147,13 @@ const reducer = (state, action) => {
 	const { user: { id: userId, profile } } = useContext(AuthContext);
 	const onSnapshot = useCallback(tickets => dispatch({ type: "LOAD_TICKETS", payload: tickets }), []);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		dispatch({ type: "RESET" });
-	}, [status, showAll, selectedQueueIds]);
-
-	useEffect(() => {
 		setPageNumber(1);
 	}, [status, searchParam, showAll, selectedQueueIds]);
 
 	const { hasMore, loading, recordTicketChange } = useTickets({
+		enabled: Boolean(status || searchParam),
 		pageNumber,
 		searchParam,
 		status,
@@ -215,7 +213,7 @@ const reducer = (state, action) => {
 		};
 
 		const onMessage = data => {
-			if (data.action === "create" && !searchParam && matchesList(data.ticket)) {
+			if (data.action === "create" && status && matchesList(data.ticket)) {
 				recordTicketChange(data.ticket.id, data.ticket);
 				dispatch({
 					type: "UPDATE_TICKET_UNREAD_MESSAGES",
@@ -234,7 +232,7 @@ const reducer = (state, action) => {
 		};
 
 		return subscribe({ ticket: onTicket, appMessage: onMessage, contact: onContact }, status || "notification");
-	}, [status, searchParam, showAll, profile, userId, selectedQueueIds, recordTicketChange]);
+	}, [status, showAll, profile, userId, selectedQueueIds, recordTicketChange]);
 
 	useEffect(() => {
     if (typeof updateCount === "function") {
