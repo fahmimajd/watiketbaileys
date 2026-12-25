@@ -12,13 +12,20 @@ import {
 } from "sequelize-typescript";
 import Contact from "./Contact";
 import Ticket from "./Ticket";
+import type { ReactionState, StoredWhatsAppKey } from "../services/MessageServices/MessageReactionView";
 
 @Table
 class Message extends Model<Message, Pick<Message, "id" | "ticketId" | "body"> &
-  Partial<Pick<Message, "contactId" | "fromMe" | "read" | "mediaType" | "mediaUrl" | "ack" | "isDeleted" | "quotedMsgId">>> {
+  Partial<Pick<Message, "contactId" | "fromMe" | "read" | "mediaType" | "mediaUrl" | "ack" | "isDeleted" | "quotedMsgId" | "whatsappKey" | "reactionState">>> {
   @PrimaryKey
   @Column
   id: string;
+
+  @Column(DataType.JSON)
+  whatsappKey: StoredWhatsAppKey | null;
+
+  @Column(DataType.JSON)
+  reactionState: ReactionState | null;
 
   @Default(0)
   @Column

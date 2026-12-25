@@ -31,5 +31,6 @@ messageRoutes.delete("/messages/:messageId", isAuth, MessageController.remove);
 
 messageRoutes.post("/messages/:ticketId/read", isAuth, MessageController.markAsRead);
 messageRoutes.post("/messages/:messageId/retry-media", isAuth, MessageController.retryMedia);
+messageRoutes.put("/messages/:messageId/reaction", isAuth, MessageController.react);
 
 export default messageRoutes;

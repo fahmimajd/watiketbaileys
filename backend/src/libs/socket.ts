@@ -7,6 +7,7 @@ import { logger } from "../utils/logger";
 import { acceptsFrontendOrigin, frontendOrigin } from "../config/auth";
 import Ticket from "../models/Ticket";
 import Message from "../models/Message";
+import { publicMessage } from "../services/MessageServices/MessageReactionView";
 import ShowTicketService from "../services/TicketServices/ShowTicketService";
 import { canReadTicket, loadTicketActor, TicketActor, TicketScope } from "../services/TicketServices/TicketAccess";
 
@@ -214,7 +215,7 @@ export const publishTicketUpdate = (ticket: Ticket, previous?: TicketScope): Pro
   publishTicketEvent(ticket.id, "ticket", { action: "update", ticket }, [ticket.status, "notification", String(ticket.id)], previous);
 
 export const publishMessageEvent = async (message: Message, action: "create" | "update"): Promise<void> => {
-  const { ticket: _ticket, ...scoped } = message.toJSON();
+  const { ticket: _ticket, ...scoped } = publicMessage(message);
   const quotedMsg = message.quotedMsg && message.quotedMsg.ticketId !== message.ticketId ? null : scoped.quotedMsg;
   const rooms = [String(message.ticketId)];
   if (action === "create") rooms.push("open", "pending", "closed", "notification");

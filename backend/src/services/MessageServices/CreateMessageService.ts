@@ -1,5 +1,6 @@
 import { publishMessageEvent } from "../../libs/socket";
 import Message from "../../models/Message";
+import type { StoredWhatsAppKey } from "./MessageReactionView";
 
 interface MessageData {
   id: string;
@@ -10,6 +11,8 @@ interface MessageData {
   read?: boolean;
   mediaType?: string;
   mediaUrl?: string;
+  quotedMsgId?: string;
+  whatsappKey?: StoredWhatsAppKey;
 }
 interface Request {
   messageData: MessageData;
@@ -18,7 +21,10 @@ interface Request {
 const CreateMessageService = async ({
   messageData
 }: Request): Promise<Message> => {
-  await Message.upsert(messageData);
+  // Transport identity is insert-only, even if WhatsApp replays an existing message ID.
+  await Message.upsert(messageData, {
+    fields: ["body", "contactId", "read", "mediaType", "mediaUrl", "quotedMsgId"]
+  });
 
   const message = await Message.findByPk(messageData.id, {
     include: [

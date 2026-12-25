@@ -7,6 +7,7 @@ import { getWbot } from "../../libs/wbot-baileys";
 import Message from "../../models/Message";
 import Ticket from "../../models/Ticket";
 import FailedMediaRecovery from "../../models/FailedMediaRecovery";
+import { canReadTicket, findTicketActor, lockTicketAccounts, TicketActor } from "../TicketServices/TicketAccess";
 import { saveMediaToDisk } from "./baileysMessageListener";
 import { decryptFailedMediaRecovery } from "./SaveFailedMediaRecovery";
 import { logger } from "../../utils/logger";
@@ -15,23 +16,23 @@ const unlinkAsync = promisify(unlink);
 const inFlight = new Set<string>();
 const FAILED_MEDIA_SUFFIX = "[Media gagal diunduh. Minta pengirim mengirim ulang.]";
 
-const RetryFailedMediaService = async (messageId: string, profile: string): Promise<Message> => {
-  if (profile !== "admin") throw new AppError("ERR_NO_PERMISSION", 403);
+const RetryFailedMediaService = async (messageId: string, actor: TicketActor): Promise<Message> => {
+  const message = await Message.findByPk(messageId);
+  if (!message) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+  const ticket = await Ticket.findByPk(message.ticketId);
+  if (!ticket || !canReadTicket(actor, ticket)) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
   if (inFlight.has(messageId)) throw new AppError("MEDIA_RETRY_IN_PROGRESS", 409);
+  if (message.fromMe || message.mediaUrl || !message.body?.endsWith(FAILED_MEDIA_SUFFIX)) {
+    throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+  }
   inFlight.add(messageId);
   try {
-    const message = await Message.findByPk(messageId);
-    if (!message || message.fromMe || message.mediaUrl || !message.body?.endsWith(FAILED_MEDIA_SUFFIX)) {
-      throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
-    }
     const record = await FailedMediaRecovery.findByPk(messageId);
     if (!record) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
     if (record.expiresAt.getTime() <= Date.now()) {
       await record.destroy();
       throw new AppError("MEDIA_RETRY_EXPIRED", 410);
     }
-    const ticket = await Ticket.findByPk(message.ticketId);
-    if (!ticket) throw new AppError("ERR_NO_TICKET_FOUND", 404);
     const original = decryptFailedMediaRecovery(record.payload);
     if (original.key?.id !== message.id || original.key?.fromMe ||
         !["image", "video", "audio", "document"].includes(message.mediaType) ||
@@ -61,10 +62,19 @@ const RetryFailedMediaService = async (messageId: string, profile: string): Prom
 
     const body = message.body.slice(0, -FAILED_MEDIA_SUFFIX.length).replace(/\n$/, "") || media.displayName || media.filename;
     try {
-      const [updated] = await Message.update({ mediaUrl: media.filename, body }, {
-        where: { id: message.id, ticketId: ticket.id, fromMe: false, mediaUrl: null, body: message.body }
+      await Ticket.sequelize!.transaction(async transaction => {
+        await lockTicketAccounts([actor.id], transaction);
+        const locked = await Ticket.findByPk(ticket.id, { transaction, lock: transaction.LOCK.UPDATE });
+        const currentActor = await findTicketActor(actor.id, transaction);
+        if (!currentActor || !locked || !canReadTicket(currentActor, locked)) {
+          throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
+        }
+        const [updated] = await Message.update({ mediaUrl: media.filename, body }, {
+          transaction,
+          where: { id: message.id, ticketId: ticket.id, fromMe: false, mediaUrl: null, body: message.body }
+        });
+        if (!updated) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 409);
       });
-      if (!updated) throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 409);
     } catch (err) {
       await unlinkAsync(join(__dirname, "..", "..", "..", "public", media.filename));
       throw err;
@@ -84,6 +94,11 @@ const RetryFailedMediaService = async (messageId: string, profile: string): Prom
       await publishMessageEvent(repaired || message, "update");
     } catch (err) {
       logger.error({ err, messageId }, "Failed to notify repaired media message");
+    }
+    const currentActor = await findTicketActor(actor.id);
+    const currentTicket = await Ticket.findByPk(ticket.id, { attributes: ["status", "userId", "queueId"] });
+    if (!currentActor || !currentTicket || !canReadTicket(currentActor, currentTicket)) {
+      throw new AppError("MEDIA_RETRY_NOT_AVAILABLE", 404);
     }
     return repaired || message;
   } finally {

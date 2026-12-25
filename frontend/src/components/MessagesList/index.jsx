@@ -90,6 +90,38 @@ const useStyles = makeStyles((theme) => ({
     backgroundColor: theme.workspace.outgoing,
   },
 
+  reactions: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 4,
+    marginTop: 4,
+  },
+
+  reaction: {
+    border: `1px solid ${theme.workspace.controlBorder}`,
+    borderRadius: 6,
+    paddingInline: 5,
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+  },
+
+  ownReaction: {
+    borderColor: theme.palette.primary.main,
+    fontWeight: 700,
+  },
+
+  reactionStatus: {
+    position: "absolute",
+    zIndex: 1,
+    insetInlineEnd: 12,
+    bottom: 12,
+    margin: 0,
+    padding: "4px 8px",
+    borderRadius: 6,
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+  },
+
   quotedContainer: {
     gridColumn: "1 / -1",
     marginBottom: 4,
@@ -194,17 +226,26 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
+function mergeReactions(message, update) {
+  if ((update?.reactionVersion ?? 0) <= (message.reactionVersion ?? 0)) return message;
+  return { ...message, reactionVersion: update.reactionVersion, reactions: update.reactions };
+}
+
 const reducer = (state, action) => {
   if (action.type === "LOAD_MESSAGES") {
-    const { messages, touched } = action;
+    const { messages, touched, reactionUpdates } = action;
     const newMessages = [];
 
     messages.forEach((message) => {
       const messageIndex = state.findIndex((m) => m.id === message.id);
       if (messageIndex !== -1) {
-        if (!touched.has(message.id)) state[messageIndex] = message;
+        const current = state[messageIndex];
+        const row = touched.has(message.id) ? mergeReactions(current, message) : mergeReactions(message, current);
+        state[messageIndex] = mergeReactions(row, reactionUpdates.get(message.id));
       } else {
-        newMessages.push(touched.has(message.id) ? { ...message, ...touched.get(message.id) } : message);
+        const update = touched.get(message.id);
+        const row = update ? mergeReactions({ ...message, ...update }, message) : message;
+        newMessages.push(mergeReactions(row, reactionUpdates.get(message.id)));
       }
     });
 
@@ -216,7 +257,7 @@ const reducer = (state, action) => {
     const messageIndex = state.findIndex((m) => m.id === newMessage.id);
 
     if (messageIndex !== -1) {
-      state[messageIndex] = newMessage;
+      state[messageIndex] = mergeReactions(newMessage, state[messageIndex]);
     } else {
       state.push(newMessage);
     }
@@ -229,10 +270,14 @@ const reducer = (state, action) => {
     const messageIndex = state.findIndex((m) => m.id === messageToUpdate.id);
 
     if (messageIndex !== -1) {
-      state[messageIndex] = messageToUpdate;
+      state[messageIndex] = mergeReactions(messageToUpdate, state[messageIndex]);
     }
 
     return [...state];
+  }
+
+  if (action.type === "UPDATE_REACTIONS") {
+    return state.map(message => message.id === action.payload.id ? mergeReactions(message, action.payload) : message);
   }
 
   if (action.type === "RESET") {
@@ -256,7 +301,7 @@ function measureCompactViewport(scroller, viewport, committed = false) {
   Object.assign(viewport, { width, height, max });
 }
 
-const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
+const MessagesList = ({ ticketId, isGroup: ticketIsGroup, canReact }) => {
   const classes = useStyles();
   const compact = useMediaQuery(useTheme().workspace.compact);
 
@@ -271,12 +316,16 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
   const committedMessages = useRef(messagesList);
 
   const [selectedMessage, setSelectedMessage] = useState({});
+  const [reacting, setReacting] = useState(false);
+  const currentMessage = messagesList.find(row => row.id === selectedMessage.id) ?? selectedMessage;
   const [anchorEl, setAnchorEl] = useState(null);
   const messageOptionsMenuOpen = Boolean(anchorEl);
 
   const loadPage = (visit, pageNumber) => {
     const touched = new Map();
+    const reactionUpdates = new Map();
     visit.touched = touched;
+    visit.reactionUpdates = reactionUpdates;
     setLoading(true);
     visit.timer = setTimeout(async () => {
       try {
@@ -298,7 +347,7 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
         }
         visit.page = pageNumber;
         visit.hasMore = data.hasMore;
-        dispatch({ type: "LOAD_MESSAGES", messages: data.messages, touched });
+        dispatch({ type: "LOAD_MESSAGES", messages: data.messages, touched, reactionUpdates });
       } catch (err) {
         if (visitRef.current === visit) {
           if (pageNumber === 1) visit.initialPageFailed = true;
@@ -307,6 +356,7 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
       } finally {
         if (visitRef.current === visit) {
           visit.touched = null;
+          visit.reactionUpdates = null;
           setLoading(false);
         }
       }
@@ -319,6 +369,7 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
     scrollIntent.current = null;
     setTranscriptGroup(null);
     setAnchorEl(null);
+    setReacting(false);
     dispatch({ type: "RESET" });
     loadPage(visit, 1);
     return () => {
@@ -360,9 +411,14 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
     return subscribe({
       appMessage(data) {
         if (visitRef.current !== visit) return;
-        const { message, action } = data;
+        const { message, action, reactionsOnly } = data;
         if (action !== "create" && action !== "update") return;
-        visit.touched?.set(message.id, message);
+        if (reactionsOnly) {
+          applyReactions(visit, message);
+          return;
+        }
+        const previous = visit.touched?.get(message.id);
+        visit.touched?.set(message.id, mergeReactions(message, previous));
         if (action === "create") {
           const scroller = scrollerRef.current;
           const isNew = !committedMessages.current.some(row => row.id === message.id);
@@ -414,6 +470,32 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
 
   const handleCloseMessageOptionsMenu = (e) => {
     setAnchorEl(null);
+  };
+
+  function applyReactions(visit, update) {
+    if (String(update.ticketId) !== ticketId) return;
+    const pending = visit.reactionUpdates;
+    if (pending && (pending.get(update.id)?.reactionVersion ?? 0) < update.reactionVersion) pending.set(update.id, update);
+    dispatch({ type: "UPDATE_REACTIONS", payload: update });
+  }
+
+  const handleReact = async emoji => {
+    const visit = visitRef.current;
+    if (!visit || !canReact || visit.reacting) return;
+    visit.reacting = true;
+    setReacting(true);
+    setAnchorEl(null);
+    try {
+      const { data } = await api.put(`/messages/${encodeURIComponent(currentMessage.id)}/reaction`, { emoji });
+      if (visitRef.current === visit) applyReactions(visit, data);
+    } catch (err) {
+      if (visitRef.current === visit) toastError(err);
+    } finally {
+      if (visitRef.current === visit) {
+        visit.reacting = false;
+        setReacting(false);
+      }
+    }
   };
 
   const checkMessageMedia = (message) => {
@@ -645,14 +727,27 @@ const MessagesList = ({ ticketId, isGroup: ticketIsGroup }) => {
           </div>
           {renderMessageMeta(message)}
         </div>
+        {!message.isDeleted && !!message.reactions?.length && (
+          <div className={classes.reactions} data-message-reactions>
+            {message.reactions.map(({ emoji, count, fromMe }) => (
+              <span key={emoji} className={clsx(classes.reaction, { [classes.ownReaction]: fromMe })}>
+                {emoji} {count}{fromMe && ` · ${i18n.t("messageOptionsMenu.ownReaction")}`}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </React.Fragment>
   ));
 
   return (
     <div className={classes.messagesListWrapper}>
+      {reacting && <p className={classes.reactionStatus} role="status">{i18n.t("messageOptionsMenu.sendingReaction")}</p>}
       <MessageOptionsMenu
-        message={selectedMessage}
+        message={messageOptionsMenuOpen ? currentMessage : selectedMessage}
+        canReact={canReact && currentMessage.canReact && !currentMessage.isDeleted}
+        reacting={reacting}
+        onReact={handleReact}
         anchorEl={anchorEl}
         menuOpen={messageOptionsMenuOpen}
         handleClose={handleCloseMessageOptionsMenu}

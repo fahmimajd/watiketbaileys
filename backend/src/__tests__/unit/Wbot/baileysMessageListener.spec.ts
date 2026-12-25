@@ -1,4 +1,4 @@
-import { EventEmitter } from "events";
+import { EventEmitter, once } from "events";
 import { wireBaileysMessageListeners } from "../../../services/WbotServices/baileysMessageListener";
 import CreateOrUpdateContactService from "../../../services/ContactServices/CreateOrUpdateContactService";
 import FindOrCreateTicketService from "../../../services/TicketServices/FindOrCreateTicketService";
@@ -15,6 +15,9 @@ import Setting from "../../../models/Setting";
 import ShowWhatsAppService from "../../../services/WhatsappService/ShowWhatsAppService";
 import ShowTicketService from "../../../services/TicketServices/ShowTicketService";
 import { publishMessageEvent, publishTicketUpdate } from "../../../libs/socket";
+import { receiveWhatsAppReaction } from "../../../services/WbotServices/WhatsAppReactions";
+
+jest.mock("../../../services/WbotServices/WhatsAppReactions");
 
 jest.mock("../../../services/ContactServices/CreateOrUpdateContactService");
 jest.mock("../../../services/TicketServices/FindOrCreateTicketService");
@@ -47,8 +50,8 @@ beforeEach(() => {
   jest.spyOn(Message, "count").mockResolvedValue(2);
   (getBaileysModule as jest.Mock).mockResolvedValue({
     downloadMediaMessage: download,
-    normalizeMessageContent: (content: { ephemeralMessage?: { message: unknown }; viewOnceMessage?: { message: unknown } }) =>
-      content.ephemeralMessage?.message || content.viewOnceMessage?.message || content
+    normalizeMessageContent: (content?: { ephemeralMessage?: { message: unknown }; viewOnceMessage?: { message: unknown } }) =>
+      content?.ephemeralMessage?.message || content?.viewOnceMessage?.message || content
   });
   const sock = {
     user: { id: "6289999@s.whatsapp.net" },
@@ -143,6 +146,40 @@ test("ignores read updates for incoming messages", async () => {
   await onMessageUpdates([{ key: { ...directKey, fromMe: false }, update: { status: 4 } }]);
   expect(saved).toEqual({ ack: 0, read: false });
   expect(publishMessageEvent).not.toHaveBeenCalled();
+});
+
+test("ignores reaction envelopes in ordinary intake and applies buffered reactions after parent persistence", async () => {
+  const key = { id: "original", remoteJid: "6281234@s.whatsapp.net", fromMe: false };
+  const reaction = { key: { ...key, id: "reaction" }, text: "👍", senderTimestampMs: 100 };
+  await onMessages({ messages: [
+    { key: reaction.key, message: { ephemeralMessage: { message: { reactionMessage: { ...reaction, key } } } } },
+    { key: reaction.key, message: { encReactionMessage: { targetMessageKey: key } } }
+  ] });
+  expect(CreateOrUpdateContactService).not.toHaveBeenCalled();
+  expect(FindOrCreateTicketService).not.toHaveBeenCalled();
+  expect(CreateMessageService).not.toHaveBeenCalled();
+  expect(sendMessage).not.toHaveBeenCalled();
+
+  const on = jest.fn();
+  wireBaileysMessageListeners({ ev: { on }, sendMessage, user: { id: "6289999@s.whatsapp.net" } } as unknown as WASocket, { id: 3 } as Whatsapp);
+  const handler = (name: string) => on.mock.calls.find(([event]) => event === name)![1];
+  const gate = new EventEmitter();
+  const started = once(gate, "started");
+  (CreateMessageService as jest.Mock).mockImplementationOnce(async () => {
+    const release = once(gate, "release");
+    gate.emit("started");
+    await release;
+  });
+  const write = handler("messages.upsert")({ messages: [{ key, message: { conversation: "Parent" }, reactions: [reaction] }] });
+  await started;
+  const inbound = handler("messages.reaction")([{ key, reaction: { ...reaction, key: { ...reaction.key, id: "other" } } }]);
+  await Promise.resolve();
+  expect(receiveWhatsAppReaction).not.toHaveBeenCalled();
+  gate.emit("release");
+  await Promise.all([write, inbound]);
+  expect(CreateMessageService).toHaveBeenCalledTimes(1);
+  expect(receiveWhatsAppReaction).toHaveBeenNthCalledWith(1, expect.anything(), 3, key, reaction);
+  expect(receiveWhatsAppReaction).toHaveBeenCalledTimes(2);
 });
 
 test.each([

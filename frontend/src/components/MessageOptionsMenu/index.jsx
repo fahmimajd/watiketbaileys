@@ -6,15 +6,17 @@ import { i18n } from "../../translate/i18n";
 import api from "../../services/api";
 import ConfirmationModal from "../ConfirmationModal";
 import { Menu } from "@material-ui/core";
-import { AuthContext } from "../../context/Auth/AuthContext";
 import { ReplyMessageContext } from "../../context/ReplyingMessage/ReplyingMessageContext";
 import useNoticePopover from "../../hooks/useNoticePopover";
 import toastError from "../../errors/toastError";
 
-const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl }) => {
+const reactionChoices = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+
+const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl, canReact, reacting, onReact }) => {
+  const ownReaction = message.reactions?.find(reaction => reaction.fromMe)?.emoji;
+  const reactLabel = i18n.t(ownReaction ? "messageOptionsMenu.changeReaction" : "messageOptionsMenu.addReaction");
   const { setReplyingMessage } = useContext(ReplyMessageContext);
   const noticeMenu = useNoticePopover();
-  const { user } = useContext(AuthContext);
   const [confirmationOpen, setConfirmationOpen] = useState(false);
   const [retrying, setRetrying] = useState(false);
 
@@ -78,7 +80,7 @@ const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl }) => {
             {i18n.t("messageOptionsMenu.delete")}
           </MenuItem>
         )}
-        {user?.profile === "admin" && !message.fromMe && !message.isDeleted &&
+        {!message.fromMe && !message.isDeleted &&
           !message.mediaUrl && /\[Media gagal diunduh\./.test(message.body || "") && (
           <MenuItem disabled={retrying} onClick={handleRetryMedia}>
             {retrying ? i18n.t("messageOptionsMenu.retryingMedia") : i18n.t("messageOptionsMenu.retryMedia")}
@@ -87,6 +89,18 @@ const MessageOptionsMenu = ({ message, menuOpen, handleClose, anchorEl }) => {
         <MenuItem onClick={hanldeReplyMessage}>
           {i18n.t("messageOptionsMenu.reply")}
         </MenuItem>
+        {canReact && (reacting ? (
+          <MenuItem disabled>{i18n.t("messageOptionsMenu.sendingReaction")}</MenuItem>
+        ) : [
+          ...reactionChoices.filter(emoji => emoji !== ownReaction).map(emoji => (
+            <MenuItem key={emoji} style={{ minHeight: 44 }} onClick={() => onReact(emoji)}>
+              {reactLabel} {emoji}
+            </MenuItem>
+          )),
+          ownReaction && <MenuItem key="remove" style={{ minHeight: 44 }} onClick={() => onReact("")}>
+            {i18n.t("messageOptionsMenu.removeReaction")}
+          </MenuItem>
+        ])}
       </Menu>
     </>
   );

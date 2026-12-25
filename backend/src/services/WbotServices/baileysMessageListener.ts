@@ -21,6 +21,7 @@ import formatBody from "../../helpers/Mustache";
 import { publishMessageEvent, publishTicketUpdate } from "../../libs/socket";
 import { getBaileysModule } from "../../libs/baileysLoader";
 import SaveFailedMediaRecovery from "./SaveFailedMediaRecovery";
+import { receiveWhatsAppReaction } from "./WhatsAppReactions";
 import { getJidUser } from "../../helpers/Jid";
 
 const writeFileAsync = promisify(writeFile);
@@ -285,16 +286,38 @@ export const wireBaileysMessageListeners = (
     earlyAcks.delete(id);
   });
 
-  on("messages.upsert", async ({ messages }) => {
+  const pendingMessages = new Map<string, Promise<void>>();
+  const applyReaction = async (key: BaileysEventMap["messages.reaction"][number]["key"], reaction: BaileysEventMap["messages.reaction"][number]["reaction"]) => {
+    try {
+      await receiveWhatsAppReaction(sock, whatsapp.id, key, reaction);
+    } catch (err) {
+      Sentry.captureException(err);
+      logger.error("Baileys reaction update failed");
+    }
+  };
+  on("messages.reaction", async reactions => {
+    for (const { key, reaction } of reactions) {
+      if (!key?.id) continue;
+      await pendingMessages.get(key.id);
+      await applyReaction(key, reaction);
+    }
+  });
+
+  const upsert = admit(async ({ messages }: BaileysEventMap["messages.upsert"]) => {
     for (const m of messages) {
       try {
         const remoteJid = m.key.remoteJid as string;
         if (!remoteJid) continue;
         if (remoteJid === "status@broadcast") continue;
+        const { id } = m.key;
+        if (!id) continue;
+        const { normalizeMessageContent } = await getBaileysModule();
+        const normalizedContent = normalizeMessageContent(m.message);
+        if (normalizedContent?.reactionMessage || normalizedContent?.encReactionMessage) continue;
         const fromMe = !!m.key.fromMe;
-        const participant = (m.key.participant as string) || undefined;
+        const participant = m.key.participant || undefined;
         const isGroup = isFromGroup(remoteJid);
-        const remoteJidAlt = (m.key as any).remoteJidAlt as string | undefined;
+        const { remoteJidAlt, participantAlt } = m.key;
         let chatContactJid = preferPhoneNumberJid(remoteJid, remoteJidAlt) || remoteJid;
         if (!isGroup && getJidDomain(chatContactJid) === "lid") {
           const lid = getJidUser(chatContactJid);
@@ -415,8 +438,6 @@ export const wireBaileysMessageListeners = (
           }
         }
 
-        const { normalizeMessageContent } = await getBaileysModule();
-        const normalizedContent = normalizeMessageContent(m.message);
         const incoming = normalizedContent && normalizedContent !== m.message
           ? { ...m, message: normalizedContent }
           : m;
@@ -487,8 +508,8 @@ export const wireBaileysMessageListeners = (
           if (found) quotedMsgId = stanzaId;
         }
 
-        const messageData: any = {
-          id: m.key.id,
+        const messageData = {
+          id,
           ticketId: ticket.id,
           contactId: fromMe ? undefined : participantContact.id,
           body,
@@ -496,7 +517,8 @@ export const wireBaileysMessageListeners = (
           read: fromMe,
           mediaUrl: mediaInfo && !mediaInfo.failed ? mediaInfo.filename : undefined,
           mediaType: mediaInfo ? mediaInfo.mediaType : (hasText ? "chat" : undefined),
-          quotedMsgId
+          quotedMsgId,
+          whatsappKey: { whatsappId: whatsapp.id, remoteJid, remoteJidAlt, participant, participantAlt }
         };
 
         await ticket.update({ lastMessage: messageData.body });
@@ -505,6 +527,7 @@ export const wireBaileysMessageListeners = (
         } else {
           await CreateMessageService({ messageData });
         }
+        for (const reaction of m.reactions ?? []) await applyReaction(m.key, reaction);
         if (mediaInfo?.failed && !fromMe) {
           await SaveFailedMediaRecovery(incoming);
         }
@@ -607,6 +630,15 @@ export const wireBaileysMessageListeners = (
         logger.error(`Baileys message handler error: ${err}`);
       }
     }
+  });
+  sock.ev.on("messages.upsert", event => {
+    const work = upsert(event);
+    if (!work) return;
+    const ids = event.messages.map(message => message.key.id).filter((id): id is string => !!id);
+    for (const id of ids) pendingMessages.set(id, work);
+    return work.then(() => {
+      for (const id of ids) if (pendingMessages.get(id) === work) pendingMessages.delete(id);
+    });
   });
   on("groups.update", async updates => {
     const now = Date.now();

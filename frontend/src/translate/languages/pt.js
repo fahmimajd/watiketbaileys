@@ -586,6 +586,11 @@ const messages = {
         reply: "Responder",
         retryMedia: "Tentar baixar mídia novamente",
         retryingMedia: "Baixando mídia…",
+        addReaction: "Reagir com",
+        changeReaction: "Mudar reação para",
+        removeReaction: "Remover sua reação",
+        sendingReaction: "Enviando reação…",
+        ownReaction: "Você",
         confirmationModal: {
           title: "Apagar mensagem?",
           message: "Esta ação não pode ser revertida.",
@@ -603,6 +608,9 @@ const messages = {
         ERR_WAPP_INVALID_CONTACT: "Este não é um número de Whatsapp válido.",
         ERR_WAPP_DOWNLOAD_MEDIA:
           "Não foi possível baixar mídia do WhatsApp. Verifique a página de conexões.",
+        ERR_INVALID_REACTION: "Escolha um emoji para reagir.",
+        ERR_REACTION_UNAVAILABLE: "As reações não estão disponíveis para esta mensagem.",
+        ERR_SENDING_REACTION: "Não foi possível enviar a reação ao WhatsApp.",
         ERR_INVALID_CREDENTIALS:
           "Erro de autenticação. Por favor, tente novamente.",
         ERR_SENDING_WAPP_MSG:

@@ -582,6 +582,11 @@ const messages = {
         reply: "Reply",
         retryMedia: "Retry media download",
         retryingMedia: "Downloading media…",
+        addReaction: "React with",
+        changeReaction: "Change reaction to",
+        removeReaction: "Remove your reaction",
+        sendingReaction: "Sending reaction…",
+        ownReaction: "You",
         confirmationModal: {
           title: "Delete message?",
           message: "This action cannot be reverted.",
@@ -610,6 +615,9 @@ const messages = {
         ERR_USER_CREATION_DISABLED:
           "User creation was disabled by administrator.",
         ERR_NO_PERMISSION: "You don't have permission to access this resource.",
+        ERR_INVALID_REACTION: "Choose one emoji to react.",
+        ERR_REACTION_UNAVAILABLE: "Reactions are unavailable for this message.",
+        ERR_SENDING_REACTION: "Could not send the reaction to WhatsApp.",
         MEDIA_RETRY_NOT_AVAILABLE: "Media recovery is unavailable for this message.",
         MEDIA_RETRY_EXPIRED: "Media recovery expired. Ask the sender to resend it.",
         MEDIA_RETRY_IN_PROGRESS: "A media download is already in progress.",

@@ -10,7 +10,7 @@ const connections = ['Fixture Main', 'Fixture Backup'].map((name, i) => ({ id: i
 const stamp = '2025-01-15T12:00:00.000Z';
 export const names = ['Fixture Avery', 'Fixture Bailey', 'Fixture Casey', 'Fixture Drew', 'Fixture Ellis'];
 
-export function createFixture({ maintenanceCutoff, inbox = false, conversation = false, olderLocation = false } = {}) {
+export function createFixture({ maintenanceCutoff, inbox = false, conversation = false, olderLocation = false, reactions = false } = {}) {
   const requests = [], socket = [], unexpected = [];
   const ws = new WebSocketServer({ noServer: true });
   const token = user => `synthetic-${user.profile}`;
@@ -66,6 +66,16 @@ export function createFixture({ maintenanceCutoff, inbox = false, conversation =
     add('Please use gate 4 at the north entrance.');
     add('Confirmed. We will arrive at 14:30.', true);
   }
+  if (reactions) for (const id of [101, 104]) Object.assign(history.get(id).at(-1), { canReact: true, reactions: [], reactionVersion: 0 });
+  let reactionReply, failReaction = false;
+  function reactTo(id, next, broadcast = true) {
+    const item = history.get(id).at(-1);
+    const message = { id: item.id, ticketId: id, reactions: next, reactionVersion: item.reactionVersion + 1 };
+    Object.assign(item, message);
+    if (broadcast) emit('appMessage', { action: 'update', reactionsOnly: true, message }, [String(id)]);
+    return message;
+  }
+
   let serial = 0, refreshStatus = 200, rejectNext = false, paging = false;
   let inboxReply, inboxAccept, inboxSearch;
   let conversationMutation;
@@ -168,6 +178,16 @@ export function createFixture({ maintenanceCutoff, inbox = false, conversation =
         send(200, {});
         return emit('appMessage', { action: 'update', message: item }, ['101']);
       }
+    }
+    if (reactions && method === 'PUT' && /^\/messages\/(101|104)-\d+\/reaction$/.test(path)) {
+      const ticketId = Number(path.split('/')[2].split('-')[0]);
+      const target = tickets.find(ticket => ticket.id === ticketId);
+      if (target.status !== 'open' || auth !== operator && auth !== admin) return send(403, { error: 'ERR_NO_PERMISSION' });
+      if (path.split('/')[2] !== history.get(ticketId).at(-1).id) return send(404, { error: 'ERR_NO_MESSAGE_FOUND' });
+      if (reactionReply) { const pending = reactionReply; reactionReply = null; await pending; }
+      if (failReaction) { failReaction = false; return send(502, { error: 'ERR_SENDING_REACTION' }); }
+      const message = reactTo(ticketId, body.emoji ? [{ emoji: body.emoji, count: 1, fromMe: true }] : []);
+      return send(200, message);
     }
     if (ticket && method === 'GET' && path === `/messages/${id}`) {
       const messages = query.pageNumber === '2' ? Array.from({ length: 8 }, (_, i) => ({ ...message(ticket, `older-${i}`, `Earlier conversation [${i + 1}]`, i % 2 === 1, true), createdAt: '2025-01-14T12:00:00.000Z' })) : history.get(id);
@@ -286,6 +306,9 @@ export function createFixture({ maintenanceCutoff, inbox = false, conversation =
     holdInboxSearch(term, started, release) { inboxSearch = { term, started, release }; },
     holdInboxAccept(release) { inboxAccept = release; },
     holdConversationMutation(release) { conversationMutation = release; },
+    reactTo,
+    holdReaction(release) { reactionReply = release; },
+    rejectReaction() { failReaction = true; },
   };
 }
 

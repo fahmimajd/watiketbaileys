@@ -8,6 +8,8 @@ import Message from "../models/Message";
 import Ticket from "../models/Ticket";
 
 import ListMessagesService from "../services/MessageServices/ListMessagesService";
+import { publicMessage } from "../services/MessageServices/MessageReactionView";
+import { sendWhatsAppReaction } from "../services/WbotServices/WhatsAppReactions";
 import withTicketWork, { assertTicketWork } from "../services/TicketServices/WithTicketWork";
 import ShowTicketService from "../services/TicketServices/ShowTicketService";
 import { canReadTicket, canWorkTicket, loadTicketActor } from "../services/TicketServices/TicketAccess";
@@ -65,7 +67,7 @@ export const index = async (req: Request, res: Response): Promise<Response> => {
     }
   }
 
-  return res.json({ count, messages, ticket, hasMore });
+  return res.json({ count, messages: messages.map(message => publicMessage(message, ticket.whatsappId)), ticket, hasMore });
 };
 
 export const store = async (req: Request, res: Response): Promise<Response> => {
@@ -147,6 +149,10 @@ export const markAsRead = async (req: Request, res: Response): Promise<Response>
 
 export const retryMedia = async (req: Request, res: Response): Promise<Response> => {
   const actor = await loadTicketActor(req.user.id);
-  const message = await RetryFailedMediaService(req.params.messageId, actor.profile);
-  return res.json(message);
+  const message = await RetryFailedMediaService(req.params.messageId, actor);
+  return res.json(publicMessage(message));
+};
+
+export const react = async (req: Request, res: Response): Promise<Response> => {
+  return res.json(await sendWhatsAppReaction(req.user.id, req.params.messageId, req.body?.emoji));
 };

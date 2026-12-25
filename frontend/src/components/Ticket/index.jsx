@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
+import React, { useContext, useState, useEffect, useLayoutEffect, useRef } from "react";
+import { AuthContext } from "../../context/Auth/AuthContext";
 import { useParams, useHistory } from "react-router-dom";
 
 import { toast } from "react-toastify";
@@ -35,6 +36,7 @@ const useStyles = makeStyles(() => ({
 }));
 
 const Ticket = () => {
+  const { user } = useContext(AuthContext);
   const { ticketId } = useParams();
   const history = useHistory();
   const classes = useStyles();
@@ -166,6 +168,7 @@ const Ticket = () => {
           <MessagesList
             ticketId={ticketId}
             isGroup={String(ticket.id) === ticketId ? ticket.isGroup : undefined}
+            canReact={ticketLoaded && ticket.status === "open" && (user?.profile === "admin" || user?.id === ticket.userId)}
           ></MessagesList>
           <MessageInput ticketStatus={ticketLoaded ? ticket.status : undefined} contact={contact} />
         </ReplyMessageProvider>
